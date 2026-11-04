@@ -343,16 +343,17 @@ class PeerService:
             report["checkpoint_error"] = exc.code
 
         report["ok"] = True
-        report["comparison"] = await cls.compare_head(report.get("head"), LedgerService)
+        report["comparison"] = await cls.compare_head(report.get("head"), LedgerService, statement["key"])
         await PeerService.probe(url, True, report.get("latency_ms"), None, {
             "stage": "complete", "tls": (report.get("tls") or {}).get("ok")
         })
         return report
 
     @staticmethod
-    async def compare_head(remote, ledger) -> dict:
-        if not isinstance(remote, dict) or not isinstance(remote.get("head"), dict):
-            return { "status": "unknown" }
+    async def compare_head(remote, ledger, expected_key: str | None = None) -> dict:
+        from wf_peering.services.ledger import LedgerService
+        problem = LedgerService.check_head(remote, expected_key, settings.assessed)
+        if problem: return { "status": "unknown", "error": problem }
         head = remote["head"]
         size = head.get("seq")
         if not isinstance(size, int): return { "status": "unknown" }
@@ -366,6 +367,6 @@ class PeerService:
                      "remote_root": head.get("root"), "local_root": local_root }
         if size < local_size:
             row = await ledger.get(size)
-            same = row is not None and row.hash == head.get("hash")
+            same = row is not None and row.hash == head.get("hash") and head.get("root") == local_root
             return { "status": "behind" if same else "diverged", "remote": size, "local": local_size }
         return { "status": "ahead", "remote": size, "local": local_size, "remote_hash": head.get("hash") }

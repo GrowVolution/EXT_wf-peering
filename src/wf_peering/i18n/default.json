@@ -128,8 +128,8 @@
     "Unabhängige Beobachter"
   ],
   "PEERING_COUNTS": [
-    "known / reported / reachable / verified",
-    "bekannt / gemeldet / erreichbar / überprüft"
+    "known / reported / reachable / verified / seasoning",
+    "bekannt / gemeldet / erreichbar / überprüft / in Bewährung"
   ],
   "PEERING_INSUFFICIENT": [
     "There is not enough independent, current data for a reliable assessment. The score is shown for transparency only.",

@@ -26,9 +26,9 @@ def build() -> dict:
         "plain"
     ]
     device = Signer(DEVICE_SEED)
-    recovery_seed = hkdf(RECOVERY_SECRET, b"users-recovery", b"users-recovery-signing-v1", 32)
+    recovery_seed = hkdf(RECOVERY_SECRET, b"app-recovery", b"app-recovery-signing-v1", 32)
     recovery = Signer(recovery_seed)
-    salt = hkdf(ACCOUNT_KEY, b"users-commitment", b"users-commitment-salt-v1", 16)
+    salt = hkdf(ACCOUNT_KEY, b"app-commitment", b"app-commitment-salt-v1", 16)
     handle = keylog.account_handle(ORIGIN, 42)
 
     statement = { "v": 1, "account": handle, "seq": 1, "prev": keylog.GENESIS, "type": "device.bind",
@@ -36,8 +36,8 @@ def build() -> dict:
                                                  "enc": "LwGXuFrDvP-MtQxjZiIhpgN3xpT3Ud8Iu1rYkS2jyCc" },
                   "ts": 1760000000 }
     commitment = "c1:" + hashlib.sha256(salt + b"\x00" + "e1.cipher".encode()).hexdigest()
-    action = { "v": 1, "account": handle, "device": fingerprint(device.public_key), "action": "users:profile.set",
-               "target": "users:profile", "params": { "set": { "first_name": commitment } },
+    action = { "v": 1, "account": handle, "device": fingerprint(device.public_key), "action": "app:profile.set",
+               "target": "app:profile", "params": { "set": { "first_name": commitment } },
                "id": "AAAAAAAAAAAAAAAAAAAAAA", "seq": 1, "prev": actions.GENESIS, "iat": 1760000000, "exp": 1760000300 }
 
     return {

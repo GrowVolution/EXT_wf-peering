@@ -205,8 +205,8 @@ def test_a_host_reset_closes_an_account_without_a_device():
     assert state.recovery is None and not state.anchored
 
 
-def make_action(signer, seq, prev, params, action_id=None, target="users:profile", iat=1760000000):
-    return {"v": 1, "account": HANDLE, "device": fingerprint(signer.public_key), "action": "users:profile.set",
+def make_action(signer, seq, prev, params, action_id=None, target="app:profile", iat=1760000000):
+    return {"v": 1, "account": HANDLE, "device": fingerprint(signer.public_key), "action": "app:profile.set",
             "target": target, "params": params, "id": action_id or b64encode(random.randbytes(16)), "seq": seq,
             "prev": prev, "iat": iat, "exp": iat + 300}
 
@@ -294,10 +294,10 @@ def test_action_shape_rejects_long_lifetime():
 
 
 def test_integrity_normalization_and_aggregation_keep_grouping():
-    good = {"id": "users_e2ee", "additive": "users", "hash": "A" * 64, "version": "v1", "type": "script"}
-    groups = integrity.aggregate([[good, {"id": "BAD ID", "hash": "x"}], None, [{"id": "ocean_tar", "additive": "ocean",
+    good = {"id": "shop_checkout", "additive": "shop", "hash": "A" * 64, "version": "v1", "type": "script"}
+    groups = integrity.aggregate([[good, {"id": "BAD ID", "hash": "x"}], None, [{"id": "notes_tar", "additive": "notes",
                                                                                "algorithm": "sha512", "hash": "b" * 128}]])
-    assert [g["provider"] for g in groups] == ["users", "unknown-1", "ocean"]
+    assert [g["provider"] for g in groups] == ["shop", "unknown-1", "notes"]
     assert groups[0]["status"] == "partial" and groups[0]["records"][0]["hash"] == "a" * 64
     assert groups[1]["status"] == "failed"
     assert groups[2]["status"] == "ok"
@@ -412,7 +412,7 @@ def test_claimed_baseline_must_be_consistent_with_the_signed_params():
     data = envelope(device, action, actions.state_digest(values))
     data["result"]["state_values"] = values
     flags, info = actions.evaluate(keys, ok_state, data)
-    assert info["execution"] == "baseline-claimed" and ok_state.targets["users:profile"] == values
+    assert info["execution"] == "baseline-claimed" and ok_state.targets["app:profile"] == values
 
 
 @pytest.mark.parametrize("value", [1.5, {"a": float("nan")}, 2 ** 53, {1: "x"}, {"ü": 1}, "\ud800", object()])

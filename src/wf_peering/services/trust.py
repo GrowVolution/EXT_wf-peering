@@ -7,7 +7,7 @@ from wf_peering.exceptions import PolicyError
 from wf_peering.models.ledger import LedgerEntry
 from wf_peering.models.state import Conflict, TrustSnapshot
 from wf_peering.protocol import trust as score
-from wf_peering.protocol.entries import utc_now, to_ts
+from wf_peering.protocol.entries import utc_now, to_ts, parse_ts
 from wf_peering.protocol.netpolicy import clusters, parse_target
 from wf_peering.protocol.trust import Signal
 from wf_peering.role import current as role
@@ -22,6 +22,8 @@ from wf_peering.utils.serialization import loads, dumps
 
 HOUR = 3600
 DAY = 86400
+TRACK_DAYS = 30
+TENURE_DAYS = 30
 
 CONTEXT = "wf-trust-v1"
 EQUIVOCATION = ("host-equivocation", "host-history-truncated", "root-mismatch", "invalid-host-entry")
@@ -29,8 +31,22 @@ EQUIVOCATION = ("host-equivocation", "host-history-truncated", "root-mismatch", 
 
 def _hostname(url: str | None) -> str | None:
     if not url: return None
-    try: return parse_target(url, True, tuple(range(1, 65536))).host
+    try: return parse_target(url, True, range(1, 65536)).host
     except PolicyError: return None
+
+
+def _age(ts: str | None) -> float:
+    try: return (datetime.now(UTC) - parse_ts(ts)).total_seconds()
+    except (TypeError, ValueError): return 0.0
+
+
+def _tenure_value(days: float) -> int:
+    return min(100, round(100 * max(0.0, days) / TENURE_DAYS))
+
+
+def _known_since(peer: dict) -> str | None:
+    stamps = [stamp for stamp in (peer.get("first_seen"), peer.get("key_changed_at")) if stamp]
+    return max(stamps) if stamps else None
 
 
 async def _open_conflicts(kinds: tuple, subject: str | None = None, days: int = 365) -> list:
@@ -59,6 +75,8 @@ async def _population() -> dict:
     host_check = await StateService.get("host_check") or {}
     observers = { "self": _observer("self", await StateService.get("self_check"), settings.origin,
                                     IdentityService.public_key()) }
+    tenure = 0 if settings.debug else settings.observer_tenure_hours * HOUR
+    seasoned = { "self" }
     known = reported = reachable = verified = 0
     peers = []
     for row in rows:
@@ -67,23 +85,26 @@ async def _population() -> dict:
         known += 1
         if "host-reported" in data["sources"]: reported += 1
         check = data.get("check") or {}
+        try: age = (datetime.now(UTC) - parse_ts(check.get("checked_at"))).total_seconds()
+        except ValueError: age = float("inf")
         if check.get("ok"): reachable += 1
-        good = check.get("ok") and check.get("identity") == "verified" and \
-            (check.get("comparison") or {}).get("status") in ("match", "behind", "ahead", "empty")
+        good = 0 <= age <= 2 * HOUR and check.get("ok") and check.get("identity") == "verified" and \
+            (check.get("comparison") or {}).get("status") in ("match", "behind")
         if good:
             verified += 1
             observers[data["url"]] = _observer(data["url"], check, data["url"], data.get("key"))
+            if _age(_known_since(data)) >= tenure: seasoned.add(data["url"])
         peers.append(data)
 
     observers["@host"] = _observer("@host", host_check, settings.assessed)
     groups = clusters(observers)
     host_group = next((group for group in groups if "@host" in group), ["@host"])
-    independent = [group for group in groups if "@host" not in group]
-    largest = max((len(group) for group in independent), default=0)
+    independent = [group for group in groups if "@host" not in group and seasoned.intersection(group)]
+    largest = max((len(group) for group in groups if "@host" not in group), default=0)
     return {
         "known": known, "reported": reported, "reachable": reachable, "verified": verified,
-        "clusters": groups, "independent": len(independent), "host_cluster": host_group,
-        "largest_cluster": largest, "observers": len(observers) - 1, "peers": peers
+        "seasoning": len(observers) - 1 - len(seasoned), "clusters": groups, "independent": len(independent),
+        "host_cluster": host_group, "largest_cluster": largest, "observers": len(observers) - 1, "peers": peers
     }
 
 
@@ -139,7 +160,7 @@ class TrustService:
             "host": host,
             "peers": peers,
             "population": { key: population[key] for key in
-                            ("known", "reported", "reachable", "verified", "independent", "observers",
+                            ("known", "reported", "reachable", "verified", "seasoning", "independent", "observers",
                              "largest_cluster") },
             "clusters": population["clusters"]
         }
@@ -206,6 +227,8 @@ class TrustService:
         signals.append(_ratio_signal("uptime_24h", "reachability", observed, 10, max_age=2 * HOUR))
         week = await UptimeService.observed(target, 7)
         signals.append(_ratio_signal("uptime_7d", "reachability", week, 5, max_age=2 * DAY))
+        month = await UptimeService.observed(target, 30)
+        signals.append(_ratio_signal("uptime_30d", "reachability", month, 5, max_age=2 * DAY))
 
         signals.extend(await role().signals(now))
 
@@ -287,8 +310,18 @@ class TrustService:
                               utc_now(),
                               detail={ "count": len(others) }))
 
+        record = await CheckpointService.track_record(TRACK_DAYS)
+        signals.append(Signal("checkpoint_track_record", "history",
+                              round(100 * record["verified"] / record["days"]) if record["days"] else None, 10,
+                              "normal", "local", record["latest_at"], 2 * DAY,
+                              detail={ k: record[k] for k in ("days", "verified", "streak") }))
+        signals.append(Signal("observation_tenure", "history", _tenure_value(record["tenure_days"]), 10, "normal",
+                              "local", utc_now(), detail={ "days": record["tenure_days"],
+                                                           "since": record["first_day"] }))
+
         signals.append(Signal("independent_observers", "diversity", min(100, 34 * population["independent"]), 15,
                               "high", "derived", utc_now(), detail={ "independent": population["independent"],
+                                                                     "seasoning": population["seasoning"],
                                                                      "clusters": len(population["clusters"]) }))
         if population["verified"]:
             overlap = len([name for name in population["host_cluster"] if name not in ("@host",)])
@@ -325,6 +358,12 @@ class TrustService:
             signals.append(Signal("identity_verified", "keys", None, 20, "critical"))
         observed = await UptimeService.observed(peer["url"], 7)
         signals.append(_ratio_signal("uptime_7d", "reachability", observed, 10, max_age=2 * DAY))
+        month = await UptimeService.observed(peer["url"], 30)
+        signals.append(_ratio_signal("uptime_30d", "reachability", month, 5, max_age=2 * DAY))
+        since = _known_since(peer)
+        days = _age(since) / DAY
+        signals.append(Signal("peer_tenure", "history", _tenure_value(days), 10, "normal", "local", utc_now(),
+                              detail={ "days": int(days), "since": since }))
         if peer.get("connected") is not None and settings.is_host:
             signals.append(Signal("connected", "reachability", 100 if peer.get("connected") else 30, 5, "normal",
                                   "local",

@@ -12,7 +12,7 @@ the task needs.
 
 - `23-41` **Rules**
 - `42-48` **Verify**
-- `49-66` **Contract map**
+- `49-67` **Contract map**
 <!-- /index -->
 
 `wf-peering` is the one implementation every host and every peer run, so both reach the same
@@ -41,7 +41,7 @@ extension brings storage, jobs, the public API and the status page for that role
 
 ## Verify
 
-- `pytest` in `../../..` runs the protocol tests; a role implementation tests its own side
+- `pytest` from the distribution root runs the protocol, verification and network tests; a role implementation tests its own side
   in its own repository.
 - `GET /status` of a node shows its role, protocol and schema version, debug flag, ledger head and
   latest checkpoint.
@@ -51,16 +51,17 @@ extension brings storage, jobs, the public API and the status page for that role
 <!-- index CONTRACT.md -->
 Sections of `CONTRACT.md`, as that file stands now:
 
-- `26-39` **At a glance**
-- `40-93` **Using it**
-  - `70-77` Status page and translations
-  - `78-93` Debug mode
-- `94-127` **Configuration**
-- `128-158` **Protocols**
-- `159-211` **Public API**
-  - `189-203` Integrity records
-  - `204-211` Reference manifests
-- `212-223` **Trust score**
-- `224-234` **Security notes**
-- `235-242` **Limits**
+- `27-40` **At a glance**
+- `41-94` **Using it**
+  - `71-78` Status page and translations
+  - `79-94` Debug mode
+- `95-129` **Configuration**
+- `130-160` **Protocols**
+- `161-213` **Public API**
+  - `191-205` Integrity records
+  - `206-213` Reference manifests
+- `214-233` **Trust score**
+- `234-244` **Security notes**
+- `245-253` **Limits**
+- `254-275` **Verification rules**
 <!-- /index -->

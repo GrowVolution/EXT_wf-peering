@@ -4,18 +4,19 @@
 Read this file in parts. Each range is `first-last` as the file stands now — open one with the Read
 tool's `offset`/`limit`, or `sed -n 'first,lastp'`.
 
-- `26-39` **At a glance**
-- `40-93` **Using it**
-  - `70-77` Status page and translations
-  - `78-93` Debug mode
-- `94-127` **Configuration**
-- `128-158` **Protocols**
-- `159-211` **Public API**
-  - `189-203` Integrity records
-  - `204-211` Reference manifests
-- `212-223` **Trust score**
-- `224-234` **Security notes**
-- `235-242` **Limits**
+- `27-40` **At a glance**
+- `41-94` **Using it**
+  - `71-78` Status page and translations
+  - `79-94` Debug mode
+- `95-129` **Configuration**
+- `130-160` **Protocols**
+- `161-213` **Public API**
+  - `191-205` Integrity records
+  - `206-213` Reference manifests
+- `214-233` **Trust score**
+- `234-244` **Security notes**
+- `245-253` **Limits**
+- `254-275` **Verification rules**
 <!-- /index -->
 
 The integration surface of the `wf-peering` extension: how a process expands it, the settings it
@@ -122,6 +123,7 @@ extension; a role implementation lists the ones that matter to it in its own con
 | `PEERING_MAX_RESPONSE_BYTES`     | `2097152`                       | Upper bound for any response body this node reads.                                            |
 | `PEERING_PROBE_RETENTION_DAYS`   | `30`                            | How long probe results and trust snapshots are kept.                                          |
 | `PEERING_PEER_INACTIVE_DAYS`     | `30`                            | Days without contact after which a peer becomes inactive (see below). `0` keeps peers active. |
+| `PEERING_OBSERVER_TENURE_HOURS`  | `24` (`0` in debug mode)        | Hours a verified peer is known under its key before it counts as an independent observer.     |
 | `PEERING_LEDGER_PAGE`            | `500`                           | Ledger entries per page (10–2000).                                                            |
 | `PEERING_MODELS_DB_BIND`         | —                               | A SQLAlchemy bind key for the `peering_*` tables.                                             |
 
@@ -214,7 +216,15 @@ not list is reported as `NOT_IN_REFERENCE`, never as a mismatch.
 `0–100` from five weighted categories — integrity 35, keys 25, reachability 15, history 15, diversity 10.
 Severe findings cap the score (critical 20, high 60) instead of being averaged away; fewer than two
 independent observers cap it at 70. Observers count as independent only when they share no /24 or /48
-network, registrable domain, certificate key or node key with the host or each other.
+network, registrable domain, certificate key or node key with the host or each other, and only once they
+have been known under their current key for `PEERING_OBSERVER_TENURE_HOURS` — until then they count in
+the population as `seasoning`, so peers that appear all at once cannot vouch for anything yet.
+
+Trust grows with a record over time. The history category weighs `checkpoint_track_record` (the share of
+verified daily checkpoints among the last 30), `observation_tenure` (days since this node's first
+checkpoint, full after 30) and, per peer, `peer_tenure` (days since the peer was first seen or last
+changed its key, full after 30); reachability weighs uptime over 24 hours, 7 and 30 days. A new node is
+therefore assessed but not yet at its full score, and a changed key starts its tenure again.
 
 Every assessment discloses its signals, their age and its **basis** (`complete`, `partial`, `insufficient`,
 `stale`, `none`), and whether the node ran in debug mode (`debug`). Without at least one independent observer or with too little data the status is
@@ -240,3 +250,26 @@ Every assessment discloses its signals, their age and its **basis** (`complete`,
 - The independence check sees infrastructure, not operators. Two peers of one person on unrelated
   providers count as independent.
 - One process per node: the scheduler and the in-memory link state are not shared between workers.
+
+## Verification rules
+
+`LedgerService.check_head(remote, expected_key=None, origin=None, max_age=600)` returns `None` or
+`INVALID_HEAD`, `INVALID_HEAD_SIGNATURE`, `HEAD_KEY_MISMATCH`, `HEAD_SIGNER_MISMATCH`,
+`HEAD_ORIGIN_MISMATCH`, `SCHEMA_MISMATCH`, `STALE_HEAD`. It verifies the existing signed format,
+checks nonnegative integer coordinates and hexadecimal roots, and accepts at most 60 seconds of
+future clock skew. A caller may disable the age gate with `max_age=None` for archived evidence.
+`PeerService.compare_head(..., expected_key=None)` answers `unknown` with `error` on verification
+failure. Only `match` and `behind`, with a successful identity probe no older than two hours, count
+as verified observers. An ahead history has no verified common prefix yet.
+
+`CheckpointService.remember_remote(body, via, expected_key=None)` checks origin/schema, ledger
+shape and the replayed-state root, with optional sender-key binding (`KEY_MISMATCH`).
+Direct probes bind to the node statement.
+Equal-size checkpoint agreement requires equal ledger and replayed-state roots; several different
+checkpoints by one node for one day count as one divergent observer.
+
+`netcheck.tls_context()` provides a process-cached TLS context. HTTP response reading has a total
+`PEERING_REQUEST_TIMEOUT` deadline, requests identity encoding and rejects other content encodings
+with `ENCODING_NOT_ALLOWED`. Ambiguous paths return `INVALID_PATH`. Deployments must allow identity
+responses; the response-size limit applies to the raw, uncompressed body. `PEERING_ALLOW_INSECURE`
+accepts explicit true values (`True`, `1`, `"1"`, `"true"`, `"True"`); false strings do not enable it.

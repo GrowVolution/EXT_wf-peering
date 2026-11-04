@@ -101,7 +101,7 @@
         children.push(el("p", {},
             `${t("COMPLETENESS")}: ${host.completeness}% · ${t("BASIS")}: ${host.basis} · ${t("OBSERVERS")}: ${host.independent_observers}`))
         children.push(el("p", { class: "muted" },
-            `${t("COUNTS")}: ${population.known ?? 0} / ${population.reported ?? 0} / ${population.reachable ?? 0} / ${population.verified ?? 0}`))
+            `${t("COUNTS")}: ${population.known ?? 0} / ${population.reported ?? 0} / ${population.reachable ?? 0} / ${population.verified ?? 0} / ${population.seasoning ?? 0}`))
         if (host.caps?.length) children.push(el("ul", { class: "list" }, host.caps.map(cap =>
             el("li", {}, el("span", { class: "badge bad", text: cap.severity }), ` ${cap.signal} → max ${cap.cap}`))))
         children.push(el("details", {}, el("summary", { text: `${t("SIGNALS")} (${host.signals.length})` }),

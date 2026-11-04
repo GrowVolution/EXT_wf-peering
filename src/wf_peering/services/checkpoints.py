@@ -1,8 +1,8 @@
 from webfluid.core.ext import db
 from webfluid.utils.logging import factory as log_factory
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
-from datetime import datetime, timedelta, UTC
+from datetime import date, datetime, timedelta, UTC
 import asyncio, json
 
 from wf_peering.exceptions import IntegrityRecordError
@@ -143,19 +143,67 @@ class CheckpointService:
             return [CheckpointService.serialize(row) for row in result.all()]
 
     @staticmethod
+    async def track_record(days: int = 30) -> dict:
+        async with db.async_executor(model=Checkpoint) as e:
+            first = (await e.exec(select(func.min(Checkpoint.day)), scalars=False)).first()
+            result = await e.exec(select(Checkpoint.day, Checkpoint.status, Checkpoint.computed_at)
+                                  .order_by(Checkpoint.day.desc()).limit(days), scalars=False)
+            rows = list(result.all())
+        first_day = first[0] if first else None
+        streak = 0
+        for row in rows:
+            if row.status != "verified": break
+            streak += 1
+        try: tenure = (datetime.now(UTC).date() - date.fromisoformat(first_day)).days if first_day else 0
+        except ValueError: tenure = 0
+        return {
+            "days": len(rows),
+            "verified": sum(1 for row in rows if row.status == "verified"),
+            "streak": streak,
+            "first_day": first_day,
+            "tenure_days": max(0, tenure),
+            "latest_at": rows[0].computed_at if rows else None
+        }
+
+    @staticmethod
     def check_signed(body: dict) -> tuple[dict | None, str | None]:
+        if not isinstance(body, dict): return None, "NO_CHECKPOINT"
         content, signature = (body or {}).get("checkpoint"), (body or {}).get("signature")
         if not isinstance(content, dict): return None, "NO_CHECKPOINT"
         key = content.get("key")
         if not valid_ed25519(key) or content.get("node") != fingerprint(key): return content, "INVALID_KEY"
         if not verify(key, CONTEXT, content, signature or ""): return content, "INVALID_SIGNATURE"
         if (body or {}).get("hash") not in (None, digest(content)): return content, "HASH_MISMATCH"
+        if content.get("origin") != settings.assessed: return content, "ORIGIN_MISMATCH"
+        if type(content.get("protocol")) is not int or type(content.get("schema")) is not int \
+                or content["protocol"] != PROTOCOL_VERSION or content["schema"] != SCHEMA_VERSION:
+            return content, "SCHEMA_MISMATCH"
+        if type(content.get("v")) is not int or content["v"] != 1 or content.get("role") not in ("host", "peer"):
+            return content, "INVALID_CHECKPOINT"
+        ledger = content.get("ledger")
+        if not isinstance(ledger, dict) or type(ledger.get("size")) is not int or ledger["size"] < 0:
+            return content, "INVALID_CHECKPOINT"
+        for field in ("root", "head"):
+            value = ledger.get(field)
+            if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+                return content, "INVALID_CHECKPOINT"
+        state = content.get("state")
+        if not isinstance(state, dict): return content, "INVALID_CHECKPOINT"
+        value = state.get("root")
+        if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+            return content, "INVALID_CHECKPOINT"
+        try:
+            entries.parse_ts(f"{content.get('day')}T00:00:00Z")
+            entries.parse_ts(content.get("computed_at"))
+        except ValueError: return content, "INVALID_CHECKPOINT"
         return content, None
 
     @classmethod
-    async def remember_remote(cls, body: dict, via: str) -> str | None:
+    async def remember_remote(cls, body: dict, via: str, expected_key: str | None = None) -> str | None:
         content, problem = cls.check_signed(body)
         if content is None: return problem
+        if not problem and expected_key is not None and content["key"] != expected_key:
+            problem = "KEY_MISMATCH"
         if problem:
             await ConflictService.record("invalid-checkpoint", "critical",
                                    f"A checkpoint attributed to {content.get('node')} failed verification: {problem}",
@@ -208,11 +256,20 @@ class CheckpointService:
         size, mine = own_content["ledger"]["size"], own_content["ledger"]["root"]
         local_size, _ = await LedgerService.head()
         rows = []
+        by_node = {}
         for item in await cls.remote(day):
+            by_node.setdefault(item["node"], []).append(item)
+        for node, checkpoints in by_node.items():
+            item = checkpoints[0]
             ledger = (item["content"].get("ledger") or {})
+            if not isinstance(ledger, dict): continue
             other_size, other_root = ledger.get("size"), ledger.get("root")
-            if not isinstance(other_size, int): continue
-            if other_size == size: verdict = "match" if other_root == mine else "diverged"
+            if type(other_size) is not int or other_size < 0: continue
+            if len({checkpoint["hash"] for checkpoint in checkpoints}) > 1: verdict = "diverged"
+            elif other_size == size:
+                state = item["content"].get("state")
+                same_state = isinstance(state, dict) and state.get("root") == own_content["state"]["root"]
+                verdict = "match" if other_root == mine and same_state else "diverged"
             elif other_size <= local_size:
                 _, at = await LedgerService.root(other_size)
                 verdict = "consistent-prefix" if at == other_root else "diverged"

@@ -147,8 +147,9 @@ def transition(state: ActionState, target: str, params: dict, result: dict | Non
     if prior is None and not params.get("replace"):
         if values is None:
             return { "flags": [Flag("BASELINE_UNKNOWN", "info")], "execution": "unverifiable" }
-        consistent = result.get("state") == claimed and all(values.get(k) == v for k,
-                                                            v in (params.get("set") or {}).items())             and not any(k in values for k in params.get("unset") or [])
+        changed = (params.get("set") or {}).items()
+        consistent = result.get("state") == claimed and all(values.get(k) == v for k, v in changed) \
+            and not any(k in values for k in params.get("unset") or [])
         if not consistent:
             return { "flags": [Flag("RESULT_MISMATCH", "critical")], "execution": "mismatch" }
         state.targets[target] = values

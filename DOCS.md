@@ -52,6 +52,14 @@ and a score without at least two independent observers is capped at 70. Without 
 observer, or with too little data, the status is **unclear** — never green. Every report discloses
 its signals, their age and the basis it was computed on.
 
+**Trust takes time.** A record counts for more the longer it holds: the share of verified daily
+checkpoints over the last 30 days, how long a node has been checkpointing at all, how long each peer
+has been known under its current key, and uptime over 24 hours, 7 and 30 days. A new node starts
+assessed but below its full score and reaches it after 30 days of consistent behaviour. A peer only
+counts as an independent observer after `PEERING_OBSERVER_TENURE_HOURS` (24) under its key — until
+then it is listed as *seasoning* — so a crowd of peers that turns up at once cannot vouch for a host,
+and a node that changes its key starts over.
+
 ---
 
 ## Two roles, one package
@@ -131,10 +139,10 @@ data is ever replicated.
 wf ocean install -e peering --prefer-stable
 ```
 
-or, from a checkout, `pip install -e extensions/peering`. The test suite covers the protocol:
+or, from a checkout, `pip install -e .`. The test suite covers the protocol:
 
 ```bash
-pip install -e "extensions/peering[test]"
+pip install -e ".[test]"
 pytest
 ```
 
@@ -145,14 +153,16 @@ canonical JSON and signatures must reproduce byte for byte.
 
 ## Troubleshooting
 
-| You see                                       | Because                                                                                   |
-|-----------------------------------------------|-------------------------------------------------------------------------------------------|
-| Expansion raises a `FrameworkException`       | A required battery is not enabled; the message names it                                   |
-| Requests fail with `HTTPS_REQUIRED`           | A node is on `http` or a local address outside debug mode — set `PEERING_ALLOW_INSECURE` for development only |
-| The trust status stays **unclear**            | There is no independent observer yet, or not enough data                                  |
-| Peers report a URL mismatch                   | The host is reached under more than one address                                           |
-| A conflict about a changed node key           | The node lost its key file, or someone else answers under its address                     |
-| A peer is missing from the statistics         | It was not seen for `PEERING_PEER_INACTIVE_DAYS` and counts as inactive until it is again |
+| You see                                     | Because                                                                                                       |
+|---------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| Expansion raises a `FrameworkException`     | A required battery is not enabled; the message names it                                                       |
+| Requests fail with `HTTPS_REQUIRED`         | A node is on `http` or a local address outside debug mode — set `PEERING_ALLOW_INSECURE` for development only |
+| The trust status stays **unclear**          | There is no independent observer yet, or not enough data                                                      |
+| Verified peers do not count as independent  | They are still *seasoning*: known for less than `PEERING_OBSERVER_TENURE_HOURS`                               |
+| A healthy new node is not at its full score | Its history is short; track record and tenure fill up over 30 days                                            |
+| Peers report a URL mismatch                 | The host is reached under more than one address                                                               |
+| A conflict about a changed node key         | The node lost its key file, or someone else answers under its address                                         |
+| A peer is missing from the statistics       | It was not seen for `PEERING_PEER_INACTIVE_DAYS` and counts as inactive until it is again                     |
 
 ---
 
@@ -161,3 +171,16 @@ canonical JSON and signatures must reproduce byte for byte.
 - [CONTRACT.md](src/wf_peering/.agents/CONTRACT.md) — expansion, every setting, the signature contexts, the public API, limits
 - [CHANGELOG.md](CHANGELOG.md) — what changed, release by release
 - [.agents/SKILL.md](src/wf_peering/.agents/SKILL.md) — how a coding agent works on or with the extension
+
+## Verification and resource limits
+
+Heads are accepted only after signature, origin, key, coordinate and freshness checks. A remote
+history ahead of the local copy is unverified until a common prefix can be checked. Old probes
+leave the verified observer population after two hours. Checkpoint agreement compares replayed
+state as well as the ledger when sizes match, and counts an equivocating node only once.
+
+Every HTTP response must finish within the configured request timeout and fit the byte limit.
+The client requests uncompressed responses and rejects compressed bodies before decompression.
+Operators serving node APIs and reference manifests must support `Accept-Encoding: identity`.
+The public TLS-context helper shares certificate configuration within a process; restart after
+changing its trust store. No protocol/schema version or database migration is required.

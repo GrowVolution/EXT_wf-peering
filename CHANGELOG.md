@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a1 — unreleased
+## 1.0a1
 
 First version: the node core both roles of the peering network run — protocols, storage,
 verification, checkpoints, the trust assessment and the public API handlers — in one package, so
@@ -60,3 +60,31 @@ coding agent how to work on it or with it. Nothing in the package's API changed 
   it was skipped on any host that needs more than a few seconds to enable its Additives, so the node
   start, the connection reset, the checkpoint backfill, the role's startup and the first probes, ledger
   verification and trust assessment never ran.
+
+- Trust builds up over time. The history category weighs `checkpoint_track_record` (verified daily
+  checkpoints among the last 30), `observation_tenure` (days since the node's first checkpoint) and,
+  per peer, `peer_tenure` (days since it was first seen or last changed its key); reachability adds
+  `uptime_30d`. Tenure reaches its full value after 30 days. A verified peer counts as an independent
+  observer only after `PEERING_OBSERVER_TENURE_HOURS` (24, `0` turns it off, debug mode ignores it)
+  under its current key; until then the population reports it as `seasoning`, and the status page
+  shows that count.
+- The expansion error for a missing `NodeRole` names the two roles instead of the applications that
+  provide them.
+
+### Audit hardening
+
+- `LedgerService.check_head(remote, expected_key=None, origin=None, max_age=600)` validates signed
+  heads before comparison: signer identity, key binding, schema, origin, integer sequence, digests,
+  timestamp and empty-ledger consistency. Timestamps allow up to 60 seconds of future clock skew.
+- Verified observer counts require a recent successful probe and a matching or verified-prefix head;
+  ahead and empty histories do not establish consistency. Prefix comparisons also check the root.
+- Checkpoints reject foreign origins, incompatible schemas, malformed ledger coordinates and state roots.
+  `remember_remote(..., expected_key=None)` lets a transport bind a checkpoint to its authenticated
+  sender. Agreement counts a node once, treats same-day equivocation as divergence and compares
+  replayed state roots when ledger sizes are equal.
+- Outbound HTTP uses a total response deadline and identity encoding. Compressed responses are
+  refused before decompression (`ENCODING_NOT_ALLOWED`); size limits still apply. Ambiguous paths
+  are rejected. `netcheck.tls_context()` is the shared, cached TLS context factory.
+- The string `"False"` no longer enables insecure networking. `cryptography>=50.0.0` is declared directly.
+- Merkle-root hashing runs off the event loop. Protocol and schema versions remain 1: the signed
+  formats are unchanged; verification of the existing format is stricter.

@@ -2,6 +2,7 @@ from webfluid.core.ext import db
 from webfluid.utils.logging import factory as log_factory
 from sqlalchemy import select, func
 from sqlalchemy.exc import IntegrityError
+from datetime import datetime, UTC
 import asyncio, json
 
 from wf_peering.exceptions import CanonicalError, LedgerError
@@ -9,6 +10,7 @@ from wf_peering.models.ledger import LedgerEntry
 from wf_peering.protocol import entries
 from wf_peering.protocol.canonical import canonical_text
 from wf_peering.protocol.merkle import root, inclusion_proof, consistency_proof
+from wf_peering.protocol.signing import fingerprint, valid_ed25519, verify
 from wf_peering.services.accounts import AccountService
 from wf_peering.services.conflicts import ConflictService
 from wf_peering.services.identity import IdentityService
@@ -51,6 +53,31 @@ class LedgerService:
     @classmethod
     def unsubscribe(cls, listener):
         cls._listeners.discard(listener)
+
+    @staticmethod
+    def check_head(remote, expected_key: str | None = None, origin: str | None = None,
+                   max_age: int | None = 600) -> str | None:
+        if not isinstance(remote, dict) or not isinstance(remote.get("head"), dict): return "INVALID_HEAD"
+        head, key = remote["head"], remote.get("key")
+        if not valid_ed25519(key) or not verify(key, entries.HEAD_CONTEXT, head, remote.get("signature")):
+            return "INVALID_HEAD_SIGNATURE"
+        if expected_key is not None and key != expected_key: return "HEAD_KEY_MISMATCH"
+        if remote.get("signer") not in (None, fingerprint(key)): return "HEAD_SIGNER_MISMATCH"
+        if type(head.get("protocol")) is not int or type(head.get("schema")) is not int \
+                or head["protocol"] != PROTOCOL_VERSION or head["schema"] != SCHEMA_VERSION:
+            return "SCHEMA_MISMATCH"
+        if origin is not None and head.get("origin") != origin: return "HEAD_ORIGIN_MISMATCH"
+        size = head.get("seq")
+        if type(size) is not int or not 0 <= size <= 2 ** 53 - 1: return "INVALID_HEAD"
+        for field in ("hash", "root"):
+            value = head.get(field)
+            if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+                return "INVALID_HEAD"
+        if size == 0 and (head["hash"] != entries.GENESIS or head["root"] != root([])): return "INVALID_HEAD"
+        try: age = (datetime.now(UTC) - entries.parse_ts(head.get("ts"))).total_seconds()
+        except ValueError: return "INVALID_HEAD"
+        if max_age is not None and not -60 <= age <= max_age: return "STALE_HEAD"
+        return None
 
     @staticmethod
     async def head() -> tuple[int, str]:
@@ -121,9 +148,12 @@ class LedgerService:
 
     @classmethod
     async def ingest(cls, item: dict, host_key: str) -> str:
+        if not isinstance(item, dict): raise LedgerError("INVALID_ENTRY")
         content, signature = item.get("content"), item.get("signature")
         issues = entries.problems(content)
-        if issues: raise LedgerError("INVALID_ENTRY", { "issues": issues, "seq": (content or {}).get("seq") })
+        if issues:
+            raise LedgerError("INVALID_ENTRY", { "issues": issues,
+                                                "seq": content.get("seq") if isinstance(content, dict) else None })
 
         try: value = entries.entry_hash(content)
         except CanonicalError: raise LedgerError("INVALID_ENTRY", { "issues": ["NOT_CANONICALIZABLE"] })
@@ -180,7 +210,8 @@ class LedgerService:
             stmt = select(LedgerEntry).where(LedgerEntry.seq >= max(1, start))
             if end is not None: stmt = stmt.where(LedgerEntry.seq <= end)
             if kind:
-                stmt = stmt.where(LedgerEntry.kind.like(kind[:-1] + "%") if kind.endswith("*") else LedgerEntry.kind == kind)
+                matches = LedgerEntry.kind.like(kind[:-1] + "%") if kind.endswith("*") else LedgerEntry.kind == kind
+                stmt = stmt.where(matches)
             if subject: stmt = stmt.where(LedgerEntry.subject == subject)
             result = await e.exec(stmt.order_by(LedgerEntry.seq).limit(limit))
             return [LedgerService.serialize(row) for row in result.all()]
@@ -196,7 +227,7 @@ class LedgerService:
     @classmethod
     async def root(cls, size: int | None = None) -> tuple[int, str]:
         leaves = await cls.leaves(size)
-        return len(leaves), root(leaves)
+        return len(leaves), await asyncio.to_thread(root, leaves)
 
     @classmethod
     async def proof(cls, seq: int, size: int | None = None) -> dict:

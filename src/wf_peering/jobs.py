@@ -90,7 +90,7 @@ async def probes():
                         await CheckpointService.remember_remote(
                             { "checkpoint": item["content"], "signature": item.get("signature"),
                              "hash": item.get("hash") },
-                            via="direct"
+                            via="direct", expected_key=report["node"]["key"]
                         )
         except CheckError:
             pass

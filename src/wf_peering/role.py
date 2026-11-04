@@ -1,5 +1,7 @@
 from datetime import datetime
 
+_role: NodeRole | None = None
+
 
 def use(role: NodeRole) -> NodeRole:
     global _role
@@ -46,5 +48,3 @@ class NodeRole:
     def alert(self, data: dict) -> None:
         pass
 
-
-_role: NodeRole | None = None

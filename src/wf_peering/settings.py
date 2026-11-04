@@ -35,7 +35,7 @@ def configure(config, role: str, root: Path) -> Settings:
     settings.references = dict(config.get("PEERING_TRUSTED_REFERENCES") or {})
     settings.reference_hosts = list(config.get("PEERING_REFERENCE_HOSTS") or ["raw.githubusercontent.com"])
     settings.debug = DEBUG
-    settings.allow_insecure = bool(config.get("PEERING_ALLOW_INSECURE")) or DEBUG
+    settings.allow_insecure = config.get("PEERING_ALLOW_INSECURE") in (True, 1, "1", "true", "True") or DEBUG
     settings.max_peers = int(config.get("PEERING_MAX_PEERS") or 64)
     settings.registrations_per_hour = int(config.get("PEERING_REGISTRATIONS_PER_HOUR") or 20)
     settings.max_response_bytes = int(config.get("PEERING_MAX_RESPONSE_BYTES") or 2 * 1024 * 1024)
@@ -52,6 +52,8 @@ def configure(config, role: str, root: Path) -> Settings:
     settings.probe_retention_days = int(config.get("PEERING_PROBE_RETENTION_DAYS") or 30)
     inactive_days = config.get("PEERING_PEER_INACTIVE_DAYS")
     settings.peer_inactive_days = 30 if inactive_days is None else max(0, int(inactive_days))
+    tenure = config.get("PEERING_OBSERVER_TENURE_HOURS")
+    settings.observer_tenure_hours = 24 if tenure is None else max(0, int(tenure))
     settings.ledger_page = max(10, min(int(config.get("PEERING_LEDGER_PAGE") or 500), 2000))
 
     if role == "peer" and not settings.host:
@@ -87,6 +89,7 @@ class Settings:
     heartbeat_interval: int = 30
     probe_retention_days: int = 30
     peer_inactive_days: int = 30
+    observer_tenure_hours: int = 24
     ledger_page: int = 500
 
     def api_of(self, url: str | None) -> str:

@@ -27,7 +27,7 @@ class Peering(FluidExtension):
             raise FrameworkException(f"{EXT_ID} is already expanded for another application or role.")
         if not isinstance(role, NodeRole):
             raise FrameworkException(
-                f"{EXT_ID} needs a NodeRole: the peering Additive provides the host role, the peering app the peer role."
+                f"{EXT_ID} needs a NodeRole: the application that expands it runs either the host or the peer role."
             )
         if not enabled("EXT_SQLALCHEMY"):
             raise FrameworkException(f"EXT_SQLALCHEMY is required for {EXT_ID} to work.")

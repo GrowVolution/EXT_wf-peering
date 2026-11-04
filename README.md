@@ -72,13 +72,22 @@ status page it brings are described in [CONTRACT.md](src/wf_peering/.agents/CONT
 ## Installation and tests
 
 ```bash
-pip install -e extensions/peering          # or: wf ocean install -e peering
-pip install -e "extensions/peering[test]"
-pytest                                      # in extensions/peering: protocol tests
+pip install -e .          # or: wf ocean install -e peering
+pip install -e ".[test]"
+pytest                                      # from this distribution: protocol and service tests
 ```
 
 These tests cover the protocol. A role implementation tests its own side against this extension in its
 own repository.
+
+---
+
+## Verification
+
+Signed heads and checkpoints are checked against their network and signing identity before they
+influence trust. Unverified ahead histories do not add verified observers; equal-size checkpoints
+also compare replayed state. HTTP reads have size and total-time limits and reject compression.
+See [DOCS.md](DOCS.md#verification-and-resource-limits) and [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

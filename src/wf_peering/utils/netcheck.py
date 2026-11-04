@@ -1,6 +1,7 @@
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from datetime import datetime, UTC
+from functools import lru_cache
 from urllib.parse import urlsplit
 import asyncio, hashlib, httpx, json, socket, ssl, time
 
@@ -29,12 +30,6 @@ def _gate() -> asyncio.Semaphore:
     global _semaphore
     if _semaphore is None: _semaphore = asyncio.Semaphore(CONCURRENCY)
     return _semaphore
-
-
-def _context() -> ssl.SSLContext:
-    context = ssl.create_default_context()
-    context.minimum_version = ssl.TLSVersion.TLSv1_2
-    return context
 
 
 def _name(entries) -> str:
@@ -86,7 +81,7 @@ async def tls(where: Target, address: str) -> dict:
     writer = None
     try:
         _, writer = await asyncio.wait_for(asyncio.open_connection(
-            address, where.port, ssl=_context(), server_hostname=where.host
+            address, where.port, ssl=tls_context(), server_hostname=where.host
         ), timeout=settings.timeout)
         tls_object = writer.get_extra_info("ssl_object")
         info = tls_object.getpeercert()
@@ -123,23 +118,28 @@ async def tls(where: Target, address: str) -> dict:
 
 
 async def fetch(where: Target, address: str, path: str, max_bytes: int | None = None) -> dict:
-    if not path.startswith("/") or path.startswith("//"): raise CheckError("INVALID_PATH")
+    if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") \
+            or "\\" in path or "#" in path or any(ord(c) < 0x21 or ord(c) == 0x7f for c in path):
+        raise CheckError("INVALID_PATH")
     limit = max_bytes or settings.max_response_bytes
     default = 443 if where.scheme == "https" else 80
-    host_header = where.host if where.port == default else f"{where.host}:{where.port}"
+    host_header = _literal(where.host) if where.port == default else f"{_literal(where.host)}:{where.port}"
     url = f"{where.scheme}://{_literal(address)}:{where.port}{path}"
     extensions = { "sni_hostname": where.host } if where.scheme == "https" else {}
     started = time.monotonic()
     try:
-        async with httpx.AsyncClient(
-                verify=_context(), timeout=httpx.Timeout(settings.timeout),
+        async with asyncio.timeout(settings.timeout), httpx.AsyncClient(
+                verify=tls_context(), timeout=httpx.Timeout(settings.timeout),
                 follow_redirects=False, trust_env=False
         ) as client:
             async with client.stream("GET", url, headers={
-                "Host": host_header, "Accept": "application/json, */*;q=0.5", "User-Agent": USER_AGENT
+                "Host": host_header, "Accept": "application/json, */*;q=0.5", "User-Agent": USER_AGENT,
+                "Accept-Encoding": "identity"
             }, extensions=extensions) as response:
+                if response.headers.get("content-encoding", "identity").lower() != "identity":
+                    raise CheckError("ENCODING_NOT_ALLOWED")
                 chunks, size = [], 0
-                async for chunk in response.aiter_bytes():
+                async for chunk in response.aiter_raw():
                     size += len(chunk)
                     if size > limit: raise CheckError("RESPONSE_TOO_LARGE")
                     chunks.append(chunk)
@@ -149,11 +149,12 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
                     "type": response.headers.get("content-type", ""),
                     "latency_ms": int((time.monotonic() - started) * 1000)
                 }
-    except httpx.TimeoutException as exc: raise CheckError("TIMEOUT") from exc
+    except (TimeoutError, httpx.TimeoutException) as exc: raise CheckError("TIMEOUT") from exc
     except httpx.ConnectError as exc:
         text = str(exc)
         if "CERTIFICATE_VERIFY_FAILED" in text:
-            code = "HOSTNAME_MISMATCH" if "mismatch" in text.lower() or "doesn't match" in text.lower() else "CERT_INVALID"
+            mismatch = "mismatch" in text.lower() or "doesn't match" in text.lower()
+            code = "HOSTNAME_MISMATCH" if mismatch else "CERT_INVALID"
             raise CheckError(code, text[:200]) from exc
         raise CheckError("UNREACHABLE", text[:200]) from exc
     except httpx.HTTPError as exc: raise CheckError("HTTP_FAILED", str(exc)[:200]) from exc
@@ -180,16 +181,19 @@ async def get(url: str, path: str, max_bytes: int | None = None, allowed_ports=(
 async def get_json(url: str, path: str, max_bytes: int | None = None) -> tuple[int, object, dict]:
     result = await get(url, path, max_bytes)
     try: data = json.loads(result["body"].decode("utf-8")) if result["body"] else None
-    except (UnicodeDecodeError, ValueError): data = None
+    except (UnicodeDecodeError, ValueError, RecursionError): data = None
     return result["status"], data, result
 
 
 async def reference(url: str, max_bytes: int = 512 * 1024) -> bytes:
     if not isinstance(url, str) or not url.startswith("https://"):
         raise CheckError("REFERENCE_NOT_HTTPS")
-    parts = urlsplit(url)
-    if parts.hostname not in settings.reference_hosts or parts.username or parts.password or parts.port not in (None,
-                                                                                                                443):
+    try:
+        parts = urlsplit(url)
+        port = parts.port
+    except ValueError as exc: raise CheckError("REFERENCE_HOST_NOT_ALLOWED") from exc
+    if parts.hostname not in settings.reference_hosts or parts.username is not None or parts.password is not None \
+            or port not in (None, 443) or parts.fragment:
         raise CheckError("REFERENCE_HOST_NOT_ALLOWED", parts.hostname or "")
     path = parts.path + (f"?{parts.query}" if parts.query else "")
     async with _gate():
@@ -217,3 +221,8 @@ async def inspect(url: str) -> dict:
     async with _gate():
         report["tls"] = await tls(where, address)
     return report
+@lru_cache(maxsize=1)
+def tls_context() -> ssl.SSLContext:
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
