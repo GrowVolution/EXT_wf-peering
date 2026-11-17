@@ -14,9 +14,9 @@ tool's `offset`/`limit`, or `sed -n 'first,lastp'`.
   - `191-205` Integrity records
   - `206-213` Reference manifests
 - `214-233` **Trust score**
-- `234-244` **Security notes**
-- `245-253` **Limits**
-- `254-275` **Verification rules**
+- `234-247` **Security notes**
+- `248-256` **Limits**
+- `257-278` **Verification rules**
 <!-- /index -->
 
 The integration surface of the `wf-peering` extension: how a process expands it, the settings it
@@ -238,6 +238,9 @@ Every assessment discloses its signals, their age and its **basis** (`complete`,
   plaintext profile data is ever replicated.
 - Every outgoing request goes through one policy: `https` only (unless `PEERING_ALLOW_INSECURE`), global
   addresses only, DNS resolved once and pinned with SNI, bounded sizes and timeouts, no proxies, no redirects.
+  Reference manifests are stricter and ignore `PEERING_ALLOW_INSECURE` and debug mode: they are fetched only
+  over `https` on port 443 from a host in `PEERING_REFERENCE_HOSTS`; anything else is reported as
+  `REFERENCE_NOT_HTTPS` or `REFERENCE_HOST_NOT_ALLOWED` and the artifact stays unreferenced.
 - The node key never leaves the node; the key file is created with mode `0600`.
 - A host that rewrites, truncates or forks its history is caught by the peers' verified copies and recorded
   as a critical conflict with the conflicting signed evidence.

@@ -61,7 +61,7 @@ Sections of `CONTRACT.md`, as that file stands now:
   - `191-205` Integrity records
   - `206-213` Reference manifests
 - `214-233` **Trust score**
-- `234-244` **Security notes**
-- `245-253` **Limits**
-- `254-275` **Verification rules**
+- `234-247` **Security notes**
+- `248-256` **Limits**
+- `257-278` **Verification rules**
 <!-- /index -->
