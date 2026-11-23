@@ -65,7 +65,7 @@ class CheckpointService:
                 "v": 1,
                 "node": IdentityService.node_id(),
                 "key": IdentityService.public_key(),
-                "role": settings.role,
+                "role": settings.legacy_role,
                 "origin": settings.assessed,
                 "day": day,
                 "status": status,

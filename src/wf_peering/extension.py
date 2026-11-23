@@ -27,7 +27,7 @@ class Peering(FluidExtension):
             raise FrameworkException(f"{EXT_ID} is already expanded for another application or role.")
         if not isinstance(role, NodeRole):
             raise FrameworkException(
-                f"{EXT_ID} needs a NodeRole: the application that expands it runs either the host or the peer role."
+                f"{EXT_ID} needs a NodeRole: the application that expands it runs the app, master or peer role."
             )
         if not enabled("EXT_SQLALCHEMY"):
             raise FrameworkException(f"EXT_SQLALCHEMY is required for {EXT_ID} to work.")
@@ -49,11 +49,12 @@ class Peering(FluidExtension):
         babel.update_translations("messages", translations)
         self._texts = tuple(json.loads((PACKAGE / "i18n" / "default.json").read_text(encoding="utf-8")))
 
-        fluid.static_files.add(ASSETS, PACKAGE / "static", f"{PREFIX}_static")
-        fluid.static_prefixes.add(ASSETS)
-        fluid.add_template_loader(PrefixLoader({
-            PREFIX: FileSystemLoader(PACKAGE / "templates")
-        }))
+        if role.serves_ui:
+            fluid.static_files.add(ASSETS, PACKAGE / "static", f"{PREFIX}_static")
+            fluid.static_prefixes.add(ASSETS)
+            fluid.add_template_loader(PrefixLoader({
+                PREFIX: FileSystemLoader(PACKAGE / "templates")
+            }))
 
         if settings.schedule:
             if not enabled("EXT_SCHEDULING"):
@@ -64,13 +65,16 @@ class Peering(FluidExtension):
         self._fluid = fluid
         self._role = role
 
+    async def texts(self) -> dict:
+        from webfluid.core.ext import babel
+        return { key.removeprefix(I18N_PREFIX): await babel.agettext(key) for key in self._texts }
+
     async def render_status(self, api: str) -> str:
         if self._fluid is None: Peering.raise_unexpanded()
-        from webfluid.core.ext import babel
         from webfluid.extensions.babel import get_locale
         from wf_peering.services import IdentityService
         from wf_peering.settings import settings
-        texts = { key.removeprefix(I18N_PREFIX): await babel.agettext(key) for key in self._texts }
+        texts = await self.texts()
         return await self._fluid.render(
             f"{PREFIX}/status.html", role=settings.role, node=IdentityService.node_id(), host=settings.assessed,
             api=api, static=ASSETS, texts=texts, lang=get_locale().language, debug=settings.debug

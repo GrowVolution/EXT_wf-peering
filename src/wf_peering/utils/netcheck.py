@@ -117,7 +117,8 @@ async def tls(where: Target, address: str) -> dict:
             except (asyncio.TimeoutError, OSError, ssl.SSLError): pass
 
 
-async def fetch(where: Target, address: str, path: str, max_bytes: int | None = None) -> dict:
+async def fetch(where: Target, address: str, path: str, max_bytes: int | None = None, method: str = "GET",
+                body: bytes | None = None, headers: dict | None = None) -> dict:
     if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") \
             or "\\" in path or "#" in path or any(ord(c) < 0x21 or ord(c) == 0x7f for c in path):
         raise CheckError("INVALID_PATH")
@@ -132,10 +133,11 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
                 verify=tls_context(), timeout=httpx.Timeout(settings.timeout),
                 follow_redirects=False, trust_env=False
         ) as client:
-            async with client.stream("GET", url, headers={
-                "Host": host_header, "Accept": "application/json, */*;q=0.5", "User-Agent": USER_AGENT,
-                "Accept-Encoding": "identity"
-            }, extensions=extensions) as response:
+            sent = { "Host": host_header, "Accept": "application/json, */*;q=0.5", "User-Agent": USER_AGENT,
+                     "Accept-Encoding": "identity" }
+            if body is not None: sent["Content-Type"] = "application/json"
+            sent.update(headers or {})
+            async with client.stream(method, url, headers=sent, content=body, extensions=extensions) as response:
                 if response.headers.get("content-encoding", "identity").lower() != "identity":
                     raise CheckError("ENCODING_NOT_ALLOWED")
                 chunks, size = [], 0
@@ -160,7 +162,9 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
     except httpx.HTTPError as exc: raise CheckError("HTTP_FAILED", str(exc)[:200]) from exc
 
 
-async def get(url: str, path: str, max_bytes: int | None = None, allowed_ports=(443,)) -> dict:
+async def get(url: str, path: str, max_bytes: int | None = None, allowed_ports=(443,), method: str = "GET",
+              body: bytes | None = None, headers: dict | None = None) -> dict:
+    if allowed_ports == (443,) and settings.allow_insecure: allowed_ports = (443, 80)
     async with _gate():
         where = target(url, allowed_ports)
         addresses = await resolve(where)
@@ -168,21 +172,30 @@ async def get(url: str, path: str, max_bytes: int | None = None, allowed_ports=(
         last = None
         for address in candidates[:3]:
             try:
-                result = await fetch(where, address, path, max_bytes)
+                result = await fetch(where, address, path, max_bytes, method, body, headers)
                 result["address"] = address
                 result["addresses"] = addresses
                 return result
             except CheckError as exc:
                 last = exc
-                if exc.code not in ("UNREACHABLE", "TIMEOUT"): raise
+                if exc.code not in ("UNREACHABLE", "TIMEOUT") or method != "GET": raise
         raise last or CheckError("UNREACHABLE")
+
+
+def _decode(result: dict):
+    try: return json.loads(result["body"].decode("utf-8")) if result["body"] else None
+    except (UnicodeDecodeError, ValueError, RecursionError): return None
 
 
 async def get_json(url: str, path: str, max_bytes: int | None = None) -> tuple[int, object, dict]:
     result = await get(url, path, max_bytes)
-    try: data = json.loads(result["body"].decode("utf-8")) if result["body"] else None
-    except (UnicodeDecodeError, ValueError, RecursionError): data = None
-    return result["status"], data, result
+    return result["status"], _decode(result), result
+
+
+async def post_json(url: str, path: str, body: bytes, headers: dict | None = None,
+                    max_bytes: int | None = None) -> tuple[int, object, dict]:
+    result = await get(url, path, max_bytes, method="POST", body=body, headers=headers)
+    return result["status"], _decode(result), result
 
 
 async def reference(url: str, max_bytes: int = 512 * 1024) -> bytes:

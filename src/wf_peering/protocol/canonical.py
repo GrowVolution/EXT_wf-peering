@@ -1,9 +1,10 @@
-import hashlib
+import hashlib, json
 
 from wf_peering.exceptions import CanonicalError
 
 MAX_INT = 2 ** 53 - 1
 MAX_DEPTH = 32
+MAX_DOCUMENT = 2 * 1024 * 1024
 
 _SHORT = {
     "\"": "\\\"",
@@ -83,3 +84,30 @@ def sha256_hex(data: bytes) -> str:
 def text_commitment(value) -> str | None:
     if value is None: return None
     return "sha256:" + hashlib.sha256(str(value).encode("utf-8")).hexdigest()
+
+
+def _pairs(pairs: list) -> dict:
+    out = {}
+    for key, value in pairs:
+        if key in out: raise CanonicalError("DUPLICATE_KEY")
+        out[key] = value
+    return out
+
+
+def _refuse(_value):
+    raise CanonicalError("NOT_CANONICAL")
+
+
+def strict_loads(data, max_bytes: int = MAX_DOCUMENT):
+    raw = data.encode("utf-8") if isinstance(data, str) else bytes(data)
+    if len(raw) > max_bytes: raise CanonicalError("TOO_LARGE")
+    try:
+        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_float=_refuse,
+                           parse_constant=_refuse)
+    except CanonicalError: raise
+    except RecursionError as exc: raise CanonicalError("TOO_DEEP") from exc
+    except (UnicodeDecodeError, ValueError) as exc: raise CanonicalError("NOT_JSON") from exc
+    try: canonical(value)
+    except CanonicalError as exc:
+        raise CanonicalError("TOO_DEEP" if "deeply" in str(exc) else "NOT_CANONICAL") from exc
+    return value

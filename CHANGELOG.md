@@ -2,6 +2,22 @@
 
 ## 1.0a1
 
+### Operator declarations — 21 November 2026
+
+- **`wf-net-operator-v1`.** Every master signs an operator declaration from the public fields of its
+  imprint: name, legal form, country and register entry, VAT or economic identification number, bound
+  to the network, its node key, its admitted origin and a `seq`/`prev` chain, plus a digest of the full
+  public imprint. Addresses and contact data are not part of it. Bundles and receipts carry the newest
+  declaration of each signer; any master may relay it, clients verify the original signature.
+- **Declared operators in the verdict.** `evaluate` groups proving signers by their normalised
+  identifiers (union of keys, lower bound for unresolved signers) and reports `declared_groups`,
+  `declared` and `unresolved` next to the verifier's own recognised groups. New status `declared`
+  (level `declared`) between `single-witness` and `witnessed`; `witnessed` still requires recognised
+  groups. A local assignment can merge declared operators, never split them (`LOCAL_SPLITS_DECLARED`).
+  Receipts gain the same split (`declared` never counts as `witnessed`).
+- **Vectors.** Declaration objects, negative objects and the cases `declared-*`, `local-*`; strict JSON
+  cases for nested and escaped duplicate keys and trailing data, and `wire` cases judged from raw bytes.
+
 First version: the node core both roles of the peering network run — protocols, storage,
 verification, checkpoints, the trust assessment and the public API handlers — in one package, so
 a host and its peers share one implementation.
@@ -70,6 +86,36 @@ coding agent how to work on it or with it. Nothing in the package's API changed 
   shows that count.
 - The expansion error for a missing `NodeRole` names the two roles instead of the applications that
   provide them.
+
+### Network of masters, peers and applications
+
+The host–peer topology becomes a network: masters (one primary, any number of secondaries) form it,
+default peers take part through one master without any inbound surface, and applications join it as
+peripheral participants with their own identity. `PROTOCOL.md` specifies the wire protocol so that a
+second client can implement it independently; `vectors/network.json` is its conformance test.
+
+- Roles are `app`, `master` and `peer`; `host` is accepted as the legacy name of `app`. `NodeRole`
+  gains `serves_ui` (assets and template only when true) and `shared_jobs` (the shared jobs a role
+  runs) plus `retention()`. `settings` gains `is_app`, `is_master`, `legacy_role`, `anchor`,
+  `operators`, `net_interval`, `block_interval`; `PEERING_HOST`/`PEERING_HOST_KEY` are no longer read
+  and a peer has no origin. **Upgrade:** a role that still calls itself `host` keeps working; set
+  `serves_ui = False` on a role without public pages.
+- New signed objects with their own contexts (`wf-net-genesis-v1`, `-node-`, `-join-`, `-member-`,
+  `-policy-`, `-request-`, `-app-head-`, `-seen-`, `-attest-`, `-rotate-`, `-revoke-`, `-event-`,
+  `-block-`, `-witness-v1`) in `protocol.network`; the verdict in `protocol.evidence`; the event chain
+  in `protocol.chain`; the operator assignment in `protocol.operators`. Verifiers that do not know a
+  context refuse the object. Legacy contexts and their vectors are unchanged; an application keeps
+  signing legacy statements, checkpoints and trust reports with `role: "host"`.
+- `canonical.strict_loads` parses network input and refuses duplicate keys, floats, deep nesting and
+  oversized documents.
+- `BindingService` keeps the node's network binding (founded, trusted on first use or pinned by
+  `PEERING_NETWORK_ANCHOR`) and refuses another network; `NetClient` joins a master (challenge, signed
+  join, verified admission chain) and sends signed requests; `netcheck.post_json` posts under the same
+  network policy; `IdentityService.net_statement()` signs the `wf-net-node-v1` statement.
+- Reference manifests may carry an `http` digest per version (exact served bytes, also as SRI); the
+  text normalisation applies only to `sha256`.
+- `Peering.texts()` returns the translated status page strings; `status.js` tolerates a page without
+  its score element.
 
 ### Audit hardening
 

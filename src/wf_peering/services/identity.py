@@ -63,7 +63,7 @@ class IdentityService:
         return {
             "node": cls.node_id(),
             "key": cls.public_key(),
-            "role": settings.role,
+            "role": settings.legacy_role,
             "url": settings.origin,
             "host": settings.assessed,
             "protocol": PROTOCOL_VERSION,
@@ -78,3 +78,15 @@ class IdentityService:
     def signed_statement(cls) -> dict:
         statement = cls.statement()
         return { "statement": statement, "signature": cls.sign(NODE_CONTEXT, statement) }
+
+    @classmethod
+    def net_statement(cls, net: str | None, operator: dict | None = None) -> dict:
+        from wf_peering.protocol import network
+        from wf_peering.role import current
+        body = {
+            "net": net, "role": settings.role, "url": None if settings.is_peer else settings.origin,
+            "software": (current().software or "wf-peering")[:128], "boot": cls.boot_id, "debug": settings.debug,
+            "ts": utc_now()
+        }
+        if operator and settings.is_master: body["operator"] = operator
+        return network.sign(cls.signer, network.NODE_CONTEXT, body)

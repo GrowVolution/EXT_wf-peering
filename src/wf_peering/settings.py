@@ -8,8 +8,11 @@ SCHEMA_VERSION = 1
 
 HOST_API = "/peering/api/v1"
 PEER_API = "/api/v1"
+NET_API = "/api/v1/net"
+APP_NET_API = "/peering/api/v1/net"
 HOST_SOCKET = "/peering/ws/peer"
-ROLES = ("host", "peer")
+ROLES = ("app", "master", "peer")
+ALIASES = { "host": "app" }
 
 
 def _origin(value: str | None) -> str | None:
@@ -19,15 +22,21 @@ def _origin(value: str | None) -> str | None:
     return value.lower()
 
 
+def _enabled(value) -> bool:
+    return value in (True, 1, "1", "true", "True")
+
+
 def configure(config, role: str, root: Path) -> Settings:
-    if role not in ROLES: raise ValueError(f"The peering role must be 'host' or 'peer', not {role!r}.")
+    role = ALIASES.get(role, role)
+    if role not in ROLES: raise ValueError(f"The peering role must be 'app', 'master' or 'peer', not {role!r}.")
 
     key_file = Path(config.get("PEERING_KEY_FILE") or "keys/node.key")
     if not key_file.is_absolute(): key_file = root / key_file
 
     settings.role = role
-    settings.origin = _origin(config.get("PEERING_PUBLIC_URL") or config.get("BASE_URL")) or settings.origin
-    settings.host = _origin(config.get("PEERING_HOST")) if role == "peer" else None
+    public = _origin(config.get("PEERING_PUBLIC_URL") or config.get("BASE_URL"))
+    settings.origin = None if role == "peer" else public or Settings.origin
+    settings.host = None
     settings.host_key = config.get("PEERING_HOST_KEY")
     settings.key_file = key_file
     settings.node_key = config.get("PEERING_NODE_KEY") or os.getenv("PEERING_NODE_KEY")
@@ -35,7 +44,7 @@ def configure(config, role: str, root: Path) -> Settings:
     settings.references = dict(config.get("PEERING_TRUSTED_REFERENCES") or {})
     settings.reference_hosts = list(config.get("PEERING_REFERENCE_HOSTS") or ["raw.githubusercontent.com"])
     settings.debug = DEBUG
-    settings.allow_insecure = config.get("PEERING_ALLOW_INSECURE") in (True, 1, "1", "true", "True") or DEBUG
+    settings.allow_insecure = _enabled(config.get("PEERING_ALLOW_INSECURE")) or DEBUG
     settings.max_peers = int(config.get("PEERING_MAX_PEERS") or 64)
     settings.registrations_per_hour = int(config.get("PEERING_REGISTRATIONS_PER_HOUR") or 20)
     settings.max_response_bytes = int(config.get("PEERING_MAX_RESPONSE_BYTES") or 2 * 1024 * 1024)
@@ -55,15 +64,16 @@ def configure(config, role: str, root: Path) -> Settings:
     tenure = config.get("PEERING_OBSERVER_TENURE_HOURS")
     settings.observer_tenure_hours = 24 if tenure is None else max(0, int(tenure))
     settings.ledger_page = max(10, min(int(config.get("PEERING_LEDGER_PAGE") or 500), 2000))
-
-    if role == "peer" and not settings.host:
-        raise ValueError("PEERING_HOST is required on a peer.")
+    settings.anchor = config.get("PEERING_NETWORK_ANCHOR") or None
+    settings.operators = dict(config.get("PEERING_OPERATORS") or {})
+    settings.net_interval = max(2, int(config.get("PEERING_NET_INTERVAL") or 30))
+    settings.block_interval = max(1, int(config.get("PEERING_BLOCK_INTERVAL") or 5))
     return settings
 
 
 @dataclass
 class Settings:
-    role: str = "host"
+    role: str = "app"
     origin: str = "http://localhost:8000"
     host: str | None = None
     host_key: str | None = None
@@ -91,13 +101,30 @@ class Settings:
     peer_inactive_days: int = 30
     observer_tenure_hours: int = 24
     ledger_page: int = 500
+    anchor: str | None = None
+    operators: dict = field(default_factory=dict)
+    upstream: str | None = None
+    net_interval: int = 30
+    block_interval: int = 5
 
     def api_of(self, url: str | None) -> str:
         return HOST_API if url is not None and url == self.assessed else PEER_API
 
     @property
     def is_host(self) -> bool:
-        return self.role == "host"
+        return self.role == "app"
+
+    @property
+    def is_app(self) -> bool:
+        return self.role == "app"
+
+    @property
+    def legacy_role(self) -> str:
+        return "host" if self.role == "app" else self.role
+
+    @property
+    def is_master(self) -> bool:
+        return self.role == "master"
 
     @property
     def is_peer(self) -> bool:

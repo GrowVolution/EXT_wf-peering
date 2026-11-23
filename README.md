@@ -2,17 +2,20 @@
 
 > A WebFluid extension: the shared node core of the peering network.
 
-Independent peers replicate, verify and checkpoint what a WebFluid host publishes about itself, so
-nobody has to take the host's word for it. The network has two sides with different jobs:
+Independent nodes replicate, verify and confirm what WebFluid applications publish about themselves, so
+nobody has to take an application's word for it — not even the word of its own operator. The network
+has three kinds of participants:
 
-| Role                              | Job                                                                                                                                                                       |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Host**                          | The application that publishes about itself: it keeps the signed ledger, accepts peers on its socket and serves the API under `/peering/api/v1`.                          |
-| **Peer**                          | An independent application that watches a host: live replication, the daily full sync, observations of what the host really serves, checkpoints, the API under `/api/v1`. |
-| **`wf-peering`** (this extension) | Everything both roles need identically: the protocols, the storage, the verification, checkpoints, the trust assessment and the public API handlers.                      |
+| Role                              | Job                                                                                                                                         |
+|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| **Master**                        | Forms the network: one primary founds it and sequences the event chain, secondaries join it; every master admits members and answers checks. |
+| **Peer**                          | Takes part through one master, only with outbound connections: it replicates applications itself and signs what it observed.               |
+| **Application**                   | A web application that joins through a master: it keeps its signed ledger, proves that it is alive and receives verifiable evidence.        |
+| **`wf-peering`** (this extension) | Everything the roles must do identically: the protocols, the storage, the verification, the verdict, the client, the public API handlers.   |
 
-Host and peer must reach the same verdict about the same bytes. Keeping that code in one package instead of
-a copy on each side is the reason this extension exists; neither role needs the other's code to run.
+All roles must reach the same verdict about the same bytes. Keeping that code in one package instead of a
+copy per role is the reason this extension exists. `PROTOCOL.md` specifies the wire protocol for
+implementations in other languages, `src/wf_peering/vectors/network.json` is their conformance test.
 
 ---
 
@@ -31,10 +34,11 @@ verification; they enable this.
 
 | Package                 | Content                                                                                                                                                                               |
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `wf_peering.protocol`   | Pure, I/O-free protocol code: canonical JSON, Merkle trees and proofs, ledger entries, key log, signed actions, integrity records, network policy, trust scoring, handshake contexts. |
+| `wf_peering.protocol`   | Pure, I/O-free protocol code: canonical JSON, Merkle trees and proofs, ledger entries, key log, signed actions, integrity records, network policy, network objects, the verdict, the event chain, operator assignment, legacy trust scoring. |
 | `wf_peering.models`     | The SQLAlchemy models (`peering_*` tables) both roles store their state in.                                                                                                           |
 | `wf_peering.services`   | One `<Domain>Service` per concern, exported from the package: identity, ledger (`append` on the host, `ingest` on a peer), journal, accounts, integrity, peers, uptime, checkpoints, trust, state, conflicts, status. |
-| `wf_peering.utils`      | `netcheck`: fetching and inspecting a remote origin under the network policy (DNS pinning, TLS, size limits); `serialization`: the compact JSON every table stores. |
+| `wf_peering.utils`      | `netcheck`: fetching and inspecting a remote origin under the network policy (DNS pinning, TLS, size limits); `netclient`: joining a master and signed requests; `serialization`: the compact JSON every table stores. |
+| `wf_peering.vectors`    | `network.json` and its generator: the cross-language conformance vectors of the network protocol. |
 | `wf_peering.exceptions` | `CanonicalError`, `IntegrityRecordError`, `PolicyError`, `LedgerError`, `CheckError`. |
 | `wf_peering.settings`   | The `PEERING_*` settings of the process (`settings`, `configure`) and the protocol constants (`HOST_API`, `PEER_API`, `HOST_SOCKET`, versions).                                       |
 | `wf_peering.role`       | `NodeRole`, the seam between host and peer, and the role the extension was expanded with.                                                                                             |
@@ -54,8 +58,8 @@ as its host or peer role; the shared services never import a role implementation
 ```python
 from wf_peering import peering
 
-peering.expand_fluid(fluid, role=MyHostRole(), root=additive_dir)  # a host, e.g. in an Additive's before_enable
-peering.expand_fluid(app, role=MyPeerRole())                       # a peer, e.g. in its prepare_fluid()
+peering.expand_fluid(fluid, role=MyAppRole(), root=additive_dir)  # an application, e.g. in an Additive's before_enable
+peering.expand_fluid(app, role=MyNodeRole())                      # a master or peer, e.g. in its prepare_fluid()
 ```
 
 The extension is expanded with the role of the process that uses it; the settings, jobs, API and
@@ -63,7 +67,8 @@ status page it brings are described in [CONTRACT.md](src/wf_peering/.agents/CONT
 
 ## For developers and agents
 
-- [CONTRACT.md](src/wf_peering/.agents/CONTRACT.md) — expansion, settings, protocols, public API, trust, limits
+- [CONTRACT.md](src/wf_peering/.agents/CONTRACT.md) — expansion, settings, protocols, public API, building blocks, limits
+- [PROTOCOL.md](PROTOCOL.md) — the normative network protocol: roles, signed objects, join, sync, verdict, receipts
 - [.agents/SKILL.md](src/wf_peering/.agents/SKILL.md) — what a coding agent needs to work on or with it
 - [CHANGELOG.md](CHANGELOG.md) — what changed, version by version
 
@@ -93,7 +98,8 @@ See [DOCS.md](DOCS.md#verification-and-resource-limits) and [CHANGELOG.md](CHANG
 
 ## License
 
-wf-peering is licensed under the [GNU General Public License v3.0](LICENSE).
+The peering extension is maintained by **GrowVolution e.V.** and licensed under the
+[Mozilla Public License 2.0](LICENSE).
 
 ## Guide
 

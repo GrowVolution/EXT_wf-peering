@@ -10,23 +10,23 @@ This file is short enough to read whole; the ranges are for coming back to one s
 it points to opens with an index of the same shape — read those first 30 lines, then only the ranges
 the task needs.
 
-- `23-41` **Rules**
-- `42-48` **Verify**
-- `49-67` **Contract map**
+- `23-44` **Rules**
+- `45-51` **Verify**
+- `52-71` **Contract map**
 <!-- /index -->
 
-`wf-peering` is the one implementation every host and every peer run, so both reach the same
-verdict about the same bytes. It is a `FluidExtension` that is
-expanded with a role, not a battery: the process says whether it is the host or a peer, and the
-extension brings storage, jobs, the public API and the status page for that role.
+`wf-peering` is the one implementation every application, master and peer runs, so all reach the
+same verdict about the same bytes. It is a `FluidExtension` that is expanded with a role, not a
+battery: the process says whether it is an application, a master or a peer, and the extension brings
+storage, jobs, the protocol, the client, the public API and — for roles with pages — the status page.
 
 ## Rules
 
 1. **Protocol code is pure.** `wf_peering.protocol` does no I/O and depends on nothing but the
    standard library and `cryptography`; a change there changes what every node accepts, so it needs
    a test vector and a version bump of the format it touches.
-2. **Host and peer differ only behind `NodeRole`.** Shared services never import a role
-   implementation; a new difference becomes a method of the role.
+2. **Roles differ only behind `NodeRole`.** Shared services never import a role implementation; a
+   new difference becomes a method or attribute of the role (`serves_ui`, `shared_jobs`).
 3. **Expand exactly once per process, with one role.** `peering.expand_fluid(fluid, role=…,
    root=…)`; a second expansion with another role raises.
 4. **Never weaken a verification to make a sync pass.** Forks, truncations, equivocations and
@@ -35,7 +35,10 @@ extension brings storage, jobs, the public API and the status page for that role
    `debug: true` in signed reports and `/status`.
 6. **The public API is read-only** and mounted with the application's limiter through
    `wf_peering.api.register(router, limit)`; write paths belong to the role's own routes.
-7. **Every change of a route, a setting or a record format is a contract change.** Record it in
+7. **The network protocol is `PROTOCOL.md` plus `vectors/network.json`.** A change of a signed
+   object, a refusal code or a verdict rule updates both (`python -m wf_peering.vectors.build`) and
+   gets a new context instead of new semantics under an old one.
+8. **Every change of a route, a setting or a record format is a contract change.** Record it in
    `CHANGELOG.md` and `CONTRACT.md` with the version it lands in, so every role implementation can
    follow it; this package never adapts itself to one of them.
 
@@ -51,17 +54,18 @@ extension brings storage, jobs, the public API and the status page for that role
 <!-- index CONTRACT.md -->
 Sections of `CONTRACT.md`, as that file stands now:
 
-- `27-40` **At a glance**
-- `41-94` **Using it**
-  - `71-78` Status page and translations
-  - `79-94` Debug mode
-- `95-129` **Configuration**
-- `130-160` **Protocols**
-- `161-213` **Public API**
-  - `191-205` Integrity records
-  - `206-213` Reference manifests
-- `214-233` **Trust score**
-- `234-247` **Security notes**
-- `248-256` **Limits**
-- `257-278` **Verification rules**
+- `29-44` **At a glance**
+- `45-99` **Using it**
+  - `81-89` Status page and translations
+  - `90-99` Debug mode
+- `100-135` **Configuration**
+- `136-178` **Protocols**
+  - `163-178` Network protocol
+- `179-215` **Public API**
+  - `201-215` Integrity records and reference manifests
+- `216-231` **Network building blocks**
+- `232-244` **Trust score (legacy view)**
+- `245-258` **Security notes**
+- `259-268` **Limits**
+- `269-293` **Verification rules**
 <!-- /index -->

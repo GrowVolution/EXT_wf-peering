@@ -155,7 +155,7 @@ class TrustService:
             peers.append(assessment)
         report = {
             "computed_at": utc_now(),
-            "role": settings.role,
+            "role": settings.legacy_role,
             "debug": settings.debug,
             "host": host,
             "peers": peers,

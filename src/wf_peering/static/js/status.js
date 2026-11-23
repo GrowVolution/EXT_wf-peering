@@ -77,6 +77,7 @@
     function hero(trust) {
         const value = document.getElementById("score-value")
         const label = document.getElementById("score-label")
+        if (!value || !label) return
         const host = trust && !trust.error ? trust.report?.host : null
         if (!host || host.score === null || host.score === undefined) {
             value.textContent = "?"
@@ -218,19 +219,21 @@
     }
 
     async function render() {
+        const legacy = ROLE !== "app"
+        const skip = Promise.resolve(null)
         const [status, trust, peers, integrity, checkpoints, agreement, sync, uptime, conflicts] = await Promise.all([
-            load("/status"), load("/trust"), load("/peers"), load("/integrity"), load("/checkpoints?limit=14"),
-            load("/checkpoints/agreement"), ROLE === "peer" ? load("/sync") : Promise.resolve(null), load("/uptime"),
-            load("/conflicts")
+            load("/status"), legacy ? load("/trust") : skip, legacy ? load("/peers") : skip, load("/integrity"),
+            load("/checkpoints?limit=14"), legacy ? load("/checkpoints/agreement") : skip,
+            ROLE === "peer" ? load("/sync") : skip, load("/uptime"), load("/conflicts")
         ])
-        hero(trust)
+        if (legacy) hero(trust)
         const sections = document.getElementById("sections")
-        sections.replaceChildren(
-            trustCard(trust), nodeCard(status),
+        sections.replaceChildren(...[
+            legacy && trustCard(trust), nodeCard(status),
             syncCard(sync || { next_checkpoint: (status.schedule || {}).checkpoint, runs: [] }, status), integrityCard(integrity),
-            checkpointsCard(checkpoints), agreementCard(agreement), peersCard(peers), uptimeCard(uptime),
+            checkpointsCard(checkpoints), legacy && agreementCard(agreement), legacy && peersCard(peers), uptimeCard(uptime),
             conflictsCard(conflicts)
-        )
+        ].filter(Boolean))
     }
 
     render()

@@ -17,6 +17,8 @@ def current() -> NodeRole:
 class NodeRole:
     name: str = ""
     software: str = ""
+    serves_ui: bool = True
+    shared_jobs: tuple = ("startup", "heartbeat", "probes", "trust", "verify", "activity", "retention", "checkpoint")
 
     async def startup(self) -> None:
         pass
@@ -46,5 +48,8 @@ class NodeRole:
         return set()
 
     def alert(self, data: dict) -> None:
+        pass
+
+    async def retention(self) -> None:
         pass
 

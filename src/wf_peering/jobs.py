@@ -28,31 +28,35 @@ def schedule():
     from apscheduler.triggers.date import DateTrigger
     from apscheduler.triggers.interval import IntervalTrigger
 
+    jobs = role().shared_jobs
     scheduler.add_job(startup, DateTrigger(run_date=datetime.now(UTC) + timedelta(seconds=5)), misfire_grace_time=None)
     scheduler.add_job(heartbeat, IntervalTrigger(seconds=60))
-    scheduler.add_job(probes, IntervalTrigger(seconds=settings.probe_interval))
-    scheduler.add_job(trust, IntervalTrigger(seconds=settings.trust_interval))
-    scheduler.add_job(verify, IntervalTrigger(hours=1))
+    if "probes" in jobs: scheduler.add_job(probes, IntervalTrigger(seconds=settings.probe_interval))
+    if "trust" in jobs: scheduler.add_job(trust, IntervalTrigger(seconds=settings.trust_interval))
+    if "verify" in jobs: scheduler.add_job(verify, IntervalTrigger(hours=1))
     scheduler.add_job(activity, IntervalTrigger(hours=1))
     scheduler.add_job(retention, CronTrigger(hour=3, minute=17, timezone="UTC"))
 
-    hour, minute = settings.checkpoint_time
-    scheduler.add_job(checkpoint, CronTrigger(hour=hour, minute=minute, timezone="UTC"),
-                      misfire_grace_time=3600, coalesce=True)
+    if "checkpoint" in jobs:
+        hour, minute = settings.checkpoint_time
+        scheduler.add_job(checkpoint, CronTrigger(hour=hour, minute=minute, timezone="UTC"),
+                          misfire_grace_time=3600, coalesce=True)
 
 
 @guarded("startup")
 async def startup():
     from wf_peering.services import UptimeService, PeerService, CheckpointService
 
+    jobs = role().shared_jobs
     await UptimeService.boot()
-    await PeerService.reset_connections(role().live_connections())
-    await PeerService.expire()
-    await CheckpointService.fill_missing()
+    if "probes" in jobs:
+        await PeerService.reset_connections(role().live_connections())
+        await PeerService.expire()
+    if "checkpoint" in jobs: await CheckpointService.fill_missing()
     await role().startup()
-    await probes()
-    await verify()
-    await trust()
+    if "probes" in jobs: await probes()
+    if "verify" in jobs: await verify()
+    if "trust" in jobs: await trust()
 
 
 @guarded("heartbeat")
@@ -138,6 +142,8 @@ async def retention():
     from wf_peering.services import PeerService, TrustService
     await PeerService.prune_probes()
     await TrustService.prune()
+    await role().retention()
+    if "probes" not in role().shared_jobs: return
     await PeerService.expire()
     for row in (await PeerService.inactive())[:settings.max_peers]:
         report = await PeerService.check_node(row.url)

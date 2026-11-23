@@ -1,7 +1,7 @@
 # wf-peering — Documentation
 
-`wf-peering` is the shared core of the peering network: the code a **host** and its independent
-**peers** both run, so that they reach the same verdict about the same bytes. A host publishes facts
+`wf-peering` is the shared core of the peering network: the code every **application**, **master**
+and **peer** runs, so that they reach the same verdict about the same bytes. A host publishes facts
 about itself — what it serves, which keys its users' accounts hold, what those users signed — and
 peers that anyone can operate replicate those facts, check every signature and hash themselves,
 observe what the host really serves, and sign what they found. Nobody has to take the host's word
@@ -12,6 +12,35 @@ operator configures, and what the network can and cannot prove. The exact settin
 signature contexts are in [CONTRACT.md](src/wf_peering/.agents/CONTRACT.md).
 
 ---
+
+## The network
+
+The network starts when a **primary master** founds it: it signs a **genesis** whose hash is the
+network id. **Secondary masters** join through any master and keep the same id; every master admits
+new members and answers checks. **Default peers** join through exactly one master and never accept a
+connection: they replicate applications from the outside and send their signed observations through
+their master. **Applications** join through a master, prove regularly that they are alive and keep
+their own signed ledger.
+
+Every statement is a signed object; masters exchange them in pages and every receiver verifies each
+one itself, so a master can transport but never author someone else's statement. Whether an
+application is **witnessed** is computed by the client from raw evidence: the application's signed
+head, the attestations of masters and peers that verified its ledger, and an **operator assignment**
+the client chooses — signers that the client cannot attribute to independent operators are shown but
+never counted. Without such an assignment the client groups the confirming masters by the operator
+declarations they sign from their imprints (register entry, VAT or economic identification number):
+enough distinguishable declared operators make an application *declared* — usable, with that basis
+named, but never *witnessed*, because a declaration proves who made it, not who controls the key.
+One master alone makes an application *single-witness*: operational, but confirmed by one side only.
+A signed contradiction is *conflict*, a broken signature *invalid*, old evidence *stale*; uptime or
+age never offset them.
+
+The primary also orders application **events** into a chain of blocks that other masters witness.
+That gives verifiable receipts — event id, network, position, inclusion proof, witnesses — but no
+consensus and no finality; a consumer that needs a minimum confirmation states it and waits.
+
+`PROTOCOL.md` is the exact specification; `src/wf_peering/vectors/network.json` lets any other
+implementation check that it computes the same verdicts.
 
 ## The ideas
 
@@ -62,18 +91,18 @@ and a node that changes its key starts over.
 
 ---
 
-## Two roles, one package
+## Roles, one package
 
-Everything host and peer do differently sits behind one interface, `NodeRole`: what runs at startup,
-where a checkpoint's ledger size comes from and where it is published, which signals only one side
-can observe, what the status page shows in addition. A process expands the extension once, with
-exactly one role:
+Everything the roles do differently sits behind one interface, `NodeRole`: what runs at startup,
+which shared jobs run, whether the node serves pages at all (`serves_ui`), where a checkpoint's ledger
+size comes from, what the status shows in addition. A process expands the extension once, with exactly
+one role:
 
 ```python
 from wf_peering import peering
 
-peering.expand_fluid(fluid, role=MyHostRole(), root=additive_dir)   # a host
-peering.expand_fluid(app, role=MyPeerRole())                        # a peer
+peering.expand_fluid(fluid, role=MyAppRole(), root=additive_dir)    # an application
+peering.expand_fluid(app, role=MyNodeRole())                        # a master or a peer
 ```
 
 Expansion binds the `peering_*` tables, loads or creates the node key, registers the status page

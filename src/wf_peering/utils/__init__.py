@@ -1,3 +1,3 @@
-from . import netcheck
+from . import netcheck, netclient
 
-__all__ = ["netcheck"]
+__all__ = ["netcheck", "netclient"]
