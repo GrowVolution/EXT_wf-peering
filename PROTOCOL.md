@@ -4,16 +4,17 @@
 Read this file in parts. Each range is `first-last` as the file stands now — open one with the Read
 tool's `offset`/`limit`, or `sed -n 'first,lastp'`.
 
-- `24-49` **Model and assumptions**
-- `50-67` **Roles and rights**
-- `68-102` **Encoding, identifiers and signed objects**
-- `103-170` **Object types**
-- `171-201` **Authenticated requests and join**
-- `202-230` **Synchronisation and ordering**
-- `231-326` **Evidence and the verdict**
-- `327-366` **Event chain and receipts**
-- `367-385` **Limits and refusals**
-- `386-404` **Legacy contexts**
+- `25-50` **Model and assumptions**
+- `51-68` **Roles and rights**
+- `69-103` **Encoding, identifiers and signed objects**
+- `104-200` **Object types**
+- `201-231` **Authenticated requests and join**
+- `232-260` **Synchronisation and ordering**
+- `261-364` **Evidence and the verdict**
+- `365-404` **Event chain and receipts**
+- `405-546` **Live link**
+- `547-569` **Limits and refusals**
+- `570-593` **Legacy contexts**
 <!-- /index -->
 
 This file is normative. A second client that implements it byte for byte reaches the same verdict as
@@ -36,25 +37,25 @@ selectively or with stale data. Every positive statement therefore names
 Availability, integrity, independent confirmation and finality are different properties and are
 reported separately. What an operator can still do, and who notices:
 
-| Operator controls        | Can still                                                                                                   | Detected by / when                                                                                                                  |
-|--------------------------|-------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Application              | Serve different bytes to different visitors; sign two histories; stop reporting.                            | Two signed heads with one size → `conflict` at every node that holds both. Selective bytes → only observers that received them.   |
-| Application + its origin | Replace HTML, the verifier script, CSP/SRI and the badge for its own visitors.                             | Not from inside that origin. A native client or a master view with its own anchor sees the network evidence instead.              |
-| One master               | Withhold objects, answer stale, refuse joins, transport forged attestations.                               | Forged attestations fail their signature. Withholding shows as missing or stale evidence; other masters answer independently.     |
-| Primary master           | Sequence events in its order, refuse events, sign two blocks for one height, change the inactivity policy. | Two blocks per height → `conflict` at every witness. Refusals stay `submitted`. Policy changes are signed and replicated.          |
-| Several masters, one org | Look like many signers.                                                                                     | Only an operator assignment the verifier trusts separates groups; unassigned signers are reported, never counted as independent. |
+| Operator controls        | Can still                                                                                                                  | Detected by / when                                                                                                               |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| Application              | Serve different bytes to different visitors; sign two histories; stop reporting.                                           | Two signed heads with one size → `conflict` at every node that holds both. Selective bytes → only observers that received them.  |
+| Application + its origin | Replace HTML, the verifier script, CSP/SRI and the badge for its own visitors.                                             | Not from inside that origin. A native client or a master view with its own anchor sees the network evidence instead.             |
+| One master               | Withhold objects, answer stale, refuse joins, transport forged attestations.                                               | Forged attestations fail their signature. Withholding shows as missing or stale evidence; other masters answer independently.    |
+| Primary master           | Sequence events in its order, refuse events, sign two blocks for one height, change the policy and the trusted references. | Two blocks per height → `conflict` at every witness. Refusals stay `submitted`. Policy changes are signed and replicated.        |
+| Several masters, one org | Look like many signers.                                                                                                    | Only an operator assignment the verifier trusts separates groups; unassigned signers are reported, never counted as independent. |
 
 Nothing in this protocol proves which code runs **inside** a node. An observation of a node's public
 answers proves only what was observed.
 
 ## Roles and rights
 
-| Role             | Configured as                                        | Reachable                    | May sign                                                                     | Accepts joins |
-|------------------|------------------------------------------------------|------------------------------|------------------------------------------------------------------------------|---------------|
-| Primary master   | a master that founds (explicitly no upstream)        | public URL                   | genesis, policy, admissions, sightings, attestations, blocks, witnesses     | yes           |
-| Secondary master | a master with an upstream master                     | public URL                   | admissions, sightings, attestations, witnesses                              | yes           |
-| Default peer     | a node with exactly one upstream master              | outbound only                | attestations (through its master)                                            | no            |
-| Application      | a web application with a chosen master               | public origin (it is an app) | its ledger entries and heads, liveness requests, chain events, key rotation | no            |
+| Role             | Configured as                                 | Reachable                    | May sign                                                                    | Accepts joins |
+|------------------|-----------------------------------------------|------------------------------|-----------------------------------------------------------------------------|---------------|
+| Primary master   | a master that founds (explicitly no upstream) | public URL                   | genesis, policy, admissions, sightings, attestations, blocks, witnesses     | yes           |
+| Secondary master | a master with an upstream master              | public URL                   | admissions, sightings, attestations, witnesses                              | yes           |
+| Default peer     | a node with exactly one upstream master       | outbound only                | attestations (through its master)                                           | no            |
+| Application      | a web application with a chosen master        | public origin (it is an app) | its ledger entries and heads, liveness requests, chain events, key rotation | no            |
 
 - Exactly one primary per network; its key is fixed by the genesis.
 - An application can never sign a policy, an admission, a sighting, an attestation, a block or a
@@ -77,13 +78,13 @@ documents above the size limit of their type (`DUPLICATE_KEY`, `TOO_DEEP`, `TOO_
 **Keys and signatures** are Ed25519 (RFC 8032), raw 32-byte public keys and 64-byte signatures,
 base64url without padding.
 
-| Identifier | Derivation                                                                                       | Example        |
-|------------|--------------------------------------------------------------------------------------------------|----------------|
-| node id    | `base64url(sha256(raw public key)[0:16])`                                                         | `Zm9v…` (22)   |
-| network id | `"n1." + base64url(sha256("wf-net-genesis-v1\n" + canonical(genesis body))[0:16])`               | `n1.…`         |
-| app id     | `"app1." + base64url(sha256("wf-net-app-v1\n" + raw initial app public key)[0:16])`              | `app1.…`       |
-| object id  | lowercase hex `sha256(canonical(signed object))`                                                 | 64 hex         |
-| chain id   | the network id                                                                                   |                |
+| Identifier | Derivation                                                                          | Example      |
+|------------|-------------------------------------------------------------------------------------|--------------|
+| node id    | `base64url(sha256(raw public key)[0:16])`                                           | `Zm9v…` (22) |
+| network id | `"n1." + base64url(sha256("wf-net-genesis-v1\n" + canonical(genesis body))[0:16])`  | `n1.…`       |
+| app id     | `"app1." + base64url(sha256("wf-net-app-v1\n" + raw initial app public key)[0:16])` | `app1.…`     |
+| object id  | lowercase hex `sha256(canonical(signed object))`                                    | 64 hex       |
+| chain id   | the network id                                                                      |              |
 
 The app id is derived from the application's **first** key and survives key rotation, origin
 changes, a second domain and restarts. Origin, node id and reachability address are separate
@@ -102,23 +103,25 @@ the genesis carries `net`; a different network is `NETWORK_MISMATCH`. A verifier
 
 ## Object types
 
-| `t`                     | Signer                     | Body fields (besides `by`, `net`)                                                                                                                  |
-|-------------------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| `wf-net-genesis-v1`     | primary                    | `name`, `primary` `{node, key, url}`, `policy` `{inactive_days, attest_max_age, min_groups}`, `created_at` (no `net`)                                |
-| `wf-net-node-v1`        | any node                   | `role` (`app`/`master`/`peer`), `url` (null for peers), `software`, `boot`, `debug`, `operator` (masters, self-declared, optional), `ts`           |
-| `wf-net-join-v1`        | the joining node           | `role`, `url`, `aud` (entry master node id), `nonce` (from the challenge), `app` (applications), `ts`; `net` is the expected network or `null` |
-| `wf-net-member-v1`      | the admitting master       | `member` `{node, key, role, url, app}`, `join` (object id of the request), `admitted_at`                                                            |
-| `wf-net-policy-v1`      | primary                    | `seq` (≥ 1), `prev` (object id or 64 zeros), `inactive_days`, `attest_max_age`, `min_groups`, `ts`                                                 |
-| `wf-net-request-v1`     | the requesting member      | `aud`, `method`, `path`, `digest` (hex sha256 of the raw body), `nonce`, `ts`                                                                     |
-| `wf-net-app-head-v1`    | application (current key)  | `app`, `seq`, `hash`, `root`, `ts`                                                                                                                 |
-| `wf-net-seen-v1`        | master                     | `app`, `request` (object id of the authenticated liveness request), `ts` (the master's clock)                                                      |
-| `wf-net-attest-v1`      | master or default peer     | `app`, `kind` (`head`/`artifact`), `head` `{seq, hash, root}`, `via` (`origin`/`master`), `observed_at`, kind specific `checks` / `artifact`       |
-| `wf-net-rotate-v1`      | application (old key)      | `app`, `seq`, `new_key`, `ts`                                                                                                                      |
-| `wf-net-revoke-v1`      | primary                    | `subject` (node id), `reason`, `ts`                                                                                                                |
-| `wf-net-event-v1`       | application                | `app`, `ns`, `type`, `commit`, `key` (optional single-use state key), `nonce`, `ts`                                                                |
-| `wf-net-block-v1`       | primary                    | `height`, `prev`, `root`, `events` (event ids in order), `ts`                                                                                      |
-| `wf-net-witness-v1`     | master                     | `height`, `block` (object id), `root`, `ts`                                                                                                        |
-| `wf-net-operator-v1`    | master                     | `seq` (≥ 1), `prev` (object id of the signer's previous declaration, 64 zeros for `seq` 1), `url`, `operator` `{name, form, country, ids}`, `imprint`, `ts` |
+| `t`                  | Signer                    | Body fields (besides `by`, `net`)                                                                                                                           |
+|----------------------|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `wf-net-genesis-v1`  | primary                   | `name`, `primary` `{node, key, url}`, `policy` `{inactive_days, attest_max_age, min_groups}`, `created_at` (no `net`)                                       |
+| `wf-net-node-v1`     | any node                  | `role` (`app`/`master`/`peer`), `url` (null for peers), `software`, `boot`, `debug`, `operator` (masters, self-declared, optional), `ts`                    |
+| `wf-net-join-v1`     | the joining node          | `role`, `url`, `aud` (entry master node id), `nonce` (from the challenge), `app` (applications), `ts`; `net` is the expected network or `null`              |
+| `wf-net-member-v1`   | the admitting master      | `member` `{node, key, role, url, app}`, `join` (object id of the request), `admitted_at`                                                                    |
+| `wf-net-policy-v1`   | primary                   | `seq` (≥ 1), `prev` (object id or 64 zeros), `inactive_days`, `attest_max_age`, `min_groups`, `ts`                                                          |
+| `wf-net-request-v1`  | the requesting member     | `aud`, `method`, `path`, `digest` (hex sha256 of the raw body), `nonce`, `ts`                                                                               |
+| `wf-net-app-head-v1` | application (current key) | `app`, `seq`, `hash`, `root`, `ts`                                                                                                                          |
+| `wf-net-seen-v1`     | master                    | `app`, `request` (object id of the authenticated liveness request), `ts` (the master's clock)                                                               |
+| `wf-net-attest-v1`   | master or default peer    | `app`, `kind` (`head`/`artifact`), `head` `{seq, hash, root}`, `via` (`origin`/`master`), `observed_at`, kind specific `checks` / `artifact`                |
+| `wf-net-rotate-v1`   | application (old key)     | `app`, `seq`, `new_key`, `ts`                                                                                                                               |
+| `wf-net-revoke-v1`   | primary                   | `subject` (node id), `reason`, `ts`                                                                                                                         |
+| `wf-net-event-v1`    | application               | `app`, `ns`, `type`, `commit`, `key` (optional single-use state key), `nonce`, `ts`                                                                         |
+| `wf-net-block-v1`    | primary                   | `height`, `prev`, `root`, `events` (event ids in order), `ts`                                                                                               |
+| `wf-net-witness-v1`  | master                    | `height`, `block` (object id), `root`, `ts`                                                                                                                 |
+| `wf-net-operator-v1` | master                    | `seq` (≥ 1), `prev` (object id of the signer's previous declaration, 64 zeros for `seq` 1), `url`, `operator` `{name, form, country, ids}`, `imprint`, `ts` |
+| `wf-net-policy-v2`   | primary                   | the fields of `wf-net-policy-v1` plus `references` `{artifact id: manifest URL}` (the trusted reference set of the network)                                 |
+| `wf-net-attest-v2`   | master or default peer    | `kind` `artifact` only; the fields of `wf-net-attest-v1` with `artifact` `{id, url, claimed, observed, reference, status, policy}`                          |
 
 Head attestations carry `checks` `{chain, consistency}`: `chain` is `verified` when the attester
 verified every ledger entry up to `head.seq` against the application keys, `consistency` is `first`
@@ -132,6 +135,33 @@ head) or `failed`. Artifact attestations carry `artifact`
 is the policy in force. Two valid policies with one `seq` are an equivocation (`conflict`, both
 kept). A policy object signed by any other key — a secondary, an application — is refused with
 `ROLE_NOT_ALLOWED`; a secondary's local configuration never changes the policy in force.
+`wf-net-policy-v1` and `wf-net-policy-v2` objects form one chain: `seq` and `prev` count across both
+contexts.
+
+**Trusted references.** The trusted reference set of a network is the `references` of the policy in
+force when that policy is a `wf-net-policy-v2`; a genesis or `wf-net-policy-v1` in force means **no**
+reference set (`none`). An empty object is a reference set without entries. Only the primary sets
+it, from its own configuration (`PEERING_TRUSTED_REFERENCES`); it is bound to the network (`net`), the
+primary key (genesis) and a version (`seq` on the policy chain), so an older set never replaces a newer
+one and a set of another network or signer is refused (`NETWORK_MISMATCH`, `ROLE_NOT_ALLOWED`).
+Secondaries and default peers relay the signed object unchanged; their own configuration has no effect
+— not with an empty set, not while their upstream is unreachable, not as a fallback.
+
+- `references` holds at most 32 entries. A key matches the artifact id pattern
+  (`^[a-z0-9][a-z0-9_.:-]{1,127}$`), a value is a manifest URL of 12–512 printable ASCII characters
+  (`0x21`–`0x7E`) beginning with `https://` or `http://`, without `#`. Anything else is
+  `INVALID_REFERENCES`.
+- **Pinning** is a rule of use, not of the signature: a node in debug mode signs and uses any valid
+  URL; outside debug mode the primary refuses to sign a set with a URL whose path has no commit segment
+  (`/<40 or 64 hex>/`) and keeps the set in force, and every observer refuses to fetch such a URL
+  (`REFERENCE_NOT_PINNED`, the artifact stays `unreferenced`).
+- A node uses only the set of the policy in force it derived itself from verified objects of its
+  bound network. Its store keeps those objects with their signatures, so a restart reuses only a set it
+  verified before; a node without one has no references until a verified set arrives.
+- Observers sign artifact observations as `wf-net-attest-v2` with `artifact.policy` = object id of the
+  policy whose set they used, or `null` when no set was in force. With `null`, `status` is never
+  `verified`, `outdated` or `reference-mismatch` and `reference` is `null` (`INVALID_ARTIFACT`).
+  Head attestations stay `wf-net-attest-v1`.
 
 **Membership chain.** The primary is a member by the genesis. Any other member is valid when its
 `wf-net-member-v1` object is signed by a valid master whose own membership chain reaches the
@@ -211,17 +241,17 @@ Masters expose their store of signed objects as pages: `GET /api/v1/net/objects?
   (`NO_PROGRESS`);
 - pulls from every master it knows, not only from its entry master.
 
-| Data                 | Order and merge rule                                                                                                   |
-|----------------------|------------------------------------------------------------------------------------------------------------------------|
-| Genesis              | One per network; a second one is `NETWORK_MISMATCH`.                                                                  |
-| Policy               | Highest valid `seq` on a chain to the genesis; same `seq`, different object → `conflict`.                             |
-| Operator declaration | Per master the valid object with the highest `seq`; two different ones with that `seq` → `OPERATOR_EQUIVOCATION`.     |
-| Admissions           | Per member node id the earliest valid admission; later ones are duplicates.                                           |
-| Application heads    | Per app the largest `seq`; same `seq`, different `hash` or `root` → `conflict` (both objects kept forever).          |
-| Rotations            | Per app by `seq`; gaps wait, duplicates with another key → `conflict`.                                                |
-| Sightings            | Set union; `last_seen` is the maximum `ts` not later than the receiver's clock plus 60 s.                             |
-| Attestations         | Set union, kept per signer; a newer one of a signer supersedes its older ones for the verdict.                        |
-| Blocks and witnesses | Per height one block; a second signed block for a height → `conflict`; witnesses are a set per block.                 |
+| Data                 | Order and merge rule                                                                                              |
+|----------------------|-------------------------------------------------------------------------------------------------------------------|
+| Genesis              | One per network; a second one is `NETWORK_MISMATCH`.                                                              |
+| Policy               | Highest valid `seq` on a chain to the genesis (v1 and v2); same `seq`, different object → `conflict`.             |
+| Operator declaration | Per master the valid object with the highest `seq`; two different ones with that `seq` → `OPERATOR_EQUIVOCATION`. |
+| Admissions           | Per member node id the earliest valid admission; later ones are duplicates.                                       |
+| Application heads    | Per app the largest `seq`; same `seq`, different `hash` or `root` → `conflict` (both objects kept forever).       |
+| Rotations            | Per app by `seq`; gaps wait, duplicates with another key → `conflict`.                                            |
+| Sightings            | Set union; `last_seen` is the maximum `ts` not later than the receiver's clock plus 60 s.                         |
+| Attestations         | Set union, kept per signer; a newer one of a signer supersedes its older ones for the verdict.                    |
+| Blocks and witnesses | Per height one block; a second signed block for a height → `conflict`; witnesses are a set per block.             |
 
 During a partition each side keeps accepting what it can verify. A dashboard marks objects that
 have not been seen by another master as **local**, a chain event without a block as **pending**.
@@ -251,7 +281,13 @@ order in which pages arrive. Signed contradictions are never resolved by timesta
 8. Head attestations that verify, come from a valid master or default peer, are not older than
    `attest_max_age` and whose head equals `head` or is a prefix of it proven by a verifying
    consistency proof are **proving**. An attester's newer attestation replaces its older one.
-   Artifact attestations with `served-mismatch` or `reference-mismatch` → `mismatch`.
+   Artifact attestations (`wf-net-attest-v1` or `-v2`, one slot per signer and artifact) get a
+   **provenance**: `legacy` (v1, made under the attester's own configuration), `none` (`policy` null),
+   `primary` (`policy` is the policy in force), `superseded` (an earlier `wf-net-policy-v2` of the
+   valid chain) or `unknown` (any other id). A signed `verified`, `outdated` or `reference-mismatch`
+   counts only with provenance `primary`; otherwise its effective `status` is `unreferenced` and the
+   signed one stays in `signed_status`. Fresh effective `served-mismatch` or `reference-mismatch` →
+   `mismatch`.
 9. **Recognised groups.** Proving signers are grouped by the verifier's own operator assignment
    `operators` (`{group: [node ids or keys]}`). Signers that no group lists are **unassigned**. A group
    that also lists the application's key or node id is the application's own group and does not
@@ -298,25 +334,27 @@ groups. When it puts signers of one declared operator into different groups, the
 counts and adds `LOCAL_SPLITS_DECLARED`. Python, the static JS utility and the Dart SDK implement this
 identically (vectors `evidence/declared-*`, `evidence/local-*`).
 
-| Status           | Level      | Meaning                                                                                     |
-|------------------|------------|---------------------------------------------------------------------------------------------|
-| `witnessed`      | `verified` | At least `min_groups` operator groups recognised by the verifier confirm the current head.  |
-| `declared`       | `declared` | Fewer recognised groups, but at least `min_groups` distinguishable declared operators.      |
-| `single-witness` | `limited`  | Operational and consistent, but confirmed by fewer recognised groups and declared operators.|
-| `unobserved`     | `unclear`  | Known app, no usable attestation yet.                                                       |
-| `stale`          | `unclear`  | Attestations exist but are older than the policy allows.                                    |
-| `inactive`       | `unclear`  | Not seen for longer than the network's inactivity period; tracking ended.                  |
-| `unknown`        | `unclear`  | The network does not know the app.                                                          |
-| `mismatch`       | `critical` | An observer saw served bytes that differ from the claim or the reference.                   |
-| `conflict`       | `critical` | Two validly signed, contradicting statements exist; both are in the bundle.                |
-| `invalid`        | `critical` | A required signature, the network anchor or the membership chain does not verify.          |
+| Status           | Level      | Meaning                                                                                      |
+|------------------|------------|----------------------------------------------------------------------------------------------|
+| `witnessed`      | `verified` | At least `min_groups` operator groups recognised by the verifier confirm the current head.   |
+| `declared`       | `declared` | Fewer recognised groups, but at least `min_groups` distinguishable declared operators.       |
+| `single-witness` | `limited`  | Operational and consistent, but confirmed by fewer recognised groups and declared operators. |
+| `unobserved`     | `unclear`  | Known app, no usable attestation yet.                                                        |
+| `stale`          | `unclear`  | Attestations exist but are older than the policy allows.                                     |
+| `inactive`       | `unclear`  | Not seen for longer than the network's inactivity period; tracking ended.                    |
+| `unknown`        | `unclear`  | The network does not know the app.                                                           |
+| `mismatch`       | `critical` | An observer saw served bytes that differ from the claim or the reference.                    |
+| `conflict`       | `critical` | Two validly signed, contradicting statements exist; both are in the bundle.                  |
+| `invalid`        | `critical` | A required signature, the network anchor or the membership chain does not verify.            |
 
 The result is machine readable: `status`, `level`, `reasons` (codes), `app`, `net`, `anchor`
 `{net, mode}`, `basis` `{seq, hash, root, head}`, `signers` `[{node, role, group, declared, operator,
 observed_at, match}]`, `independence` `{members, masters, proving, independent_groups, unassigned,
 required, declared_groups, declared {group: {basis, nodes, names}}, unresolved [{node, reason}]}`,
 `evidence_age` (seconds since the newest proving attestation), `last_seen`, `responder`
-`{node, role, url}` and `debug`.
+`{node, role, url}`, `debug`, `policy` `{seq, id, inactive_days, attest_max_age, min_groups,
+references}` (`references` null when no set is in force) and `artifacts` `[{id, signer, role, status,
+signed_status, provenance, policy, policy_seq, observed, claimed, reference, observed_at, fresh}]`.
 
 **What a byte result means.** Artifact results carry `scope`: `own-fetch` (this client fetched the
 bytes now — a browser page may already run other bytes), `observation` (a signer fetched them at
@@ -353,8 +391,8 @@ This is a single-sequencer log with independent witnesses, not a consensus proto
 | Status      | Means                                                                                                 |
 |-------------|-------------------------------------------------------------------------------------------------------|
 | `submitted` | A master accepted and relayed the event; no block includes it yet. Pending while the primary is away. |
-| `included`  | A primary-signed block contains it; the proof verifies against that block's root.                    |
-| `declared`  | Fewer recognised groups, but at least `required` distinguishable declared operators witnessed it.    |
+| `included`  | A primary-signed block contains it; the proof verifies against that block's root.                     |
+| `declared`  | Fewer recognised groups, but at least `required` distinguishable declared operators witnessed it.     |
 | `witnessed` | At least `required` operator groups the verifier recognises, other than the primary, witnessed it.    |
 | `rejected`  | Refused with a reason (`ALREADY_CONSUMED`, `INVALID_EVENT`, …).                                       |
 | `invalid`   | The receipt does not verify (signature, position, proof, anchor); it proves nothing.                  |
@@ -364,18 +402,164 @@ history exists. A consumer that needs a minimum confirmation (a future wallet) p
 `required_groups` and treats anything below it as pending; nothing in this protocol may be read as
 BFT finality or an irreversible payment.
 
+## Live link
+
+Members keep one outbound live connection to their master. A secondary connects to its upstream
+master, a default peer and an application to the master they joined, so the tree
+`default peer → secondary B → secondary A → primary` carries every network message in both
+directions. The transport is the WebFluid event socket `/ws/events` of the master (`wss://` with
+TLS, `ws://` only where `PEERING_ALLOW_INSECURE` or debug mode allow `http`); the client resolves and
+pins the address like every other outgoing request (`netcheck`) and keeps one long-lived HTTP client.
+
+**Public surface.** A master offers exactly two public queries and nothing else that an anonymous
+client could reach:
+
+| Query                | Data                                                     | Answer                                                       |
+|----------------------|----------------------------------------------------------|--------------------------------------------------------------|
+| `peering:live:hello` | `{hello: <wf-net-hello-v1>}`                             | `{session, channel, node, net, interval, tick}` or `{error}` |
+| `peering:live:send`  | `{session, messages: [{hops, message}], objects: [...]}` | `{results, objects, seen?}` or `{error}`                     |
+
+A verified hello creates (once per member and runtime) a public event `peering:live:<capability>`
+whose name only that member learns, in the answer to its own request; the member subscribes to it and
+receives its downward frames `{messages: [{hops, message}], objects: [...]}` there. A client that
+triggers or subscribes to anything else reaches nothing: every message is verified by its receiver,
+so an injected frame changes no state.
+
+**Messages.** Live messages are signed objects in the format of § Encoding, with contexts that
+`network.check` does not know: they are never evidence, never stored and never part of a bundle.
+
+| `t`                  | Signer               | `to`                | Body fields (besides `by`, `net`, `to`, `ts`)                                             |
+|----------------------|----------------------|---------------------|-------------------------------------------------------------------------------------------|
+| `wf-net-hello-v1`    | any member           | the master          | `role`, `nonce`, `boot`, `location` (coarse or `null`), `name` (applications, optional)   |
+| `wf-net-tick-v1`     | primary              | `*`                 | `seq` (per boot, from 1), `boot`, `interval` (seconds)                                    |
+| `wf-net-ack-v1`      | any member           | primary / `masters` | `tick` (id of the tick), `seq`, `role`, `upstream` (node id of its master), `state`       |
+| `wf-net-load-v1`     | master               | `masters`           | `available`, `reason` (`cpu`, `ram`, `cpu+ram`, `recovered`), `cpu`, `ram`, `seq`, `boot` |
+| `wf-net-redirect-v1` | master               | the participant     | `target` `{node, url}`, `reason` (`distance`, `occupancy`), `nonce`                       |
+| `wf-net-work-v1`     | primary              | the worker          | `job`, `height`, `prev`, `events` (1–64 event objects)                                    |
+| `wf-net-result-v1`   | default peer, master | primary             | `job`, `root`, `verdicts` `[{event, ok, reason}]`                                         |
+
+`state` of an acknowledgement depends on the role: masters send `{available, cpu, ram, location,
+counts {app, master, peer}, height, objects}` and address it to `masters`, default peers send
+`{cursor, height}`, applications send `{head}` (their signed `wf-net-app-head-v1`) — both to the
+primary. Coordinates are integers in tenths of a degree (`{lat, lon, country}`), never floats. The job
+id is `object_id({t: "wf-net-work-v1", net, height, prev, events: [event ids]})`; a work order whose
+`job` differs is `JOB_MISMATCH`.
+
+**Verification.** Every receiver — the master that gets a message from a session or an
+authenticated `POST /api/v1/net/live`, every relay and the addressee — checks, before any state
+changes:
+
+1. the object: schema, `by` = fingerprint of `key`, signature, network (`NETWORK_MISMATCH`), and
+   `ts` within ±120 s of its clock (`STALE_MESSAGE`);
+2. the signer: ticks and work orders only with the genesis primary key, every other context only from
+   an admitted, not revoked member of the listed roles (`NOT_A_MEMBER`, `ROLE_NOT_ALLOWED`); the
+   `role` of a hello or an acknowledgement must be the member's role (`ROLE_MISMATCH`);
+3. the hop: only a master's session may relay messages signed by others (`RELAY_NOT_ALLOWED`), at
+   most 16 hops (`TOO_MANY_HOPS`); a hello must address the receiving master (`WRONG_TARGET`), its
+   nonce must be new (`REPLAYED`), and a master never accepts its own upstream as participant
+   (`RELAY_LOOP`);
+4. the message id (object id): a message seen within the last 240 s is a `duplicate` and is neither
+   applied nor forwarded again.
+
+Relays forward the signed object unchanged; the hop count travels unsigned next to it. The original
+signer therefore stays verifiable at every hop, and a relay can drop, delay or repeat a message but
+never alter or author one.
+
+**Routing.** A node delivers a message when `to` is its node id, `*`, or `masters` and it is a
+master; masters additionally record every acknowledgement that passes them. It forwards
+
+- `*` only downward, to every session except the one it came from;
+- `masters` to every master session except the sender, and upward unless it came from upstream;
+- a node id to that node's session, else to the child master it learned the node from (the session
+  that relayed the node's messages), else upward when the message came from below, else to every
+  child master.
+
+Network objects travel the same tree: a master pushes every object it signed or received live to its
+upstream, its child masters and its default peers — policy objects also when it learned them through
+synchronisation, so a policy that arrives while a relay reconnects still travels on at once (each
+node pushes a newly stored object once) — a default peer pushes its attestations upward
+(applications receive no objects); receivers store them
+through the normal object store rules (§ Synchronisation), so a pushed object needs the same signature,
+network, role and membership chain as a synchronised one.
+
+**Clock and liveness.** Only the primary signs ticks; it is the only clock of the network. Every
+other node forwards ticks and acknowledges each new one (`seq` higher in the same boot, or a later
+`ts` after a primary restart) with its own `wf-net-ack-v1`. Network time is the `ts` of the newest
+verified tick. A member is **alive** while its newest acknowledgement is at most three tick intervals
+of network time old. A member that is not alive for longer than `PEERING_INACTIVE_HOURS` (default 1)
+leaves the active set: it no longer counts in statistics or the measured chain height and gets no work
+and no redirect. Its signed history stays verifiable; its next valid acknowledgement returns it to the
+active set (`peering:member-returned`). Nothing replaces a missing clock: without ticks a node keeps
+its last judgement, and when ticks resume after a gap the gap is not counted against anyone.
+
+A participant reports its path: `ok` while ticks arrive, `primary-lost` when its own connection is up
+but no tick arrived for three intervals, `retrying` when the connection itself is down. A master
+reports a member as `down` when the member's own master is alive and `unreachable` when that master
+is not.
+
+**Load.** Every master samples CPU and memory against the limits of its process or container (cgroup
+v2 and v1, else the host) every `PEERING_LOAD_INTERVAL` seconds (5). When CPU **or** memory exceeds
+its critical value (90 % each) it signs one `wf-net-load-v1` with `available: false`; it is then
+excluded from new assignments, whatever else it reports, until both values stayed at least 10 points
+below their limits for three samples in a row and it signs `available: true` (`recovered`).
+
+**Assignment.** A secondary evaluates its participants on every tick; the primary does so once it
+knows at least one alive secondary. Candidates are admitted, not revoked masters of the network that
+are alive, available and have a known location. For a participant with a known location:
+
+1. **Distance.** Every candidate and the current master within `PEERING_SPREAD_TOLERANCE_KM` (300)
+   of the nearest one count as about equally far.
+2. **Occupancy.** Among those, the one with the fewest connected participants of the same role
+   (applications for an application, default peers for a default peer) wins; ties go to the nearer
+   one, then the smaller node id.
+3. **Load** excludes a master independently of both.
+
+The current master keeps the participant when it is about equally far and has fewer than two
+participants more than the winner — a move must leave the winner below the current master, so it
+never invites the reverse move. Otherwise the participant receives a signed `wf-net-redirect-v1`; a
+master sends at most one per participant per `PEERING_REDIRECT_COOLDOWN` seconds (600) and counts
+the moves of one evaluation before the next participant. The participant accepts a redirect only from
+its current master, at most once per cooldown, after it verified the target: an admitted master
+whose admitted URL and signed node statement match the redirect. It then joins the target and uses
+it **for the runtime only**; after a restart, or after three failed connections to the target, it
+returns to its configured master.
+
+**Block work.** The primary prepares a candidate block (height, `prev`, pending events in its order)
+every `PEERING_BLOCK_INTERVAL` seconds and splits it into jobs of at most 64 events. It assigns each
+job to the alive default peer with the fewest assignments; when no default peer is alive, to an alive,
+available master or itself. The worker checks every event (signature, network, application key in
+force, repeated single-use keys) and answers with `wf-net-result-v1`. The primary accepts a result only
+from the assigned worker, for an outstanding job, with the job's event order and the recomputed root;
+it re-checks one event chosen by the result id and every event the worker refused. A wrong `ok` voids
+the result, a wrong refusal is overruled; both flag the worker, which gets no more work after three
+flags. A job without an accepted result after `PEERING_WORK_TIMEOUT` seconds (10) goes to the next
+worker, after three attempts to the primary itself. Sequencing, the single-use rule and the block
+signature stay with the primary: it seals a height only once, only events still pending, so late,
+repeated or reassigned results never include an event twice.
+
+**Reconnection.** A broken connection is retried after 1, 2, 4 … seconds up to
+`PEERING_RECONNECT_MAX` (60), each delay shortened by up to half at random; a connection that lasted
+60 s resets the series. After each connect the client says hello, subscribes to its channel, then
+catches up through the cursor synchronisation (§ Synchronisation) and only then processes the frames
+that arrived meanwhile; object and message ids make every overlap harmless. Every
+`PEERING_SYNC_INTERVAL` seconds (600) it runs the same synchronisation again as anti-entropy.
+
 ## Limits and refusals
 
-| Limit                           | Value     | Refusal                    |
-|---------------------------------|-----------|----------------------------|
-| Signed object                   | 16 KiB    | `TOO_LARGE`                |
-| Chain event                     | 2 KiB     | `TOO_LARGE`                |
-| Request body                    | 256 KiB   | `TOO_LARGE`                |
-| Sync page                       | 200 objects / 2 MiB | `TOO_LARGE`      |
-| Clock skew of requests          | ±60 s     | `STALE_REQUEST`            |
-| Replay window of request nonces | 10 min    | `REPLAYED`                 |
-| Membership chain depth          | 16        | `MEMBER_INVALID`           |
-| Evidence bundle                 | 2 MiB     | `TOO_LARGE`                |
+| Limit                           | Value                   | Refusal          |
+|---------------------------------|-------------------------|------------------|
+| Signed object                   | 16 KiB                  | `TOO_LARGE`      |
+| Chain event                     | 2 KiB                   | `TOO_LARGE`      |
+| Request body                    | 256 KiB                 | `TOO_LARGE`      |
+| Sync page                       | 200 objects / 2 MiB     | `TOO_LARGE`      |
+| Clock skew of requests          | ±60 s                   | `STALE_REQUEST`  |
+| Replay window of request nonces | 10 min                  | `REPLAYED`       |
+| Membership chain depth          | 16                      | `MEMBER_INVALID` |
+| Evidence bundle                 | 2 MiB                   | `TOO_LARGE`      |
+| Live message (work order)       | 16 KiB (192 KiB)        | `TOO_LARGE`      |
+| Live message freshness          | ±120 s                  | `STALE_MESSAGE`  |
+| Live relay hops                 | 16                      | `TOO_MANY_HOPS`  |
+| Live frame                      | 64 messages, 64 objects | `INVALID_BODY`   |
 
 Every outgoing request of a node — joins, sync, application ledgers, artifact observations,
 URL verification — goes through `wf_peering.utils.netcheck`: `https` and global addresses only
@@ -396,6 +580,11 @@ The contexts of the host–peer protocol stay valid for the data that was signed
   never a network genesis and never counts as a master attestation.
 - Legacy checkpoints and trust reports remain verifiable with their context; they do not enter a
   verdict.
+- `wf-net-policy-v1` and `wf-net-attest-v1` stay valid. A v1 policy in force carries no reference set;
+  a v1 artifact attestation keeps its signed status as `signed_status` with provenance `legacy` and
+  never contributes `verified`, `outdated` or `reference-mismatch`. A verifier that does not know the
+  v2 contexts stops the policy chain at the last v1 object and ignores v2 artifact attestations
+  (`UNKNOWN_TYPE`); head verdicts are unaffected.
 - The legacy trust score (0–100, caps, `independent_observers`) maps to the verdict as follows:
   `independent_observers` → `independent_groups` under the verifier's assignment; the cap of 70
   below two observers → `single-witness`; `unclear` without an observer → `unobserved`/`stale`;

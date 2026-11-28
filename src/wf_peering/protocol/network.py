@@ -21,6 +21,10 @@ EVENT_CONTEXT = "wf-net-event-v1"
 BLOCK_CONTEXT = "wf-net-block-v1"
 WITNESS_CONTEXT = "wf-net-witness-v1"
 OPERATOR_CONTEXT = "wf-net-operator-v1"
+POLICY_V2_CONTEXT = "wf-net-policy-v2"
+ATTEST_V2_CONTEXT = "wf-net-attest-v2"
+POLICY_CONTEXTS = (POLICY_CONTEXT, POLICY_V2_CONTEXT)
+ATTEST_CONTEXTS = (ATTEST_CONTEXT, ATTEST_V2_CONTEXT)
 
 ROLES = ("app", "master", "peer")
 ZERO = "0" * 64
@@ -37,6 +41,8 @@ OPERATOR_SCHEMES = { "register": { "scheme", "country", "authority", "type", "nu
                      "vat": { "scheme", "number" }, "economic": { "scheme", "number" } }
 OPERATOR_MAX_AGE = 30 * 86400
 OPERATOR_MAX_IDS = 4
+MAX_REFERENCES = 32
+REFERENCE_STATUSES = ("verified", "outdated", "reference-mismatch")
 
 _NODE = re.compile(r"^[A-Za-z0-9_-]{22}$")
 _APP = re.compile(r"^app1\.[A-Za-z0-9_-]{22}$")
@@ -148,6 +154,24 @@ def _policy(body: dict) -> str | None:
     return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
 
 
+def reference_url(value) -> bool:
+    return isinstance(value, str) and 12 <= len(value) <= 512 and (value.startswith("https://") or
+                                                                    value.startswith("http://")) \
+        and all(0x21 <= ord(char) <= 0x7E for char in value) and "#" not in value
+
+
+def references_problem(value) -> str | None:
+    if not isinstance(value, dict) or len(value) > MAX_REFERENCES: return "INVALID_REFERENCES"
+    for key, url in value.items():
+        if not isinstance(key, str) or not _ARTIFACT.fullmatch(key) or not reference_url(url):
+            return "INVALID_REFERENCES"
+    return None
+
+
+def _policy_v2(body: dict) -> str | None:
+    return _policy(body) or references_problem(body.get("references"))
+
+
 def _request(body: dict) -> str | None:
     if not isinstance(body.get("aud"), str) or not _NODE.match(body["aud"]): return "INVALID_AUDIENCE"
     if body.get("method") not in ("GET", "POST"): return "INVALID_METHOD"
@@ -181,9 +205,27 @@ def _attest(body: dict) -> str | None:
         if checks["chain"] not in ("verified", "failed") or checks["consistency"] not in ("first", "proven", "failed"):
             return "INVALID_CHECKS"
         return None if body.get("artifact") is None else "UNEXPECTED_FIELDS"
+    return _artifact(body, { "id", "url", "claimed", "observed", "reference", "status" })
+
+
+def _attest_v2(body: dict) -> str | None:
+    if not isinstance(body.get("app"), str) or not _APP.match(body["app"]): return "INVALID_APP"
+    if body.get("kind") != "artifact": return "INVALID_KIND"
+    if not _head(body.get("head")): return "INVALID_HEAD"
+    if body.get("via") not in ("origin", "master"): return "INVALID_VIA"
+    if not _ts(body.get("observed_at")): return "INVALID_TIMESTAMP"
+    problem = _artifact(body, { "id", "url", "claimed", "observed", "reference", "status", "policy" })
+    if problem: return problem
+    artifact = body["artifact"]
+    if artifact["policy"] is None:
+        if artifact["status"] in REFERENCE_STATUSES or artifact["reference"] is not None: return "INVALID_ARTIFACT"
+    elif not isinstance(artifact["policy"], str) or not _HEX.fullmatch(artifact["policy"]): return "INVALID_ARTIFACT"
+    return None
+
+
+def _artifact(body: dict, keys: set) -> str | None:
     artifact = body.get("artifact")
-    if not isinstance(artifact, dict) or set(artifact) != { "id", "url", "claimed", "observed", "reference", "status" }:
-        return "INVALID_ARTIFACT"
+    if not isinstance(artifact, dict) or set(artifact) != keys: return "INVALID_ARTIFACT"
     if not isinstance(artifact["id"], str) or not _ARTIFACT.match(artifact["id"]): return "INVALID_ARTIFACT"
     if artifact["status"] not in OBSERVATION_STATUSES: return "INVALID_ARTIFACT"
     for key in ("claimed", "observed", "reference"):
@@ -279,7 +321,10 @@ _SCHEMAS = {
     EVENT_CONTEXT: ({ "by", "net", "app", "ns", "type", "commit", "nonce", "ts" }, { "key" }, _event),
     BLOCK_CONTEXT: ({ "by", "net", "height", "prev", "root", "events", "ts" }, set(), _block),
     WITNESS_CONTEXT: ({ "by", "net", "height", "block", "root", "ts" }, set(), _witness),
-    OPERATOR_CONTEXT: ({ "by", "net", "seq", "prev", "url", "operator", "imprint", "ts" }, set(), _operator)
+    OPERATOR_CONTEXT: ({ "by", "net", "seq", "prev", "url", "operator", "imprint", "ts" }, set(), _operator),
+    POLICY_V2_CONTEXT: ({ "by", "net", "seq", "prev", "inactive_days", "attest_max_age", "min_groups", "references",
+                          "ts" }, set(), _policy_v2),
+    ATTEST_V2_CONTEXT: ({ "by", "net", "app", "kind", "head", "via", "observed_at", "artifact" }, set(), _attest_v2)
 }
 
 TYPES = tuple(_SCHEMAS)
@@ -446,13 +491,18 @@ def membership(genesis: dict, admissions: list, revocations: list | None = None)
 
 
 def policy(genesis: dict, objects: list) -> tuple[dict, list, list]:
+    current, conflicts, rejected, _ = policy_chain(genesis, objects)
+    return current, conflicts, rejected
+
+
+def policy_chain(genesis: dict, objects: list) -> tuple[dict, list, list, dict]:
     net = network_id(genesis)
     primary = genesis["primary"]
-    current = dict(genesis["policy"], seq=0, id=None, ts=genesis["created_at"])
+    current = dict(genesis["policy"], seq=0, id=None, ts=genesis["created_at"], references=None)
     by_seq: dict[int, list] = {}
     rejected = []
     for item in objects:
-        body, problem = check(item, (POLICY_CONTEXT,), net)
+        body, problem = check(item, POLICY_CONTEXTS, net)
         if problem:
             rejected.append({ "id": _safe_id(item), "reason": problem })
             continue
@@ -461,6 +511,7 @@ def policy(genesis: dict, objects: list) -> tuple[dict, list, list]:
             continue
         by_seq.setdefault(body["seq"], []).append((object_id(item), body))
     conflicts = []
+    links = {}
     seq = 1
     while seq in by_seq:
         options = { identifier: body for identifier, body in by_seq[seq] }
@@ -471,9 +522,12 @@ def policy(genesis: dict, objects: list) -> tuple[dict, list, list]:
             break
         if not linked: break
         identifier, body = next(iter(linked.items()))
-        current = { key: body[key] for key in DEFAULT_POLICY } | { "seq": seq, "id": identifier, "ts": body["ts"] }
+        references = dict(body["references"]) if "references" in body else None
+        current = { key: body[key] for key in DEFAULT_POLICY } | { "seq": seq, "id": identifier, "ts": body["ts"],
+                                                                   "references": references }
+        if references is not None: links[identifier] = seq
         seq += 1
-    return current, conflicts, rejected
+    return current, conflicts, rejected, links
 
 
 def app_keys(admission: dict, rotations: list) -> AppKeys:

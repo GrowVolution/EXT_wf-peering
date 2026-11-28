@@ -10,9 +10,9 @@ This file is short enough to read whole; the ranges are for coming back to one s
 it points to opens with an index of the same shape — read those first 30 lines, then only the ranges
 the task needs.
 
-- `23-44` **Rules**
-- `45-51` **Verify**
-- `52-71` **Contract map**
+- `23-56` **Rules**
+- `57-63` **Verify**
+- `64-83` **Contract map**
 <!-- /index -->
 
 `wf-peering` is the one implementation every application, master and peer runs, so all reach the
@@ -41,6 +41,18 @@ storage, jobs, the protocol, the client, the public API and — for roles with p
 8. **Every change of a route, a setting or a record format is a contract change.** Record it in
    `CHANGELOG.md` and `CONTRACT.md` with the version it lands in, so every role implementation can
    follow it; this package never adapts itself to one of them.
+9. **Live messages stay out of the evidence.** Live contexts live in `protocol.live`, never in
+   `network.TYPES`, so no evidence bundle, receipt or browser/Dart verifier ever sees them. Each is
+   checked at every hop (signature, network, membership and role, target, freshness, message id) and
+   relays forward it unchanged; a new or changed one updates `PROTOCOL.md` § Live link and
+   `vectors/live.json`.
+10. **Location is coarse and volatile.** Positions are 0.1° integers, held by `LocationService` in
+    memory only and sent to the own master only; no network object carries one, and every function
+    must keep working when the lookup fails.
+11. **Trusted references come from the primary's signed policy only.** `settings.references` is the
+    primary's input for `wf-net-policy-v2`, never a reference set of any other node; observers use
+    `references` of the policy in force and sign `wf-net-attest-v2` naming that policy. A verifier
+    change to provenance updates Python, the JS utility and the Dart SDK together.
 
 ## Verify
 
@@ -58,14 +70,14 @@ Sections of `CONTRACT.md`, as that file stands now:
 - `45-99` **Using it**
   - `81-89` Status page and translations
   - `90-99` Debug mode
-- `100-135` **Configuration**
-- `136-178` **Protocols**
-  - `163-178` Network protocol
-- `179-215` **Public API**
-  - `201-215` Integrity records and reference manifests
-- `216-231` **Network building blocks**
-- `232-244` **Trust score (legacy view)**
-- `245-258` **Security notes**
-- `259-268` **Limits**
-- `269-293` **Verification rules**
+- `100-147` **Configuration**
+- `148-194` **Protocols**
+  - `177-194` Network protocol
+- `195-231` **Public API**
+  - `217-231` Integrity records and reference manifests
+- `232-251` **Network building blocks**
+- `252-264` **Trust score (legacy view)**
+- `265-285` **Security notes**
+- `286-295` **Limits**
+- `296-326` **Verification rules**
 <!-- /index -->

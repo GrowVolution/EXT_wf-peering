@@ -39,8 +39,19 @@ The primary also orders application **events** into a chain of blocks that other
 That gives verifiable receipts — event id, network, position, inclusion proof, witnesses — but no
 consensus and no finality; a consumer that needs a minimum confirmation states it and waits.
 
+Members stay connected through a **live link**: every node keeps one outbound connection to its
+master's event socket (`/ws/events`, over TLS), and the masters form a tree with the primary at the
+top. Over it the primary sends the **heartbeat** — it is the only clock of the network — and every
+member answers each tick, so every master knows who is alive, which master each member uses, how busy
+and where (roughly) the masters are, and which chain height they hold. A member that does not answer
+for longer than an hour (configurable) leaves the active set until it answers again. Masters move
+applications and default peers to a nearer or less busy master with a signed redirect, and the
+primary hands the checking of block candidates to live default peers, while it alone keeps ordering
+and signing the blocks. Every live message is signed by its author and checked at every hop.
+
 `PROTOCOL.md` is the exact specification; `src/wf_peering/vectors/network.json` lets any other
-implementation check that it computes the same verdicts.
+implementation check that it computes the same verdicts, `vectors/live.json` covers the live
+messages.
 
 ## The ideas
 
@@ -69,7 +80,10 @@ it does not. A key change the host asserts without a proof from the account's ow
 **Integrity records** say which artifact — a script, a source tree, a release — has which hash. Peers
 fetch the publicly served ones and compare, and they compare the host's claim with a **reference
 manifest** the artifact's maintainer publishes elsewhere, so even a host that lies consistently to
-everyone can be caught for artifacts with an independent reference.
+everyone can be caught for artifacts with an independent reference. In a network, which manifests
+count is decided by the primary master alone: it signs its `PEERING_TRUSTED_REFERENCES` into the
+network policy, every other node relays that set unchanged and ignores its own setting, and each
+observation names the signed set it was made under.
 
 **Checkpoints.** Once a day every node signs a checkpoint: the ledger size, root and head it
 verified, the replayed account state, its journal, and the previous checkpoint. Peers exchange
@@ -137,6 +151,29 @@ debug report is never mistaken for a production one.
 **One process per node.** The scheduler and the live link state are in memory. Run a node as a
 single process.
 
+**The live link.** A node reaches its master on the master's event socket only, with outbound
+connections, so a default peer behind NAT takes part fully. A dropped connection is retried after 1,
+2, 4 … seconds up to `PEERING_RECONNECT_MAX` with random jitter; after each reconnect the node first
+catches up through the normal object synchronisation and then continues live, and it synchronises
+again every `PEERING_SYNC_INTERVAL` seconds in case a push was lost. Status pages show the link, the
+path to the primary (`ok`, or `primary-lost` when the master is reachable but no heartbeat arrives)
+and, on masters, how many members are alive, down or removed.
+
+**Location.** For the assignment by distance a node needs its rough position. Unless
+`PEERING_LOCATION` fixes it, the node asks two free public HTTPS services at every start: one for its
+public IPv4 address (`PEERING_LOCATION_IPV4_URL`, default ipify) and one for the position of that
+address (`PEERING_LOCATION_GEO_URL`, default GeoJS). Both answer anonymous requests without an account
+and state that they keep no access logs; their terms only forbid abusive request volumes, and a node
+asks once per start. Nothing but those two requests is sent. The position is rounded to a tenth of a
+degree, kept in memory only and determined anew after a restart, so a moved server is placed at its
+new site. Set either URL to `None` to switch the lookup off; joins and the live link work without a
+position, only the assignment by distance is skipped.
+
+**Load.** Masters measure CPU and memory every `PEERING_LOAD_INTERVAL` seconds against the limits of
+their process or container. Above `PEERING_CPU_CRITICAL` or `PEERING_RAM_CRITICAL` percent they
+announce once that they take no new members or work, and announce once again when both values have
+been clearly lower for three samples.
+
 **Schedules.** The daily checkpoint runs at `PEERING_CHECKPOINT_TIME` (UTC), integrity work every
 `PEERING_INTEGRITY_INTERVAL` seconds, probes and trust on their own intervals. Peers that have not
 been seen for `PEERING_PEER_INACTIVE_DAYS` drop out of every statistic until they are seen again.
@@ -192,6 +229,9 @@ canonical JSON and signatures must reproduce byte for byte.
 | Peers report a URL mismatch                 | The host is reached under more than one address                                                               |
 | A conflict about a changed node key         | The node lost its key file, or someone else answers under its address                                         |
 | A peer is missing from the statistics       | It was not seen for `PEERING_PEER_INACTIVE_DAYS` and counts as inactive until it is again                     |
+| A member shows as removed on a master       | It did not answer the heartbeat for longer than `PEERING_INACTIVE_HOURS`; its next answer brings it back      |
+| The path shows `primary-lost`               | The node reaches its master, but no heartbeat of the primary arrives: a master above it lost its upstream     |
+| A node keeps its configured master          | No other master is clearly nearer or less busy, its position is unknown, or the redirect cooldown runs        |
 
 ---
 

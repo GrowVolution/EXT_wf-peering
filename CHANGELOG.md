@@ -2,6 +2,58 @@
 
 ## 1.0a1
 
+### Trusted references from the primary — 27 November 2026
+
+- **One reference set per network.** The trusted reference set (artifact id → manifest URL) is part
+  of the signed network policy: new context `wf-net-policy-v2` = `wf-net-policy-v1` plus `references`,
+  on the same `seq`/`prev` chain, signed only by the genesis primary. `network.policy(...)` reports it
+  as `references` of the policy in force (`None` for a genesis or v1 policy);
+  `network.policy_chain(...)` also returns the v2 links; `network.references_problem(...)` validates a
+  set (`INVALID_REFERENCES`: at most 32 entries, artifact-id keys, printable `http(s)` URLs without
+  `#`).
+- **Provenance of observations.** Artifact attestations are signed as `wf-net-attest-v2` with
+  `artifact.policy` (the reference set used, or `null`); head attestations stay v1. `evaluate`
+  reports `policy.id`, `policy.references` and per artifact `signed_status`, `provenance`
+  (`primary`, `superseded`, `none`, `legacy`, `unknown`), `policy` and `policy_seq`. A signed
+  `verified`, `outdated` or `reference-mismatch` counts only under the set in force; otherwise the
+  effective `status` is `unreferenced`. **Behaviour change:** a v1 `reference-mismatch` (made under a
+  node's own configuration) no longer makes a verdict `mismatch`.
+- **Vectors.** `vectors/network.json` gains 10 evidence cases, 3 objects and 15 negatives; every
+  evidence expectation now also carries `policy_seq`, `references` and `artifacts`. `live.json` is
+  unchanged.
+- `PEERING_TRUSTED_REFERENCES` is read only by the primary master; every other node ignores it.
+- `PROTOCOL.md` § Live link: relays also push policy objects they learned through synchronisation.
+
+### Live link — 25 November 2026
+
+- **Live link.** Members keep one outbound connection to their master's WebFluid event socket
+  (`/ws/events`, `wss://` over TLS) instead of polling it. `PROTOCOL.md` § Live link specifies the two
+  public queries (`peering:live:hello`, `peering:live:send`), the per-member channel, the frames, the
+  routing through chains of secondaries and the reconnect rules; `wf_peering.utils.livesocket` brings
+  the client (`LiveSocket` on `httpx-ws`, `Backoff`).
+- **Signed live messages.** New contexts `wf-net-hello-v1`, `wf-net-tick-v1`, `wf-net-ack-v1`,
+  `wf-net-load-v1`, `wf-net-redirect-v1`, `wf-net-work-v1` and `wf-net-result-v1`
+  (`wf_peering.protocol.live`): signed like network objects and checked for network, membership, role,
+  target, freshness (±120 s) and repetition at every hop, but never evidence and never stored. The
+  network objects, the verdict and `vectors/network.json` are unchanged; `vectors/live.json` is new.
+- **Heartbeat and active set.** Only the primary signs ticks; members acknowledge each one. A member
+  that stays silent longer than `PEERING_INACTIVE_HOURS` (1) leaves the active set and returns with
+  its next acknowledgement.
+- **Assignment and load.** `wf_peering.protocol.spread` holds coarse locations, distances, the rule
+  distance → occupancy within `PEERING_SPREAD_TOLERANCE_KM` (300) → load exclusion, and the load
+  hysteresis (`LoadState`); `wf_peering.utils.capacity.CapacityProbe` measures against cgroup limits;
+  `LocationService` determines a coarse location at start (ipify and GeoJS by default, configurable,
+  in memory only).
+- **Settings.** `PEERING_INACTIVE_HOURS`, `PEERING_LOAD_INTERVAL`, `PEERING_CPU_CRITICAL`,
+  `PEERING_RAM_CRITICAL`, `PEERING_SPREAD_TOLERANCE_KM`, `PEERING_REDIRECT_COOLDOWN`,
+  `PEERING_WORK_TIMEOUT`, `PEERING_SYNC_INTERVAL`, `PEERING_RECONNECT_MAX`, `PEERING_LOCATION`,
+  `PEERING_LOCATION_IPV4_URL`, `PEERING_LOCATION_GEO_URL`. `PEERING_NET_INTERVAL` is the tick interval
+  of a primary and the interval of fallback heartbeats over HTTP.
+- `netcheck.literal` is public (it was `_literal`).
+- **Upgrade:** install the new dependencies `httpx>=0.28.1` and `httpx-ws>=0.10,<0.11`. A role
+  implementation that offers the live link enables `EXT_EVENTS`; one that only connects to it needs
+  nothing more. Verifiers of evidence and receipts need no change.
+
 ### Operator declarations — 21 November 2026
 
 - **`wf-net-operator-v1`.** Every master signs an operator declaration from the public fields of its

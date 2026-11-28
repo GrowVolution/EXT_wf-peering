@@ -26,6 +26,11 @@ def _enabled(value) -> bool:
     return value in (True, 1, "1", "true", "True")
 
 
+def _percent(value, default: int) -> int:
+    if value is None: return default
+    return max(1, min(100, int(value)))
+
+
 def configure(config, role: str, root: Path) -> Settings:
     role = ALIASES.get(role, role)
     if role not in ROLES: raise ValueError(f"The peering role must be 'app', 'master' or 'peer', not {role!r}.")
@@ -68,6 +73,18 @@ def configure(config, role: str, root: Path) -> Settings:
     settings.operators = dict(config.get("PEERING_OPERATORS") or {})
     settings.net_interval = max(2, int(config.get("PEERING_NET_INTERVAL") or 30))
     settings.block_interval = max(1, int(config.get("PEERING_BLOCK_INTERVAL") or 5))
+    settings.location = config.get("PEERING_LOCATION") or None
+    settings.location_ipv4_url = config.get("PEERING_LOCATION_IPV4_URL", Settings.location_ipv4_url) or None
+    settings.location_geo_url = config.get("PEERING_LOCATION_GEO_URL", Settings.location_geo_url) or None
+    settings.inactive_hours = max(0.0, float(config.get("PEERING_INACTIVE_HOURS", 1) or 0))
+    settings.load_interval = max(1.0, float(config.get("PEERING_LOAD_INTERVAL") or 5))
+    settings.cpu_critical = _percent(config.get("PEERING_CPU_CRITICAL"), 90)
+    settings.ram_critical = _percent(config.get("PEERING_RAM_CRITICAL"), 90)
+    settings.spread_tolerance_km = max(0, int(config.get("PEERING_SPREAD_TOLERANCE_KM", 300) or 0))
+    settings.redirect_cooldown = max(0, int(config.get("PEERING_REDIRECT_COOLDOWN", 600) or 0))
+    settings.work_timeout = max(1.0, float(config.get("PEERING_WORK_TIMEOUT") or 10))
+    settings.sync_interval = max(10, int(config.get("PEERING_SYNC_INTERVAL") or 600))
+    settings.reconnect_max = max(1.0, float(config.get("PEERING_RECONNECT_MAX") or 60))
     return settings
 
 
@@ -106,6 +123,18 @@ class Settings:
     upstream: str | None = None
     net_interval: int = 30
     block_interval: int = 5
+    location: dict | None = None
+    location_ipv4_url: str | None = "https://api.ipify.org?format=json"
+    location_geo_url: str | None = "https://get.geojs.io/v1/ip/geo/{ip}.json"
+    inactive_hours: float = 1.0
+    load_interval: float = 5.0
+    cpu_critical: int = 90
+    ram_critical: int = 90
+    spread_tolerance_km: int = 300
+    redirect_cooldown: int = 600
+    work_timeout: float = 10.0
+    sync_interval: int = 600
+    reconnect_max: float = 60.0
 
     def api_of(self, url: str | None) -> str:
         return HOST_API if url is not None and url == self.assessed else PEER_API

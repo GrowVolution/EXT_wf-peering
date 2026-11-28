@@ -6,12 +6,12 @@ Independent nodes replicate, verify and confirm what WebFluid applications publi
 nobody has to take an application's word for it — not even the word of its own operator. The network
 has three kinds of participants:
 
-| Role                              | Job                                                                                                                                         |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Role                              | Job                                                                                                                                          |
+|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | **Master**                        | Forms the network: one primary founds it and sequences the event chain, secondaries join it; every master admits members and answers checks. |
-| **Peer**                          | Takes part through one master, only with outbound connections: it replicates applications itself and signs what it observed.               |
-| **Application**                   | A web application that joins through a master: it keeps its signed ledger, proves that it is alive and receives verifiable evidence.        |
-| **`wf-peering`** (this extension) | Everything the roles must do identically: the protocols, the storage, the verification, the verdict, the client, the public API handlers.   |
+| **Peer**                          | Takes part through one master, only with outbound connections: it replicates applications itself and signs what it observed.                 |
+| **Application**                   | A web application that joins through a master: it keeps its signed ledger, proves that it is alive and receives verifiable evidence.         |
+| **`wf-peering`** (this extension) | Everything the roles must do identically: the protocols, the storage, the verification, the verdict, the client, the public API handlers.    |
 
 All roles must reach the same verdict about the same bytes. Keeping that code in one package instead of a
 copy per role is the reason this extension exists. `PROTOCOL.md` specifies the wire protocol for
@@ -32,19 +32,19 @@ verification; they enable this.
 
 ## What it contains
 
-| Package                 | Content                                                                                                                                                                               |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `wf_peering.protocol`   | Pure, I/O-free protocol code: canonical JSON, Merkle trees and proofs, ledger entries, key log, signed actions, integrity records, network policy, network objects, the verdict, the event chain, operator assignment, legacy trust scoring. |
-| `wf_peering.models`     | The SQLAlchemy models (`peering_*` tables) both roles store their state in.                                                                                                           |
-| `wf_peering.services`   | One `<Domain>Service` per concern, exported from the package: identity, ledger (`append` on the host, `ingest` on a peer), journal, accounts, integrity, peers, uptime, checkpoints, trust, state, conflicts, status. |
-| `wf_peering.utils`      | `netcheck`: fetching and inspecting a remote origin under the network policy (DNS pinning, TLS, size limits); `netclient`: joining a master and signed requests; `serialization`: the compact JSON every table stores. |
-| `wf_peering.vectors`    | `network.json` and its generator: the cross-language conformance vectors of the network protocol. |
-| `wf_peering.exceptions` | `CanonicalError`, `IntegrityRecordError`, `PolicyError`, `LedgerError`, `CheckError`. |
-| `wf_peering.settings`   | The `PEERING_*` settings of the process (`settings`, `configure`) and the protocol constants (`HOST_API`, `PEER_API`, `HOST_SOCKET`, versions).                                       |
-| `wf_peering.role`       | `NodeRole`, the seam between host and peer, and the role the extension was expanded with.                                                                                             |
-| `wf_peering.jobs`       | The shared jobs (startup, heartbeat, probes, trust, ledger verification, activity, retention, checkpoint) and `guarded`, which an application wraps its own jobs in.                  |
-| `wf_peering.api`        | The public, read-only API handlers both roles serve, and `register()` to mount them on a router.                                                                                      |
-| `static/`, `templates/` | The status page both roles render (`/wf-peering/static/…`).                                                                                                                           |
+| Package                 | Content                                                                                                                                                                                                                                                                                                                                     |
+|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `wf_peering.protocol`   | Pure, I/O-free protocol code: canonical JSON, Merkle trees and proofs, ledger entries, key log, signed actions, integrity records, network policy, network objects, the verdict, the event chain, operator assignment, the signed live link messages, the assignment rule (distance, occupancy, load), legacy trust scoring.                |
+| `wf_peering.models`     | The SQLAlchemy models (`peering_*` tables) both roles store their state in.                                                                                                                                                                                                                                                                 |
+| `wf_peering.services`   | One `<Domain>Service` per concern, exported from the package: identity, ledger (`append` on the host, `ingest` on a peer), journal, accounts, integrity, peers, uptime, checkpoints, trust, state, conflicts, status, location.                                                                                                             |
+| `wf_peering.utils`      | `netcheck`: fetching and inspecting a remote origin under the network policy (DNS pinning, TLS, size limits); `netclient`: joining a master and signed requests; `livesocket`: the live link client for a master's event socket; `capacity`: CPU and memory against container limits; `serialization`: the compact JSON every table stores. |
+| `wf_peering.vectors`    | `network.json`, `live.json` and their generator: the conformance vectors of the network protocol and of the live link.                                                                                                                                                                                                                      |
+| `wf_peering.exceptions` | `CanonicalError`, `IntegrityRecordError`, `PolicyError`, `LedgerError`, `CheckError`.                                                                                                                                                                                                                                                       |
+| `wf_peering.settings`   | The `PEERING_*` settings of the process (`settings`, `configure`) and the protocol constants (`HOST_API`, `PEER_API`, `HOST_SOCKET`, versions).                                                                                                                                                                                             |
+| `wf_peering.role`       | `NodeRole`, the seam between host and peer, and the role the extension was expanded with.                                                                                                                                                                                                                                                   |
+| `wf_peering.jobs`       | The shared jobs (startup, heartbeat, probes, trust, ledger verification, activity, retention, checkpoint) and `guarded`, which an application wraps its own jobs in.                                                                                                                                                                        |
+| `wf_peering.api`        | The public, read-only API handlers both roles serve, and `register()` to mount them on a router.                                                                                                                                                                                                                                            |
+| `static/`, `templates/` | The status page both roles render (`/wf-peering/static/…`).                                                                                                                                                                                                                                                                                 |
 
 Everything that differs between host and peer is behind one interface, `NodeRole`
 (`wf_peering.role`): the startup work, where a checkpoint's ledger size comes from and where it is

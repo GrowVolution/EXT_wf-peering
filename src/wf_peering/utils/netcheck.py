@@ -36,7 +36,7 @@ def _name(entries) -> str:
     return ", ".join("=".join(part) for entry in entries or () for part in entry)
 
 
-def _literal(address: str) -> str:
+def literal(address: str) -> str:
     return f"[{address}]" if ":" in address else address
 
 
@@ -124,8 +124,8 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
         raise CheckError("INVALID_PATH")
     limit = max_bytes or settings.max_response_bytes
     default = 443 if where.scheme == "https" else 80
-    host_header = _literal(where.host) if where.port == default else f"{_literal(where.host)}:{where.port}"
-    url = f"{where.scheme}://{_literal(address)}:{where.port}{path}"
+    host_header = literal(where.host) if where.port == default else f"{literal(where.host)}:{where.port}"
+    url = f"{where.scheme}://{literal(address)}:{where.port}{path}"
     extensions = { "sni_hostname": where.host } if where.scheme == "https" else {}
     started = time.monotonic()
     try:

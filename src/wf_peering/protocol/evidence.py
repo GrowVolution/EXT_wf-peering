@@ -95,6 +95,14 @@ def _conflicts(bundle: dict, heads: list, keys: network.AppKeys, net: str, app: 
     return found
 
 
+def provenance(artifact: dict, policy: dict, links: dict) -> tuple[str, int | None]:
+    if "policy" not in artifact: return "legacy", None
+    identifier = artifact["policy"]
+    if identifier is None: return "none", None
+    if identifier not in links: return "unknown", None
+    return "primary" if identifier == policy["id"] else "superseded", links[identifier]
+
+
 def evaluate(bundle, anchor: str | None = None, operators=None, now: datetime | None = None) -> dict:
     now = now or datetime.now(UTC)
     result = _result()
@@ -106,12 +114,13 @@ def evaluate(bundle, anchor: str | None = None, operators=None, now: datetime | 
     if anchor is not None and anchor != net: return _final(result, "invalid", "NETWORK_MISMATCH")
     if anchor is None: result["reasons"].append("ANCHOR_TOFU")
 
-    policy, policy_conflicts, rejected = network.policy(genesis, list(bundle.get("policies") or []))
+    policy, policy_conflicts, rejected, links = network.policy_chain(genesis, list(bundle.get("policies") or []))
     if rejected: result["reasons"].append("POLICY_INVALID")
     if policy_conflicts:
         result["conflicts"].extend(policy_conflicts)
         result["reasons"].append("POLICY_CONFLICT")
-    result["policy"] = { key: policy[key] for key in ("seq", "inactive_days", "attest_max_age", "min_groups") }
+    result["policy"] = { key: policy[key] for key in ("seq", "id", "inactive_days", "attest_max_age", "min_groups",
+                                                      "references") }
     result["independence"]["required"] = policy["min_groups"]
 
     members = network.membership(genesis, list(bundle.get("members") or []), list(bundle.get("revocations") or []))
@@ -176,7 +185,7 @@ def evaluate(bundle, anchor: str | None = None, operators=None, now: datetime | 
 
     latest = {}
     for item in bundle.get("attestations") or []:
-        body, problem = network.check(item, (network.ATTEST_CONTEXT,), net)
+        body, problem = network.check(item, network.ATTEST_CONTEXTS, net)
         signer = members.get(body["by"]) if body else None
         if problem or signer is None or signer.key != item["key"]:
             result["reasons"].append(f"ATTESTATION_{problem or 'NOT_A_MEMBER'}")
@@ -202,12 +211,17 @@ def evaluate(bundle, anchor: str | None = None, operators=None, now: datetime | 
         fresh = age <= max_age
         if kind == "artifact":
             item = body["artifact"]
+            source, seq = provenance(item, policy, links)
+            status = item["status"]
+            if status in network.REFERENCE_STATUSES and source != "primary": status = "unreferenced"
             entry = { "id": item["id"], "scope": "observation", "signer": node, "role": signer.role,
-                      "status": item["status"], "observed": item["observed"], "claimed": item["claimed"],
-                      "reference": item["reference"], "observed_at": body["observed_at"], "fresh": fresh }
+                      "status": status, "signed_status": item["status"], "provenance": source,
+                      "policy": item.get("policy"), "policy_seq": seq, "observed": item["observed"],
+                      "claimed": item["claimed"], "reference": item["reference"], "observed_at": body["observed_at"],
+                      "fresh": fresh }
             result["artifacts"].append(entry)
-            if fresh and item["status"] in MISMATCH: result["reasons"].append(f"ARTIFACT_{item['status'].upper()}")
-            elif fresh and item["status"] == "outdated": result["reasons"].append("ARTIFACT_OUTDATED")
+            if fresh and status in MISMATCH: result["reasons"].append(f"ARTIFACT_{status.upper()}")
+            elif fresh and status == "outdated": result["reasons"].append("ARTIFACT_OUTDATED")
             continue
         saw_head = True
         if not fresh:

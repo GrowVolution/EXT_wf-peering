@@ -1802,6 +1802,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -1812,11 +1813,13 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -2084,18 +2087,21 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {},
         "declared_groups": 1,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_MISSING"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "xaWpMcasreSlx3U3y2Qn0w"
@@ -2381,6 +2387,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -2394,8 +2401,10 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -2685,6 +2694,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-b": [
@@ -2696,11 +2706,13 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -2990,6 +3002,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -3000,11 +3013,13 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -3291,6 +3306,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -3304,8 +3320,10 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -3595,6 +3613,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -3605,12 +3624,14 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ATTESTATION_INVALID_SIGNATURE",
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -3900,6 +3921,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -3910,12 +3932,14 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ATTESTATION_SIGNER_MISMATCH",
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -4205,16 +4229,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": null,
         "level": "critical",
+        "policy_seq": null,
         "proving": 0,
         "reasons": [
           "NETWORK_MISMATCH"
         ],
+        "references": null,
         "status": "invalid",
         "unassigned": [],
         "unresolved": []
@@ -4504,6 +4531,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -4517,10 +4545,12 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "ANCHOR_TOFU"
         ],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -4810,6 +4840,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -4820,12 +4851,14 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ATTESTATION_NOT_APPLICABLE",
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -5115,6 +5148,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -5125,12 +5159,14 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP",
           "PREFIX_UNPROVEN"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -5434,6 +5470,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -5447,8 +5484,10 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -5738,16 +5777,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "unclear",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "ATTESTATION_STALE"
         ],
+        "references": null,
         "status": "stale",
         "unassigned": [],
         "unresolved": []
@@ -6052,16 +6094,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "critical",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "SIGNED_CONTRADICTION"
         ],
+        "references": null,
         "status": "conflict",
         "unassigned": [],
         "unresolved": []
@@ -6363,16 +6408,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "critical",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "SIGNED_CONTRADICTION"
         ],
+        "references": null,
         "status": "conflict",
         "unassigned": [],
         "unresolved": []
@@ -6640,16 +6688,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": null,
         "level": "critical",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "HEAD_INVALID_SIGNATURE"
         ],
+        "references": null,
         "status": "invalid",
         "unassigned": [],
         "unresolved": []
@@ -6877,16 +6928,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": null,
         "level": "unclear",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "APP_NOT_ADMITTED"
         ],
+        "references": null,
         "status": "unknown",
         "unassigned": [],
         "unresolved": []
@@ -7131,16 +7185,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "unclear",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "NO_ATTESTATION"
         ],
+        "references": null,
         "status": "unobserved",
         "unassigned": [],
         "unresolved": []
@@ -7372,16 +7429,19 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": null,
         "declared": {},
         "declared_groups": 0,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "unclear",
+        "policy_seq": 0,
         "proving": 0,
         "reasons": [
           "NO_HEAD"
         ],
+        "references": null,
         "status": "unobserved",
         "unassigned": [],
         "unresolved": []
@@ -7649,6 +7709,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -7659,10 +7720,12 @@
         "independent_groups": 1,
         "last_seen": "2026-10-20T12:00:00Z",
         "level": "unclear",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "NOT_SEEN_WITHIN_POLICY"
         ],
+        "references": null,
         "status": "inactive",
         "unassigned": [],
         "unresolved": []
@@ -7930,6 +7993,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -7940,11 +8004,13 @@
         "independent_groups": 1,
         "last_seen": "2026-10-21T12:00:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -8260,6 +8326,16 @@
         ]
       },
       "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "served-mismatch",
+            "served-mismatch",
+            "legacy",
+            null
+          ]
+        ],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -8273,10 +8349,12 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "critical",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "ARTIFACT_SERVED-MISMATCH"
         ],
+        "references": null,
         "status": "mismatch",
         "unassigned": [],
         "unresolved": []
@@ -8560,6 +8638,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -8570,12 +8649,14 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP",
           "POLICY_INVALID"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -8859,6 +8940,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -8869,8 +8951,10 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 1,
         "proving": 1,
         "reasons": [],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -9298,6 +9382,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -9311,11 +9396,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "declared",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "OPERATORS_SELF_DECLARED"
         ],
+        "references": null,
         "status": "declared",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -9735,6 +9822,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:musterstadt:VR:12345": [
@@ -9746,11 +9834,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -10192,6 +10282,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -10206,11 +10297,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "declared",
+        "policy_seq": 0,
         "proving": 3,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "OPERATORS_SELF_DECLARED"
         ],
+        "references": null,
         "status": "declared",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -10675,6 +10768,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -10692,11 +10786,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "declared",
+        "policy_seq": 0,
         "proving": 4,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "OPERATORS_SELF_DECLARED"
         ],
+        "references": null,
         "status": "declared",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -11122,6 +11218,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -11135,11 +11232,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "declared",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "OPERATORS_SELF_DECLARED"
         ],
+        "references": null,
         "status": "declared",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -11587,6 +11686,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -11600,11 +11700,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "declared",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "OPERATORS_SELF_DECLARED"
         ],
+        "references": null,
         "status": "declared",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -12024,6 +12126,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:musterstadt:VR:12345": [
@@ -12034,12 +12137,14 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_UNREGISTERED"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -12442,18 +12547,21 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {},
         "declared_groups": 1,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 1,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_UNREGISTERED"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "zvSRlq75GA8b_XGjdkpDWA"
@@ -12801,6 +12909,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -12812,11 +12921,13 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "t4FM-kk9wHdoBOM1f5gHjg",
@@ -13160,6 +13271,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -13170,12 +13282,14 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_STALE"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "gMNmsYQ2TT76jInYbZOuZw",
@@ -13524,6 +13638,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -13534,12 +13649,14 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_URL_MISMATCH"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "gMNmsYQ2TT76jInYbZOuZw",
@@ -13888,6 +14005,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -13898,6 +14016,7 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
@@ -13905,6 +14024,7 @@
           "OPERATOR_INVALID_SIGNATURE",
           "OPERATOR_MISSING"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -14281,6 +14401,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -14291,12 +14412,14 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_EQUIVOCATION"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "gMNmsYQ2TT76jInYbZOuZw",
@@ -14583,18 +14706,21 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {},
         "declared_groups": 1,
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_MISSING"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "8nSVzffWMBk0sBq1tyuAmA",
@@ -15023,6 +15149,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "register:DE:charlottenburg:HRB:100B": [
@@ -15033,12 +15160,14 @@
         "independent_groups": 0,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "NO_INDEPENDENT_GROUP",
           "ONE_DECLARED_OPERATOR",
           "OPERATOR_MISSING"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [
           "j0WZ-8sbx2bVNil0Y4OZZQ",
@@ -15463,6 +15592,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:one-operator": [
@@ -15474,11 +15604,13 @@
         "independent_groups": 1,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "limited",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "ONE_DECLARED_OPERATOR",
           "ONE_OPERATOR_GROUP"
         ],
+        "references": null,
         "status": "single-witness",
         "unassigned": [],
         "unresolved": []
@@ -15900,6 +16032,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:operator-a": [
@@ -15913,8 +16046,10 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -16342,6 +16477,7 @@
         ]
       },
       "expect": {
+        "artifacts": [],
         "basis_seq": 12,
         "declared": {
           "local:group-x": [
@@ -16353,10 +16489,12 @@
         "independent_groups": 2,
         "last_seen": "2026-11-20T11:58:00Z",
         "level": "verified",
+        "policy_seq": 0,
         "proving": 2,
         "reasons": [
           "LOCAL_SPLITS_DECLARED"
         ],
+        "references": null,
         "status": "witnessed",
         "unassigned": [],
         "unresolved": []
@@ -16369,6 +16507,3674 @@
         ],
         "group-y": [
           "gMNmsYQ2TT76jInYbZOuZw"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+                "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+                "status": "verified",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "wa4sBGr5Rr9bg-SK6z1DP0yviqVAX3KYTXJrcstdOtU-dHsyOEcU1pORG91o0bYos0i2ZefP7xTwejjaty_GAQ",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "verified",
+            "verified",
+            "primary",
+            1
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 1,
+        "proving": 2,
+        "reasons": [],
+        "references": {
+          "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+        },
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-in-force-verified",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+                "reference": "3333333333333333333333333333333333333333333333333333333333333333",
+                "status": "reference-mismatch",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "5dE7wt1OTWGANm3cP4Z3oMED4fFXE_ZDnaCj57YamWAK7NAg7-kxJHhrGQTqExgkPY_bLequn2eqDpiPB7DrCw",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "reference-mismatch",
+            "reference-mismatch",
+            "primary",
+            1
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "critical",
+        "policy_seq": 1,
+        "proving": 2,
+        "reasons": [
+          "ARTIFACT_REFERENCE-MISMATCH"
+        ],
+        "references": {
+          "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+        },
+        "status": "mismatch",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-in-force-mismatch",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+                "reference": "3333333333333333333333333333333333333333333333333333333333333333",
+                "status": "reference-mismatch",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "5dE7wt1OTWGANm3cP4Z3oMED4fFXE_ZDnaCj57YamWAK7NAg7-kxJHhrGQTqExgkPY_bLequn2eqDpiPB7DrCw",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+              "references": {
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+              },
+              "seq": 2,
+              "ts": "2026-11-19T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "SHu7oT3K1WRUbJXI17a-SFanCe3O71krSsd_0VExUq_Y3_ZzcEYK9I1C6yHkLqOpwz54TjE2gcfeg34-9sL3BQ",
+            "t": "wf-net-policy-v2"
+          },
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "unreferenced",
+            "reference-mismatch",
+            "superseded",
+            1
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 2,
+        "proving": 2,
+        "reasons": [],
+        "references": {
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+        },
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-superseded-mismatch",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "e461e0cb9e115dcf218d6ff1d42341369ebf29320fc5fd04748bd48f24d28b81",
+                "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+                "status": "verified",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "zO9zqY7uw9eIb509ZMrZOBPjTCN_LZprkZjpaetrJHKte0SQ-xgwYskq7lJ3OEHlZxZ5FDbQe_HZy3WfuDuyDQ",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          },
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+              "references": {
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+              },
+              "seq": 2,
+              "ts": "2026-11-19T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "SHu7oT3K1WRUbJXI17a-SFanCe3O71krSsd_0VExUq_Y3_ZzcEYK9I1C6yHkLqOpwz54TjE2gcfeg34-9sL3BQ",
+            "t": "wf-net-policy-v2"
+          },
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "e461e0cb9e115dcf218d6ff1d42341369ebf29320fc5fd04748bd48f24d28b81",
+              "references": {},
+              "seq": 3,
+              "ts": "2026-11-20T11:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "acgMuJM78c_fopUJDUw_n4MB6QTQ60X9wr5qGhKwTZMI4_RyX-P9c0zy-_VNyBcvIsJPMI58XMKKUgHhN2O5AQ",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "unreferenced",
+            "verified",
+            "superseded",
+            2
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 3,
+        "proving": 2,
+        "reasons": [],
+        "references": {},
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-emptied",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": null,
+                "reference": null,
+                "status": "unreferenced",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "afr6sg-_LBCRcToX_FNJsoyA6KckkZ1DuX3W3_jVMxU6jKmyZ_ICukLkEjEehnyEARKhF8nnvw7i_T5ylUDYAA",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "unreferenced",
+            "unreferenced",
+            "none",
+            null
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 0,
+        "proving": 2,
+        "reasons": [],
+        "references": null,
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-none",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "2222222222222222222222222222222222222222222222222222222222222222",
+                "policy": null,
+                "reference": null,
+                "status": "served-mismatch",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "TEe4Soh9XeTtfc3gbqrtPWK26d7mi8eYVy1-9IeNM8Ctm1WrJ52En-S-KZrNgP7EhqZ3r0bUN25UkiI8NMA-BA",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "served-mismatch",
+            "served-mismatch",
+            "none",
+            null
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "critical",
+        "policy_seq": 0,
+        "proving": 2,
+        "reasons": [
+          "ARTIFACT_SERVED-MISMATCH"
+        ],
+        "references": null,
+        "status": "mismatch",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-served-mismatch-without-set",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "reference": "3333333333333333333333333333333333333333333333333333333333333333",
+                "status": "reference-mismatch",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "l6m9CvfRbZm3eEQ1EcHyNFO8KOZxrLJOzxTId9PMqz1QbmaYbf7ul4QsokxPIb3REGEkG3KHc6voPqZ9n93nDw",
+            "t": "wf-net-attest-v1"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "unreferenced",
+            "reference-mismatch",
+            "legacy",
+            null
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 1,
+        "proving": 2,
+        "reasons": [],
+        "references": {
+          "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+        },
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-legacy-attestation",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "4f26d33ed7a5b867164c28797c7e5d4c269166b62ee72664f75135cc0b9eea1c",
+                "reference": "3333333333333333333333333333333333333333333333333333333333333333",
+                "status": "reference-mismatch",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "3th5Nxzr8DG9sas5G8S6fQvImgSH0IKlFFrZ4J5JxEbdlmvzqLzCDgpVrI62RTQY3FA_U7IaMowLQAxN04h-Aw",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          },
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-19T12:00:00Z"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "_KqMJTtGw_9dS1jlURTgdbglbqICY7ZLimqVAuHTTnCVVVGdni7SsApPttJsiRQXQzWksj3s2XmHR4c9F3kHAQ",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "unreferenced",
+            "reference-mismatch",
+            "unknown",
+            null
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 1,
+        "proving": 2,
+        "reasons": [
+          "POLICY_INVALID"
+        ],
+        "references": {
+          "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+        },
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-secondary-signed",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zv0OWC46jRX6EZlcNHS4Vw",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-19T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "sozQeq4DkCGBdtpIhaQg2eJNzmEZ_0sVcbNRk-BO6fJRCQWOwzEfAGMHlTFNNEaDKBUwhkEdvmK_7HIQd6wbAQ",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 0,
+        "proving": 2,
+        "reasons": [
+          "POLICY_INVALID"
+        ],
+        "references": null,
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-other-network",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
+        ]
+      }
+    },
+    {
+      "anchor": "n1.Zi0pazSB87ne15k11cwrWg",
+      "bundle": {
+        "app": {
+          "admission": {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          "id": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "rotations": []
+        },
+        "attestations": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "pkZRN9Ongw3dBZTuWO-RUwuSHnv2nBcDHuFUBP4YOYzp6d3eSu43i6YUErgGlJBNPm3GoODN0nB_zmOGFT1YBQ",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "checks": {
+                "chain": "verified",
+                "consistency": "first"
+              },
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "head",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "jjE29kFnMyN3FkcvEqd8zLYSNXeB5e-9booh9hwwxH0dNdvk2UETISiet6_VvpJ0Ve1RxsHQFUGoSvspILYEBw",
+            "t": "wf-net-attest-v1"
+          },
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "artifact": {
+                "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "id": "shop_checkout",
+                "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+                "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+                "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+                "status": "verified",
+                "url": "/shop/static/checkout.js"
+              },
+              "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+              "head": {
+                "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+                "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+                "seq": 12
+              },
+              "kind": "artifact",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "observed_at": "2026-11-20T11:55:00Z",
+              "via": "origin"
+            },
+            "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+            "sig": "wa4sBGr5Rr9bg-SK6z1DP0yviqVAX3KYTXJrcstdOtU-dHsyOEcU1pORG91o0bYos0i2ZefP7xTwejjaty_GAQ",
+            "t": "wf-net-attest-v2"
+          }
+        ],
+        "conflicts": [],
+        "consistency": [],
+        "generated_at": "2026-11-20T12:00:00Z",
+        "genesis": {
+          "body": {
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "created_at": "2026-10-11T12:00:00Z",
+            "name": "vectors",
+            "policy": {
+              "attest_max_age": 93600,
+              "inactive_days": 30,
+              "min_groups": 2
+            },
+            "primary": {
+              "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+              "node": "xaWpMcasreSlx3U3y2Qn0w",
+              "url": "https://primary.example"
+            }
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "UoVAR65E3n50FPTsLvNXusSq32Og3JLr-Ubj5YHzL-Ln1O0FYEpBKqD9eGa1ix5eQ7fo5t3wUUyUvZDcADY2Cg",
+          "t": "wf-net-genesis-v1"
+        },
+        "head": {
+          "body": {
+            "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+            "by": "erWz_iMIYsgGZt1-yNYu8A",
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12,
+            "ts": "2026-11-20T11:50:00Z"
+          },
+          "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+          "sig": "Ka3XwU63LKkFq0-NkK62UpXw88z9Pk5ZdjL37OhKlQTGsSkiMbMAVNiddQMv6-M9BwIKseIyP9yox43_8L7nCw",
+          "t": "wf-net-app-head-v1"
+        },
+        "heads": [],
+        "members": [
+          {
+            "body": {
+              "admitted_at": "2026-10-12T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "6863d673fa70eb91beb35d84b7206981b7d65165c2737fff3315ca1daee45048",
+              "member": {
+                "app": null,
+                "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+                "node": "8nSVzffWMBk0sBq1tyuAmA",
+                "role": "master",
+                "url": "https://secondary.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wZT5SFrMUgqMKTU6SCi3HL9oFlbBMjxuJuyrp5YSrxnY9FvSNgvIgArWiZEIuKDktFmcg3M_-uIpVlvNCIB8DA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-13T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "edad01c743d0c99dd8ac237a5cdd2dab4d32dd0915ad256263cf0a28bc885374",
+              "member": {
+                "app": null,
+                "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+                "node": "gMNmsYQ2TT76jInYbZOuZw",
+                "role": "master",
+                "url": "https://third.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "GW6imO6G8vEAiuxrkk0enW-8D9uOi8ZO-dWnm3h-hzOxm8mnuiksMDrp6DhoQ10HEWLk28x2cgxy0ifYWhjCBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-14T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "71436243b8666f4c90bbae061e554189dbb0462678330afd66d73b32dbeafb29",
+              "member": {
+                "app": null,
+                "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+                "node": "j0WZ-8sbx2bVNil0Y4OZZQ",
+                "role": "peer",
+                "url": null
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "dnkY-sOj9DxW61fD_2IsQYtuvIGUMRdhPcVX-6wLHzpaH4F3ZJMyugUo4RXxsiQGjDnXfDp4lMCphkxgiwesCw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "330cfe987508e29f813c763b1d561b4a0e54db3360499e7ae8807bffc1f5ba57",
+              "member": {
+                "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+                "key": "hrHDabPglE4XnWgwaD7jz5igzzrvZm6XHn1YV1qOkBo",
+                "node": "erWz_iMIYsgGZt1-yNYu8A",
+                "role": "app",
+                "url": "https://app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "duyzFKDhoQJGi4vke9pQ9-gcxxLFCy7vpoQLxrLW8_WoMwO-wMYZ30dJA_iu7yI4R2YwYuOj_EEOVz__0y79Cw",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-15T12:00:00Z",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "join": "f94a9978d1fa098a59f80221bf139a9c36f6c20230615f23bc54461a9534129b",
+              "member": {
+                "app": "app1.nMGkBPoTRsqGr58Zt5Lq2A",
+                "key": "BVhetrliRujPJdHX3Z3c3unb4M8BPLUGmjhvTtzgqao",
+                "node": "dsA9CUAgFYzOH_h5wqnZ0A",
+                "role": "app",
+                "url": "https://other-app.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "apLaAQjL6AAXU0APFEmDPJwVVRaJDEMm_xU1QmZfqRn3-49i1_wRBd9AtO_BTmxGXe8cPSkPfT4MVWEivZaVDA",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "8nSVzffWMBk0sBq1tyuAmA",
+              "join": "f674a3ab596d917008ad1d2a2cb6656e39bb51853b01379e8ee45dd257129034",
+              "member": {
+                "app": null,
+                "key": "sTiL9kvfp7IEGLwBMgofe-6VfRCbA_dkjU7cbXgNugM",
+                "node": "zvSRlq75GA8b_XGjdkpDWA",
+                "role": "master",
+                "url": "https://fourth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+            "sig": "J0j07p4NHeBbKGmsdx2LlJgBFjFfXvmH_S6aJVfQ6iT2TifjMbl4r50_yiyoKI5nXn7YFDmt2Sq8h8sn8rwRBg",
+            "t": "wf-net-member-v1"
+          },
+          {
+            "body": {
+              "admitted_at": "2026-10-16T12:00:00Z",
+              "by": "gMNmsYQ2TT76jInYbZOuZw",
+              "join": "24a0824d2b1c1cd2c7bed8dc142aa51266e97bf60d87aef735c625c5aa218ed7",
+              "member": {
+                "app": null,
+                "key": "2OPO-LKWRsmqVBQYfr4Ig5c98kyoMhIK7zX1cdylDds",
+                "node": "t4FM-kk9wHdoBOM1f5gHjg",
+                "role": "master",
+                "url": "https://fifth.example"
+              },
+              "net": "n1.Zi0pazSB87ne15k11cwrWg"
+            },
+            "key": "LP0UAbvttVzjK6yPAzMaKF_IOYrnGNFeM_aa6XZAZzw",
+            "sig": "P8UEehggcQY86ubkflj4WYFI_bnTPYXYDiHO1_JCpFqvz3yFhM5Dccj9ofTsDbvyJxq2Pn5RHKmbtcLBZk6VBg",
+            "t": "wf-net-member-v1"
+          }
+        ],
+        "policies": [
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+              "references": {
+                "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+              },
+              "seq": 1,
+              "ts": "2026-11-17T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+            "t": "wf-net-policy-v2"
+          },
+          {
+            "body": {
+              "attest_max_age": 93600,
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "inactive_days": 30,
+              "min_groups": 2,
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "prev": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+              "references": {
+                "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+                "shop_extra": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+              },
+              "seq": 2,
+              "ts": "2026-11-19T12:00:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "SHu7oT3K1WRUbJXI17a-SFanCe3O71krSsd_0VExUq_Y3_ZzcEYK9I1C6yHkLqOpwz54TjE2gcfeg34-9sL3BQ",
+            "t": "wf-net-policy-v2"
+          }
+        ],
+        "responder": {
+          "body": {
+            "boot": "boot",
+            "by": "xaWpMcasreSlx3U3y2Qn0w",
+            "debug": false,
+            "net": "n1.Zi0pazSB87ne15k11cwrWg",
+            "role": "master",
+            "software": "vectors",
+            "ts": "2026-11-20T12:00:00Z",
+            "url": "https://primary.example"
+          },
+          "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+          "sig": "JfkqXji762yop5aM4haGJoDIHy-p3c2bVpPp-uKqgHEOlCBwdexEMKsfX3oA7NJmtUcmlLr6KpNTkG63Hw5IAw",
+          "t": "wf-net-node-v1"
+        },
+        "revocations": [],
+        "sightings": [
+          {
+            "body": {
+              "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+              "by": "xaWpMcasreSlx3U3y2Qn0w",
+              "net": "n1.Zi0pazSB87ne15k11cwrWg",
+              "request": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "ts": "2026-11-20T11:58:00Z"
+            },
+            "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+            "sig": "wV2WbsVD5gx_8_THuYeA8JSJ_ztCnc_K7XY1gbQ_x0VWQr5K0SuEwkK_MtmNyrLWtiyKKvMvHABYsQEFDwZYCw",
+            "t": "wf-net-seen-v1"
+          }
+        ]
+      },
+      "expect": {
+        "artifacts": [
+          [
+            "shop_checkout",
+            "j0WZ-8sbx2bVNil0Y4OZZQ",
+            "verified",
+            "verified",
+            "primary",
+            1
+          ]
+        ],
+        "basis_seq": 12,
+        "declared": {
+          "local:operator-a": [
+            "xaWpMcasreSlx3U3y2Qn0w"
+          ],
+          "local:operator-b": [
+            "8nSVzffWMBk0sBq1tyuAmA"
+          ]
+        },
+        "declared_groups": 2,
+        "independent_groups": 2,
+        "last_seen": "2026-11-20T11:58:00Z",
+        "level": "verified",
+        "policy_seq": 1,
+        "proving": 2,
+        "reasons": [
+          "POLICY_INVALID"
+        ],
+        "references": {
+          "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+          "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+        },
+        "status": "witnessed",
+        "unassigned": [],
+        "unresolved": []
+      },
+      "name": "references-tampered-update",
+      "now": "2026-11-20T12:00:00Z",
+      "operators": {
+        "operator-a": [
+          "xaWpMcasreSlx3U3y2Qn0w"
+        ],
+        "operator-b": [
+          "8nSVzffWMBk0sBq1tyuAmA",
+          "gMNmsYQ2TT76jInYbZOuZw"
+        ],
+        "operator-c": [
+          "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE"
         ]
       }
     }
@@ -16675,6 +20481,371 @@
         "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
         "sig": "swQ-_3o_YGkoBn4kY-i3FOLogYhNhXFciUlif4cTxIwW2DK0ELLs6Z5weFEGrkFX_c_wz-4GQXD2BC-ftnqeDQ",
         "t": "wf-net-operator-v1"
+      }
+    },
+    {
+      "expect": "INVALID_SIGNATURE",
+      "name": "references-tampered",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+          "references": {
+            "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop_extra": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+          },
+          "seq": 2,
+          "ts": "2026-11-19T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "SHu7oT3K1WRUbJXI17a-SFanCe3O71krSsd_0VExUq_Y3_ZzcEYK9I1C6yHkLqOpwz54TjE2gcfeg34-9sL3BQ",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "NETWORK_MISMATCH",
+      "name": "references-other-network",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zv0OWC46jRX6EZlcNHS4Vw",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop_checkout": "https://raw.githubusercontent.com/example/integrity/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/manifest.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-19T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "sozQeq4DkCGBdtpIhaQg2eJNzmEZ_0sVcbNRk-BO6fJRCQWOwzEfAGMHlTFNNEaDKBUwhkEdvmK_7HIQd6wbAQ",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-key",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "Shop": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "cBGwjjAgL8v2KL4n3eI4We-MpogbJCwe6kEYSDp8QAO2oiOz5QrsMkLlrmv0ZwJuBvfa93tJFCdC9iybzMWyCg",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-scheme",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop": "ftp://example.org/m.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "0hIW4Un5BYNH_n2iI446W-SA8iwuG5hLINNAnJnDZw5BBabmQBBC__co-LG7UKpfkROXYk1rNdQ1nJ4Q2FqiCw",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-fragment",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json#latest"
+          },
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "tsnlrhhZZM0nFLqF6RRTnBm6P5Gfav81vyAAwy9hOkF_hX92d9stN_oiGxslTaQURsHrhhtJO2OKYEoumlTIAA",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-space",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop": "https://raw.githubusercontent.com/ex ample/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "LQv5MWrLX7lsGQ4qgIG9xvjSAplZxQeytcYI2ts3G_Uvp8ZGFqen2y3ubZ-tIVfTQSXlQzUjr60EYNy5AdkEDw",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-list",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": [
+            "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+          ],
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "utYGPxRs2QDtEm2btaKLkQ7qMh7SYpz_1XuuSYWJxpQQVrhLFCqWHlIfmxBFwoIFoWiLFPBkUWQ4npsJvsF9AQ",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_REFERENCES",
+      "name": "references-too-many",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop-00": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-01": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-02": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-03": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-04": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-05": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-06": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-07": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-08": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-09": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-10": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-11": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-12": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-13": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-14": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-15": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-16": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-17": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-18": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-19": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-20": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-21": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-22": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-23": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-24": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-25": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-26": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-27": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-28": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-29": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-30": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-31": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop-32": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "zhBo3yO0i3cXeaBV-FR2WI_XWFzDFI_IkXHh267Fxp1PhDc6IzvGZT2_-cnP7ieQ-K2HqRcfVJ3iNRI-8BpUDA",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "UNEXPECTED_FIELDS",
+      "name": "references-missing",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 1,
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "uOB7-eHOrTvBmGk0DmwKmneYAPGKjuON0mmjGSJ9--ALWMrQrcSy4M8c91W10gIZYLmmEHPq9aDvoXuzuWwsDQ",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "expect": "INVALID_KIND",
+      "name": "attest-v2-head",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "artifact": {
+            "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "id": "shop_checkout",
+            "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+            "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+            "status": "verified",
+            "url": "/shop/static/checkout.js"
+          },
+          "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "head": {
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12
+          },
+          "kind": "head",
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "observed_at": "2026-11-20T11:55:00Z",
+          "via": "origin"
+        },
+        "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+        "sig": "o0lw010XB3aPfw9QvRwV4xIcvLzUDw58lt-x6Praph3e9kPgD_fAU6iyUAvgbTrYC9ORp8lmgX4I926A9Qs7Bw",
+        "t": "wf-net-attest-v2"
+      }
+    },
+    {
+      "expect": "INVALID_ARTIFACT",
+      "name": "attest-v2-verified-without-set",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "artifact": {
+            "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "id": "shop_checkout",
+            "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "policy": null,
+            "reference": null,
+            "status": "verified",
+            "url": "/shop/static/checkout.js"
+          },
+          "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "head": {
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12
+          },
+          "kind": "artifact",
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "observed_at": "2026-11-20T11:55:00Z",
+          "via": "origin"
+        },
+        "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+        "sig": "X0rEAJ_3RLANe3Mk4VRXkaaXr9KVraj2zJbybEbztMwCc2Tg0Dy4KsS5ChDhTusC1fYrwM-NpE_zKvm6oRFjDg",
+        "t": "wf-net-attest-v2"
+      }
+    },
+    {
+      "expect": "INVALID_ARTIFACT",
+      "name": "attest-v2-reference-without-set",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "artifact": {
+            "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "id": "shop_checkout",
+            "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "policy": null,
+            "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+            "status": "unreferenced",
+            "url": "/shop/static/checkout.js"
+          },
+          "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "head": {
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12
+          },
+          "kind": "artifact",
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "observed_at": "2026-11-20T11:55:00Z",
+          "via": "origin"
+        },
+        "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+        "sig": "ji__L-GN7Ek1ZThV96at0A0QLRUZkemcVyXnEjLjlAybBSwFYLdX4pBfhwxRuWslYenC6Aow3gbUDCmYtn8MCA",
+        "t": "wf-net-attest-v2"
+      }
+    },
+    {
+      "expect": "INVALID_ARTIFACT",
+      "name": "attest-v2-policy-id",
+      "net": "n1.Zi0pazSB87ne15k11cwrWg",
+      "object": {
+        "body": {
+          "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "artifact": {
+            "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "id": "shop_checkout",
+            "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "policy": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+            "status": "verified",
+            "url": "/shop/static/checkout.js"
+          },
+          "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "head": {
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12
+          },
+          "kind": "artifact",
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "observed_at": "2026-11-20T11:55:00Z",
+          "via": "origin"
+        },
+        "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+        "sig": "sAFGLVe9vhs7DH12IkxKPOIoqL9hk5_hje_PD-IG1eCF_6LyCfhGXj3ciHF8vdqXMgPie6wqgfNOYtvbJyTQDg",
+        "t": "wf-net-attest-v2"
       }
     }
   ],
@@ -17056,6 +21227,83 @@
         "sig": "XoIG2x4H2eQ7bglaofGFT2s0iS_XPWicxjaCnYcDQQqqxZmWnVOBP7rdkVBeMKwvjZbZsXKB7adtT9zS0qthCQ",
         "t": "wf-net-operator-v1"
       }
+    },
+    {
+      "id": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+      "message": "wf-net-policy-v2\n{\"attest_max_age\":93600,\"by\":\"xaWpMcasreSlx3U3y2Qn0w\",\"inactive_days\":30,\"min_groups\":2,\"net\":\"n1.Zi0pazSB87ne15k11cwrWg\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"references\":{\"shop_cart\":\"https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json\",\"shop_checkout\":\"https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json\"},\"seq\":1,\"ts\":\"2026-11-17T12:00:00Z\"}",
+      "name": "policy-references",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "references": {
+            "shop_cart": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json",
+            "shop_checkout": "https://raw.githubusercontent.com/example/integrity/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/manifest.json"
+          },
+          "seq": 1,
+          "ts": "2026-11-17T12:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "65NBlRQ6JgZRH3toWJu-slkVnW4W9ya0py_PpSOG6n0ZX6XJvkk_-F9W_OPxGPWnU2Zbku7DEuL5hWY6cJN0BA",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "id": "6ecdb308761a092fd341f46fe007a057aac55d744b0a7341156aa48b17357ef9",
+      "message": "wf-net-policy-v2\n{\"attest_max_age\":93600,\"by\":\"xaWpMcasreSlx3U3y2Qn0w\",\"inactive_days\":30,\"min_groups\":2,\"net\":\"n1.Zi0pazSB87ne15k11cwrWg\",\"prev\":\"e461e0cb9e115dcf218d6ff1d42341369ebf29320fc5fd04748bd48f24d28b81\",\"references\":{},\"seq\":3,\"ts\":\"2026-11-20T11:00:00Z\"}",
+      "name": "policy-references-empty",
+      "object": {
+        "body": {
+          "attest_max_age": 93600,
+          "by": "xaWpMcasreSlx3U3y2Qn0w",
+          "inactive_days": 30,
+          "min_groups": 2,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "prev": "e461e0cb9e115dcf218d6ff1d42341369ebf29320fc5fd04748bd48f24d28b81",
+          "references": {},
+          "seq": 3,
+          "ts": "2026-11-20T11:00:00Z"
+        },
+        "key": "lkHyPfZnhC_KaV92rGrP8Vffo6oPlaXMKtoWCEMBLfQ",
+        "sig": "acgMuJM78c_fopUJDUw_n4MB6QTQ60X9wr5qGhKwTZMI4_RyX-P9c0zy-_VNyBcvIsJPMI58XMKKUgHhN2O5AQ",
+        "t": "wf-net-policy-v2"
+      }
+    },
+    {
+      "id": "a726aeb6e0ef5ad8336ee907da81ec948c5bb222db43291eaa9eb3f83b3ebfa2",
+      "message": "wf-net-attest-v2\n{\"app\":\"app1.8RzB2riSuEA9oxduDT3fEg\",\"artifact\":{\"claimed\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"id\":\"shop_checkout\",\"observed\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"policy\":\"655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257\",\"reference\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"status\":\"verified\",\"url\":\"/shop/static/checkout.js\"},\"by\":\"j0WZ-8sbx2bVNil0Y4OZZQ\",\"head\":{\"hash\":\"fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8\",\"root\":\"a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c\",\"seq\":12},\"kind\":\"artifact\",\"net\":\"n1.Zi0pazSB87ne15k11cwrWg\",\"observed_at\":\"2026-11-20T11:55:00Z\",\"via\":\"origin\"}",
+      "name": "attest-artifact-v2",
+      "object": {
+        "body": {
+          "app": "app1.8RzB2riSuEA9oxduDT3fEg",
+          "artifact": {
+            "claimed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "id": "shop_checkout",
+            "observed": "1111111111111111111111111111111111111111111111111111111111111111",
+            "policy": "655a2e3a8ab0a0d354a88f9ed2f173801776736b53ac5a67eeab405d9f52e257",
+            "reference": "1111111111111111111111111111111111111111111111111111111111111111",
+            "status": "verified",
+            "url": "/shop/static/checkout.js"
+          },
+          "by": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "head": {
+            "hash": "fcd4e1c725a605db03feb833026e7fae1e524a3f0ab4da4d03511a7ddcb214a8",
+            "root": "a4ccf902c0dd321be318592875151645b0ec3887f0fd404ff3fd8cbcac1dfc1c",
+            "seq": 12
+          },
+          "kind": "artifact",
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "observed_at": "2026-11-20T11:55:00Z",
+          "via": "origin"
+        },
+        "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
+        "sig": "wa4sBGr5Rr9bg-SK6z1DP0yviqVAX3KYTXJrcstdOtU-dHsyOEcU1pORG91o0bYos0i2ZefP7xTwejjaty_GAQ",
+        "t": "wf-net-attest-v2"
+      }
     }
   ],
   "operators": {
@@ -17153,6 +21401,7 @@
       "expect": {
         "parse": null,
         "verdict": {
+          "artifacts": [],
           "basis_seq": 12,
           "declared": {
             "local:operator-a": [
@@ -17166,8 +21415,10 @@
           "independent_groups": 2,
           "last_seen": "2026-11-20T11:58:00Z",
           "level": "verified",
+          "policy_seq": 0,
           "proving": 2,
           "reasons": [],
+          "references": null,
           "status": "witnessed",
           "unassigned": [],
           "unresolved": []

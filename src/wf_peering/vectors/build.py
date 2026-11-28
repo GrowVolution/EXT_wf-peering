@@ -2,12 +2,13 @@ from datetime import datetime, timedelta, UTC
 from pathlib import Path
 import copy, hashlib, json, sys
 
-from wf_peering.protocol import chain, evidence, network
+from wf_peering.protocol import chain, evidence, live, network, spread
 from wf_peering.protocol.canonical import canonical_text
 from wf_peering.protocol.merkle import consistency_proof, leaf_hash, root
 from wf_peering.protocol.signing import Signer
 
 TARGET = Path(__file__).resolve().parent / "network.json"
+LIVE_TARGET = Path(__file__).resolve().parent / "live.json"
 NOW = datetime(2026, 11, 20, 12, 0, 0, tzinfo=UTC)
 
 
@@ -39,7 +40,15 @@ def _attest(signer: Signer, net: str, app: str, head: dict, observed_at: str, ro
              "via": "origin", "observed_at": observed_at }
     if role == "head": body["checks"] = { "chain": "verified", "consistency": consistency }
     else: body["artifact"] = artifact
-    return network.sign(signer, network.ATTEST_CONTEXT, body)
+    context = network.ATTEST_V2_CONTEXT if artifact is not None and "policy" in artifact else network.ATTEST_CONTEXT
+    return network.sign(signer, context, body)
+
+
+def _references(signer: Signer, net: str, seq: int, prev: str, references: dict, ts: str) -> dict:
+    return network.sign(signer, network.POLICY_V2_CONTEXT, {
+        "net": net, "seq": seq, "prev": prev, "inactive_days": 30, "attest_max_age": 26 * 3600, "min_groups": 2,
+        "references": references, "ts": ts
+    })
 
 
 def _admit(admitter: Signer, net: str, member: Signer, role: str, url: str | None, ts: str) -> dict:
@@ -66,7 +75,11 @@ def _summary(result: dict) -> dict:
         "declared": { name: info["nodes"] for name, info in result["independence"]["declared"].items() },
         "unresolved": [[entry["node"], entry["reason"]] for entry in result["independence"]["unresolved"]],
         "basis_seq": (result.get("basis") or {}).get("seq"),
-        "last_seen": result["last_seen"]
+        "last_seen": result["last_seen"],
+        "policy_seq": (result.get("policy") or {}).get("seq"),
+        "references": (result.get("policy") or {}).get("references"),
+        "artifacts": sorted([item["id"], item["signer"], item["status"], item["signed_status"], item["provenance"],
+                             item["policy_seq"]] for item in result["artifacts"])
     }
 
 
@@ -210,6 +223,35 @@ def build() -> dict:
     declarations = [primary_declaration, secondary_declaration, third_declaration, fourth_declaration,
                     fifth_declaration]
 
+    pinned = "https://raw.githubusercontent.com/example/integrity/" + "a" * 40 + "/manifest.json"
+    moved = "https://raw.githubusercontent.com/example/integrity/" + "b" * 40 + "/manifest.json"
+    refs_first = _references(primary, net, 1, network.ZERO, { "shop_checkout": pinned, "shop_cart": pinned },
+                             _ts(timedelta(days=-3)))
+    refs_second = _references(primary, net, 2, network.object_id(refs_first), { "shop_checkout": moved },
+                              _ts(timedelta(days=-1)))
+    refs_empty = _references(primary, net, 3, network.object_id(refs_second), {}, _ts(timedelta(hours=-1)))
+    refs_by_secondary = _references(secondary, net, 1, network.ZERO, { "shop_checkout": moved },
+                                    _ts(timedelta(days=-1)))
+    refs_foreign = _references(primary, network.network_id(foreign["body"]), 1, network.ZERO,
+                               { "shop_checkout": moved }, _ts(timedelta(days=-1)))
+    refs_tampered = copy.deepcopy(refs_second)
+    refs_tampered["body"]["references"] = { "shop_checkout": pinned, "shop_extra": moved }
+
+    def observed(signer: Signer, status: str, policy: dict | None, reference: str | None = "1" * 64,
+                 seen: str = "1" * 64) -> dict:
+        return _attest(signer, net, app, head, fresh, "artifact", {
+            "id": "shop_checkout", "url": "/shop/static/checkout.js", "claimed": "1" * 64, "observed": seen,
+            "reference": reference, "status": status,
+            "policy": network.object_id(policy) if policy is not None else None
+        })
+
+    verified_first = observed(peer, "verified", refs_first)
+    legacy_reference = _attest(peer, net, app, head, fresh, "artifact", {
+        "id": "shop_checkout", "url": "/shop/static/checkout.js", "claimed": "1" * 64, "observed": "1" * 64,
+        "reference": "3" * 64, "status": "reference-mismatch"
+    })
+    pair = [by_primary, by_secondary]
+
     cases = [
         ("single-master-assigned", bundle(attestations=[by_primary]), net, groups, NOW),
         ("single-master-unassigned", bundle(attestations=[by_primary]), net, None, NOW),
@@ -280,7 +322,26 @@ def build() -> dict:
         ("local-recognizes", bundle(attestations=[by_primary, by_secondary], operators=declarations), net, groups,
          NOW),
         ("local-cannot-split-declared", bundle(attestations=[by_secondary, by_third], operators=declarations), net,
-         { "group-x": [secondary.fingerprint], "group-y": [third.fingerprint] }, NOW)
+         { "group-x": [secondary.fingerprint], "group-y": [third.fingerprint] }, NOW),
+        ("references-in-force-verified", bundle(policies=[refs_first], attestations=pair + [verified_first]), net,
+         groups, NOW),
+        ("references-in-force-mismatch", bundle(policies=[refs_first], attestations=pair + [
+            observed(peer, "reference-mismatch", refs_first, "3" * 64)]), net, groups, NOW),
+        ("references-superseded-mismatch", bundle(policies=[refs_second, refs_first], attestations=pair + [
+            observed(peer, "reference-mismatch", refs_first, "3" * 64)]), net, groups, NOW),
+        ("references-emptied", bundle(policies=[refs_first, refs_second, refs_empty], attestations=pair + [
+            observed(peer, "verified", refs_second)]), net, groups, NOW),
+        ("references-none", bundle(attestations=pair + [observed(peer, "unreferenced", None, None)]), net, groups,
+         NOW),
+        ("references-served-mismatch-without-set", bundle(attestations=pair + [
+            observed(peer, "served-mismatch", None, None, "2" * 64)]), net, groups, NOW),
+        ("references-legacy-attestation", bundle(policies=[refs_first], attestations=pair + [legacy_reference]), net,
+         groups, NOW),
+        ("references-secondary-signed", bundle(policies=[refs_first, refs_by_secondary], attestations=pair + [
+            observed(peer, "reference-mismatch", refs_by_secondary, "3" * 64)]), net, groups, NOW),
+        ("references-other-network", bundle(policies=[refs_foreign], attestations=pair), net, groups, NOW),
+        ("references-tampered-update", bundle(policies=[refs_first, refs_tampered], attestations=pair + [
+            verified_first]), net, groups, NOW)
     ]
 
     evidence_cases = []
@@ -350,7 +411,9 @@ def build() -> dict:
                         ("app-join", app_join), ("app-member", app_member), ("policy", primary_policy),
                         ("app-head", head), ("seen", seen), ("attest-head", by_secondary), ("attest-artifact", mismatch),
                         ("event", events[1]), ("block", block), ("witness", witness),
-                        ("operator", primary_declaration), ("operator-successor", secondary_declaration)):
+                        ("operator", primary_declaration), ("operator-successor", secondary_declaration),
+                        ("policy-references", refs_first), ("policy-references-empty", refs_empty),
+                        ("attest-artifact-v2", verified_first)):
         objects.append({ "name": label, "object": item, "message": f"{item['t']}\n{canonical_text(item['body'])}",
                          "id": network.object_id(item) })
 
@@ -375,7 +438,34 @@ def build() -> dict:
                                                  declared_at), "INVALID_OPERATOR_ID", net),
             ("operator-address-field", _declare(primary, net, "https://primary.example",
                                                 dict(company, address="Musterweg 1"), declared_at),
-             "INVALID_OPERATOR", net)):
+             "INVALID_OPERATOR", net),
+            ("references-tampered", refs_tampered, "INVALID_SIGNATURE", net),
+            ("references-other-network", refs_foreign, "NETWORK_MISMATCH", net),
+            ("references-key", _references(primary, net, 1, network.ZERO, { "Shop": pinned }, _ts()),
+             "INVALID_REFERENCES", net),
+            ("references-scheme", _references(primary, net, 1, network.ZERO, { "shop": "ftp://example.org/m.json" },
+                                              _ts()), "INVALID_REFERENCES", net),
+            ("references-fragment", _references(primary, net, 1, network.ZERO, { "shop": pinned + "#latest" }, _ts()),
+             "INVALID_REFERENCES", net),
+            ("references-space", _references(primary, net, 1, network.ZERO, { "shop": pinned.replace("example",
+                                                                                                    "ex ample") },
+                                             _ts()), "INVALID_REFERENCES", net),
+            ("references-list", _references(primary, net, 1, network.ZERO, [pinned], _ts()), "INVALID_REFERENCES",
+             net),
+            ("references-too-many", _references(primary, net, 1, network.ZERO,
+                                                { f"shop-{index:02d}": pinned for index in range(33) }, _ts()),
+             "INVALID_REFERENCES", net),
+            ("references-missing", network.sign(primary, network.POLICY_V2_CONTEXT, {
+                "net": net, "seq": 1, "prev": network.ZERO, "inactive_days": 30, "attest_max_age": 26 * 3600,
+                "min_groups": 2, "ts": _ts() }), "UNEXPECTED_FIELDS", net),
+            ("attest-v2-head", network.sign(peer, network.ATTEST_V2_CONTEXT, dict(
+                verified_first["body"], kind="head")), "INVALID_KIND", net),
+            ("attest-v2-verified-without-set", observed(peer, "verified", None, None), "INVALID_ARTIFACT", net),
+            ("attest-v2-reference-without-set", observed(peer, "unreferenced", None, "1" * 64), "INVALID_ARTIFACT",
+             net),
+            ("attest-v2-policy-id", network.sign(peer, network.ATTEST_V2_CONTEXT, dict(
+                verified_first["body"], artifact=dict(verified_first["body"]["artifact"], policy="A" * 64))),
+             "INVALID_ARTIFACT", net)):
         _, problem = network.check(item, None, anchor)
         negatives.append({ "name": name, "object": item, "net": anchor, "expect": problem })
         assert problem == code, (name, problem)
@@ -449,10 +539,104 @@ def build() -> dict:
     }
 
 
+def build_live() -> dict:
+    primary = Signer(_seed("primary"))
+    secondary = Signer(_seed("secondary"))
+    peer = Signer(_seed("default-peer"))
+    app_signer = Signer(_seed("app"))
+    stranger = Signer(_seed("stranger"))
+    genesis = network.sign(primary, network.GENESIS_CONTEXT, {
+        "name": "vectors", "primary": { "node": primary.fingerprint, "key": primary.public_key,
+                                        "url": "https://primary.example" },
+        "policy": dict(network.DEFAULT_POLICY), "created_at": _ts(timedelta(days=-40))
+    })
+    net = network.network_id(genesis["body"])
+    app = network.app_id(app_signer.public_key)
+    ts = _ts()
+    location = spread.coarse(48.137, 11.575, "de")
+    head = _head(app_signer, net, app, 3, ts)
+    event = network.sign(app_signer, network.EVENT_CONTEXT, {
+        "net": net, "app": app, "ns": "shop", "type": "shop:order", "commit": "c" * 64, "nonce": "nonce-live-event-1",
+        "ts": ts
+    })
+    tick = live.sign(primary, live.TICK_CONTEXT, { "net": net, "to": live.EVERYONE, "seq": 7, "boot": "boot-primary-1",
+                                                   "interval": 30, "ts": ts })
+    hello = live.sign(peer, live.HELLO_CONTEXT, { "net": net, "to": secondary.fingerprint, "role": "peer",
+                                                  "nonce": "nonce-hello-0001", "boot": "boot-peer-01",
+                                                  "location": location, "ts": ts })
+    ack = live.sign(peer, live.ACK_CONTEXT, { "net": net, "to": primary.fingerprint, "tick": network.object_id(tick),
+                                              "seq": 7, "role": "peer", "upstream": secondary.fingerprint,
+                                              "state": { "cursor": 42, "height": 3 }, "ts": ts })
+    master_ack = live.sign(secondary, live.ACK_CONTEXT, {
+        "net": net, "to": live.MASTERS, "tick": network.object_id(tick), "seq": 7, "role": "master",
+        "upstream": primary.fingerprint, "state": { "available": True, "cpu": 12, "ram": 40, "location": location,
+                                                    "counts": { "app": 1, "master": 0, "peer": 1 }, "height": 3,
+                                                    "objects": 120 }, "ts": ts
+    })
+    app_ack = live.sign(app_signer, live.ACK_CONTEXT, { "net": net, "to": primary.fingerprint,
+                                                        "tick": network.object_id(tick), "seq": 7, "role": "app",
+                                                        "upstream": secondary.fingerprint, "state": { "head": head },
+                                                        "ts": ts })
+    load = live.sign(secondary, live.LOAD_CONTEXT, { "net": net, "to": live.MASTERS, "available": False,
+                                                     "reason": "cpu", "cpu": 95, "ram": 40, "seq": 1,
+                                                     "boot": "boot-second-1", "ts": ts })
+    redirect = live.sign(secondary, live.REDIRECT_CONTEXT, {
+        "net": net, "to": peer.fingerprint, "target": { "node": primary.fingerprint, "url": "https://primary.example" },
+        "reason": "distance", "nonce": "nonce-redirect-01", "ts": ts
+    })
+    job = live.job_id(net, 4, network.ZERO, [event])
+    work = live.sign(primary, live.WORK_CONTEXT, { "net": net, "to": peer.fingerprint, "job": job, "height": 4,
+                                                   "prev": network.ZERO, "events": [event], "ts": ts })
+    result = live.sign(peer, live.RESULT_CONTEXT, {
+        "net": net, "to": primary.fingerprint, "job": job, "root": chain.block_root([network.object_id(event)]),
+        "verdicts": [{ "event": network.object_id(event), "ok": True, "reason": None }], "ts": ts
+    })
+    objects = [("tick", tick), ("hello", hello), ("ack-peer", ack), ("ack-master", master_ack), ("ack-app", app_ack),
+               ("load", load), ("redirect", redirect), ("work", work), ("result", result)]
+
+    def resign(signer, item, **body):
+        return live.sign(signer, item["t"], { key: value for key, value in dict(item["body"], **body).items()
+                                              if key != "by" })
+
+    negatives = [
+        ("bad-signature", dict(tick, body=dict(tick["body"], seq=8)), "INVALID_SIGNATURE"),
+        ("other-network", resign(primary, tick, net="n1.AAAAAAAAAAAAAAAAAAAAAA"), "NETWORK_MISMATCH"),
+        ("stale", resign(primary, tick, ts=_ts(timedelta(minutes=-3))), "STALE_MESSAGE"),
+        ("tick-addressed", resign(primary, tick, to=peer.fingerprint), "INVALID_TARGET"),
+        ("master-ack-unicast", resign(secondary, master_ack, to=primary.fingerprint), "INVALID_TARGET"),
+        ("peer-state-in-master-ack", resign(secondary, master_ack, state={ "cursor": 1 }), "INVALID_STATE"),
+        ("float-location", dict(hello, body=dict(hello["body"], location={ "lat": 48.1, "lon": 11, "country": None })),
+         "NOT_CANONICAL"),
+        ("redirect-to-self", resign(secondary, redirect, target={ "node": peer.fingerprint,
+                                                                   "url": "https://primary.example" }),
+         "INVALID_REDIRECT"),
+        ("work-job-mismatch", resign(primary, work, height=5), "JOB_MISMATCH"),
+        ("verdict-without-reason", resign(peer, result, verdicts=[{ "event": network.object_id(event), "ok": False,
+                                                                    "reason": None }]), "INVALID_VERDICTS"),
+        ("load-recovered-unavailable", resign(secondary, load, reason="recovered"), "INVALID_REASON"),
+        ("signer-mismatch", dict(redirect, key=stranger.public_key), "SIGNER_MISMATCH"),
+        ("unknown-type", dict(tick, t="wf-net-gossip-v1"), "UNKNOWN_TYPE")
+    ]
+    return {
+        "now": _ts(), "ids": { "net": net, "primary": primary.fingerprint, "secondary": secondary.fingerprint,
+                               "peer": peer.fingerprint, "app": app },
+        "genesis": genesis,
+        "objects": [{ "name": name, "object": item, "id": live.message_id(item),
+                      "message": f"{item['t']}\n{canonical_text(item['body'])}" } for name, item in objects],
+        "negative": [{ "name": name, "object": item, "expect": expect } for name, item, expect in negatives],
+        "location": { "input": [48.137, 11.575, "de"], "coarse": location }
+    }
+
+
 def render() -> str:
     return json.dumps(build(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def render_live() -> str:
+    return json.dumps(build_live(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
 if __name__ == "__main__":
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else TARGET
     output.write_bytes(render().encode("utf-8"))
+    (Path(sys.argv[2]) if len(sys.argv) > 2 else LIVE_TARGET).write_bytes(render_live().encode("utf-8"))

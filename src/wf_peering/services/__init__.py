@@ -1,7 +1,7 @@
 
 __all__ = [
     "AccountService", "BindingService", "CheckpointService", "ConflictService", "IdentityService", "IntegrityService",
-    "JournalService", "LedgerService", "PeerService", "StateService", "StatusService", "TrustService",
+    "JournalService", "LedgerService", "LocationService", "PeerService", "StateService", "StatusService", "TrustService",
     "UptimeService"
 ]
 
@@ -38,6 +38,10 @@ def __getattr__(name):
     if name == "LedgerService":
         from wf_peering.services.ledger import LedgerService
         return LedgerService
+
+    if name == "LocationService":
+        from wf_peering.services.location import LocationService
+        return LocationService
 
     if name == "PeerService":
         from wf_peering.services.peers import PeerService

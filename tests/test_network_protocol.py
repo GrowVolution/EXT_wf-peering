@@ -177,6 +177,47 @@ def test_policy_only_from_primary_and_equivocation_kept():
     assert current["seq"] == 0 and conflicts and conflicts[0]["kind"] == "policy-equivocation"
 
 
+def test_reference_set_is_bound_to_network_primary_and_version():
+    primary, secondary, stranger = signer("primary"), signer("secondary"), signer("stranger")
+    body = genesis(primary)["body"]
+    net = network.network_id(body)
+    foreign = network.network_id(genesis(stranger)["body"])
+    url = "https://raw.githubusercontent.com/example/ref/" + "a" * 40 + "/manifest.json"
+
+    def make(by, seq, prev, references, net_value=net, context=network.POLICY_V2_CONTEXT):
+        values = { "net": net_value, "seq": seq, "prev": prev, "inactive_days": 30, "attest_max_age": 3600,
+                   "min_groups": 2, "ts": "2026-10-03T00:00:00Z" }
+        if references is not None: values["references"] = references
+        return network.sign(by, context, values)
+
+    one = make(primary, 1, network.ZERO, { "widget": url, "cart": url })
+    two = make(primary, 2, network.object_id(one), { "widget": url })
+    three = make(primary, 3, network.object_id(two), {})
+    current, _, _, links = network.policy_chain(body, [three, one, two])
+    assert current["seq"] == 3 and current["references"] == {} and links == {
+        network.object_id(one): 1, network.object_id(two): 2, network.object_id(three): 3 }
+    replayed, _, _ = network.policy(body, [two, one, one])
+    assert replayed["seq"] == 2 and replayed["references"] == { "widget": url }
+    downgrade = make(primary, 4, network.object_id(three), None, context=network.POLICY_CONTEXT)
+    assert network.policy(body, [one, two, three, downgrade])[0]["references"] is None
+    by_secondary = make(secondary, 4, network.object_id(three), { "widget": url })
+    current, _, rejected = network.policy(body, [one, two, three, by_secondary])
+    assert current["seq"] == 3 and rejected[0]["reason"] == "ROLE_NOT_ALLOWED"
+    other = make(primary, 4, network.object_id(three), { "widget": url }, foreign)
+    current, _, rejected = network.policy(body, [one, two, three, other])
+    assert current["seq"] == 3 and rejected[0]["reason"] == "NETWORK_MISMATCH"
+    tampered = json.loads(json.dumps(two))
+    tampered["body"]["references"]["cart"] = url
+    current, _, rejected = network.policy(body, [one, tampered])
+    assert current["seq"] == 1 and rejected[0]["reason"] == "INVALID_SIGNATURE"
+    rival = make(primary, 2, network.object_id(one), { "widget": url, "extra": url })
+    current, conflicts, _ = network.policy(body, [one, two, rival])
+    assert current["seq"] == 1 and conflicts[0]["kind"] == "policy-equivocation"
+    for bad in ({ "Widget": url }, { "widget": "ftp://example.org/x.json" }, { "widget": url + "#x" }, [url],
+                { f"w{index:02d}": url for index in range(33) }):
+        assert network.check(make(primary, 1, network.ZERO, bad), None, net)[1] == "INVALID_REFERENCES"
+
+
 def test_app_rotation_chain():
     primary, app, new, newer = signer("primary"), signer("app"), signer("new"), signer("newer")
     body = genesis(primary)["body"]
