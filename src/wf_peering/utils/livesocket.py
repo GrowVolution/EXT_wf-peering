@@ -1,6 +1,5 @@
 from contextlib import asynccontextmanager
-from httpx_ws import aconnect_ws
-import asyncio, httpx, json, random, uuid
+import asyncio, httpx2, json, random, uuid
 
 from wf_peering.exceptions import CheckError
 from wf_peering.settings import settings
@@ -49,13 +48,13 @@ class LiveSocket:
         self.dropped = 0
 
     @staticmethod
-    def client(timeout: float | None = None) -> httpx.AsyncClient:
-        return httpx.AsyncClient(verify=netcheck.tls_context(), trust_env=False, follow_redirects=False,
-                                 timeout=httpx.Timeout(timeout or settings.timeout))
+    def client(timeout: float | None = None) -> httpx2.AsyncClient:
+        return httpx2.AsyncClient(verify=netcheck.tls_context(), trust_env=False, follow_redirects=False,
+                                  timeout=httpx2.Timeout(timeout or settings.timeout))
 
     @classmethod
     @asynccontextmanager
-    async def connect(cls, client: httpx.AsyncClient, origin: str, path: str = PATH):
+    async def connect(cls, client: httpx2.AsyncClient, origin: str, path: str = PATH):
         ports = (443, 80) if settings.allow_insecure else (443,)
         where = netcheck.target(origin, ports)
         addresses = await netcheck.resolve(where)
@@ -69,10 +68,10 @@ class LiveSocket:
         url = f"{scheme}://{netcheck.literal(address)}:{where.port}{path}"
         extensions = { "sni_hostname": where.host } if where.scheme == "https" else {}
         headers = { "Host": host, "User-Agent": netcheck.USER_AGENT }
-        async with aconnect_ws(url, client, max_message_size_bytes=MAX_MESSAGE,
-                               keepalive_ping_interval_seconds=PING_INTERVAL,
-                               keepalive_ping_timeout_seconds=PING_TIMEOUT, headers=headers,
-                               extensions=extensions) as ws:
+        async with client.websocket(url, max_message_size_bytes=MAX_MESSAGE,
+                                    keepalive_ping_interval_seconds=PING_INTERVAL,
+                                    keepalive_ping_timeout_seconds=PING_TIMEOUT, headers=headers,
+                                    extensions=extensions) as ws:
             socket = cls(ws, origin)
             socket._reader = asyncio.create_task(socket._read())
             try: yield socket

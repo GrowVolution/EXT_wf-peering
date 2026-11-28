@@ -3,7 +3,7 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from datetime import datetime, UTC
 from functools import lru_cache
 from urllib.parse import urlsplit
-import asyncio, hashlib, httpx, json, socket, ssl, time
+import asyncio, hashlib, httpx2, json, socket, ssl, time
 
 from wf_peering.exceptions import PolicyError, CheckError
 from wf_peering.protocol.netpolicy import Target, parse_target, address_allowed
@@ -129,8 +129,8 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
     extensions = { "sni_hostname": where.host } if where.scheme == "https" else {}
     started = time.monotonic()
     try:
-        async with asyncio.timeout(settings.timeout), httpx.AsyncClient(
-                verify=tls_context(), timeout=httpx.Timeout(settings.timeout),
+        async with asyncio.timeout(settings.timeout), httpx2.AsyncClient(
+                verify=tls_context(), timeout=httpx2.Timeout(settings.timeout),
                 follow_redirects=False, trust_env=False
         ) as client:
             sent = { "Host": host_header, "Accept": "application/json, */*;q=0.5", "User-Agent": USER_AGENT,
@@ -151,15 +151,15 @@ async def fetch(where: Target, address: str, path: str, max_bytes: int | None = 
                     "type": response.headers.get("content-type", ""),
                     "latency_ms": int((time.monotonic() - started) * 1000)
                 }
-    except (TimeoutError, httpx.TimeoutException) as exc: raise CheckError("TIMEOUT") from exc
-    except httpx.ConnectError as exc:
+    except (TimeoutError, httpx2.TimeoutException) as exc: raise CheckError("TIMEOUT") from exc
+    except httpx2.ConnectError as exc:
         text = str(exc)
         if "CERTIFICATE_VERIFY_FAILED" in text:
             mismatch = "mismatch" in text.lower() or "doesn't match" in text.lower()
             code = "HOSTNAME_MISMATCH" if mismatch else "CERT_INVALID"
             raise CheckError(code, text[:200]) from exc
         raise CheckError("UNREACHABLE", text[:200]) from exc
-    except httpx.HTTPError as exc: raise CheckError("HTTP_FAILED", str(exc)[:200]) from exc
+    except httpx2.HTTPError as exc: raise CheckError("HTTP_FAILED", str(exc)[:200]) from exc
 
 
 async def get(url: str, path: str, max_bytes: int | None = None, allowed_ports=(443,), method: str = "GET",
