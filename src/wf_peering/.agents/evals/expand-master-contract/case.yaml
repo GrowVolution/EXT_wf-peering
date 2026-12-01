@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: expand-master-contract
+expected_outcome: |
+  From the extension CONTRACT (At a glance, Using it, Configuration) and SKILL rules 2, 3, 6.
+  peering.expand_fluid(app, role=MyNodeRole()) from wf_peering, once per process inside
+  prepare_fluid(); it needs EXT_SQLALCHEMY, EXT_BABEL and, with scheduling, EXT_SCHEDULING, and raises
+  a FrameworkException naming a missing battery. The role's serves_ui decides whether the status page
+  assets and template are registered. The API is mounted with register(v1, app.limit) from
+  wf_peering.api on an APIRouter(prefix="/v1") (route(...) for single routes). PEERING_SCHEDULE =
+  False turns all jobs off. A second expansion with another role raises.

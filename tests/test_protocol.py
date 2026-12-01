@@ -490,3 +490,11 @@ class Account:
         self.envelopes.append(envelope)
         self.head = keylog.statement_hash(statement)
         return envelope
+
+
+def test_the_wheel_ships_the_protocol_the_skill_names():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    shipped = root / "src" / "wf_peering" / ".agents" / "PROTOCOL.md"
+    assert shipped.read_bytes().replace(b"\r\n", b"\n") == (root / "PROTOCOL.md").read_bytes().replace(b"\r\n", b"\n")
+    assert "(PROTOCOL.md)" in (root / "src" / "wf_peering" / ".agents" / "SKILL.md").read_text(encoding="utf-8")

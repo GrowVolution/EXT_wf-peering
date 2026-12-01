@@ -29,8 +29,9 @@ def check_event(obj, net: str, current_key) -> tuple[dict | None, str | None]:
     return body, None
 
 
-def check_block(obj, net: str, primary_key: str, state: ChainState, events: dict, current_key) -> tuple[dict | None, str | None]:
-    body, problem = network.check(obj, (network.BLOCK_CONTEXT,), net)
+def check_block(obj, net: str, primary_key: str, state: ChainState, events: dict, current_key,
+                records: dict | None = None) -> tuple[dict | None, str | None]:
+    body, problem = network.check(obj, network.BLOCK_CONTEXTS, net)
     if problem: return None, problem
     if obj["key"] != primary_key: return None, "ROLE_NOT_ALLOWED"
     known = state.blocks.get(body["height"])
@@ -50,6 +51,13 @@ def check_block(obj, net: str, primary_key: str, state: ChainState, events: dict
         if key is not None:
             if key in state.consumed or key in consumed: return None, "ALREADY_CONSUMED"
             consumed[key] = identifier
+    for identifier in body.get("records") or []:
+        if identifier in state.records: return None, "RECORD_REPEATED"
+        record = (records or {}).get(identifier)
+        if record is None: return None, "RECORD_MISSING"
+        if network.object_id(record) != identifier: return None, "RECORD_MISMATCH"
+        _, problem = network.check(record, network.RECORD_CONTEXTS, net)
+        if problem: return None, f"RECORD_{problem}"
     return body, None
 
 
@@ -60,6 +68,7 @@ def apply_block(state: ChainState, obj: dict, body: dict):
     state.blocks[body["height"]] = identifier
     for index, event in enumerate(body["events"]):
         state.positions[event] = (body["height"], index)
+    for record in body.get("records") or []: state.records[record] = body["height"]
 
 
 def consume(state: ChainState, events: dict, body: dict):
@@ -115,7 +124,7 @@ def verify_receipt(receipt, genesis, admissions: list, revocations: list | None 
         result["status"] = "submitted"
         reasons.append("NOT_INCLUDED")
         return result
-    block_body, problem = network.check(block, (network.BLOCK_CONTEXT,), net)
+    block_body, problem = network.check(block, network.BLOCK_CONTEXTS, net)
     if problem or block["key"] != primary.key:
         reasons.append(f"BLOCK_{problem or 'ROLE_NOT_ALLOWED'}")
         return result
@@ -176,3 +185,4 @@ class ChainState:
     blocks: dict = field(default_factory=dict)
     positions: dict = field(default_factory=dict)
     consumed: dict = field(default_factory=dict)
+    records: dict = field(default_factory=dict)

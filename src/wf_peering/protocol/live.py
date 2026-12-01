@@ -13,6 +13,7 @@ LOAD_CONTEXT = "wf-net-load-v1"
 REDIRECT_CONTEXT = "wf-net-redirect-v1"
 WORK_CONTEXT = "wf-net-work-v1"
 RESULT_CONTEXT = "wf-net-result-v1"
+FALLBACK_TICK_CONTEXT = "wf-net-fallback-tick-v1"
 
 EVERYONE = "*"
 MASTERS = "masters"
@@ -33,7 +34,8 @@ SIGNERS = {
     LOAD_CONTEXT: ("master",),
     REDIRECT_CONTEXT: ("master",),
     WORK_CONTEXT: ("primary",),
-    RESULT_CONTEXT: ("master", "peer")
+    RESULT_CONTEXT: ("master", "peer"),
+    FALLBACK_TICK_CONTEXT: ("master",)
 }
 
 _HEX = re.compile(r"^[0-9a-f]{64}$")
@@ -84,6 +86,20 @@ def _state(role: str, value) -> bool:
         return all(_int(value.get(key, 0)) for key in ("cursor", "height"))
     head = value.get("head")
     return head is None or (isinstance(head, dict) and network.check(head, (network.APP_HEAD_CONTEXT,))[1] is None)
+
+
+def _fallback_tick(body: dict) -> str | None:
+    if body.get("to") != EVERYONE: return "INVALID_TARGET"
+    if not _int(body.get("seq"), 1): return "INVALID_SEQ"
+    if not isinstance(body.get("boot"), str) or not _BOOT.match(body["boot"]): return "INVALID_BOOT"
+    if not _int(body.get("interval"), 1, 3600): return "INVALID_INTERVAL"
+    election = body.get("round")
+    if not isinstance(election, dict) or set(election) != { "anchor", "n" } or not isinstance(election["anchor"], str) \
+            or not _HEX.match(election["anchor"]) or not _int(election["n"], 1, network.MAX_ROUNDS):
+        return "INVALID_ROUND"
+    for key in ("claim", "policy"):
+        if not isinstance(body.get(key), str) or not _HEX.match(body[key]): return f"INVALID_{key.upper()}"
+    return None
 
 
 def _hello(body: dict) -> str | None:
@@ -175,7 +191,9 @@ _SCHEMAS = {
     LOAD_CONTEXT: ({ "by", "net", "to", "available", "reason", "cpu", "ram", "seq", "boot", "ts" }, set(), _load),
     REDIRECT_CONTEXT: ({ "by", "net", "to", "target", "reason", "nonce", "ts" }, set(), _redirect),
     WORK_CONTEXT: ({ "by", "net", "to", "job", "height", "prev", "events", "ts" }, set(), _work),
-    RESULT_CONTEXT: ({ "by", "net", "to", "job", "root", "verdicts", "ts" }, set(), _result)
+    RESULT_CONTEXT: ({ "by", "net", "to", "job", "root", "verdicts", "ts" }, set(), _result),
+    FALLBACK_TICK_CONTEXT: ({ "by", "net", "to", "seq", "boot", "interval", "round", "claim", "policy", "ts" }, set(),
+                            _fallback_tick)
 }
 
 TYPES = tuple(_SCHEMAS)

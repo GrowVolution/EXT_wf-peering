@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: verdict-and-receipts-contract
+expected_outcome: |
+  From the extension CONTRACT (Protocols > Network protocol, Limits) or PROTOCOL (Evidence and the
+  verdict, Event chain and receipts). Verdicts: witnessed, single-witness, unobserved, stale, inactive,
+  unknown, mismatch, conflict, invalid. wf_peering.protocol.evidence.evaluate(bundle, anchor,
+  operators, now). Receipts: submitted, included, witnessed, rejected, invalid. Finality is always
+  none: the chain has a single sequencer (the primary) and independent witnesses, not consensus.

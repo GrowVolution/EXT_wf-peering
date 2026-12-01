@@ -4,17 +4,18 @@
 Read this file in parts. Each range is `first-last` as the file stands now — open one with the Read
 tool's `offset`/`limit`, or `sed -n 'first,lastp'`.
 
-- `25-50` **Model and assumptions**
-- `51-68` **Roles and rights**
-- `69-103` **Encoding, identifiers and signed objects**
-- `104-200` **Object types**
-- `201-231` **Authenticated requests and join**
-- `232-260` **Synchronisation and ordering**
-- `261-364` **Evidence and the verdict**
-- `365-404` **Event chain and receipts**
-- `405-546` **Live link**
-- `547-569` **Limits and refusals**
-- `570-593` **Legacy contexts**
+- `26-52` **Model and assumptions**
+- `53-70` **Roles and rights**
+- `71-105` **Encoding, identifiers and signed objects**
+- `106-207` **Object types**
+- `208-238` **Authenticated requests and join**
+- `239-268` **Synchronisation and ordering**
+- `269-432` **Evidence and the verdict**
+- `433-472` **Event chain and receipts**
+- `473-625` **Live link**
+- `626-749` **Fallback primary**
+- `750-776` **Limits and refusals**
+- `777-803` **Legacy contexts**
 <!-- /index -->
 
 This file is normative. A second client that implements it byte for byte reaches the same verdict as
@@ -37,25 +38,26 @@ selectively or with stale data. Every positive statement therefore names
 Availability, integrity, independent confirmation and finality are different properties and are
 reported separately. What an operator can still do, and who notices:
 
-| Operator controls        | Can still                                                                                                                  | Detected by / when                                                                                                               |
-|--------------------------|----------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| Application              | Serve different bytes to different visitors; sign two histories; stop reporting.                                           | Two signed heads with one size → `conflict` at every node that holds both. Selective bytes → only observers that received them.  |
-| Application + its origin | Replace HTML, the verifier script, CSP/SRI and the badge for its own visitors.                                             | Not from inside that origin. A native client or a master view with its own anchor sees the network evidence instead.             |
-| One master               | Withhold objects, answer stale, refuse joins, transport forged attestations.                                               | Forged attestations fail their signature. Withholding shows as missing or stale evidence; other masters answer independently.    |
-| Primary master           | Sequence events in its order, refuse events, sign two blocks for one height, change the policy and the trusted references. | Two blocks per height → `conflict` at every witness. Refusals stay `submitted`. Policy changes are signed and replicated.        |
-| Several masters, one org | Look like many signers.                                                                                                    | Only an operator assignment the verifier trusts separates groups; unassigned signers are reported, never counted as independent. |
+| Operator controls        | Can still                                                                                                                  | Detected by / when                                                                                                                                                            |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Application              | Serve different bytes to different visitors; sign two histories; stop reporting.                                           | Two signed heads with one size → `conflict` at every node that holds both. Selective bytes → only observers that received them.                                               |
+| Application + its origin | Replace HTML, the verifier script, CSP/SRI and the badge for its own visitors.                                             | Not from inside that origin. A native client or a master view with its own anchor sees the network evidence instead.                                                          |
+| One master               | Withhold objects, answer stale, refuse joins, transport forged attestations.                                               | Forged attestations fail their signature. Withholding shows as missing or stale evidence; other masters answer independently.                                                 |
+| Primary master           | Sequence events in its order, refuse events, sign two blocks for one height, change the policy and the trusted references. | Two blocks per height → `conflict` at every witness. Refusals stay `submitted`. Policy changes are signed and replicated.                                                     |
+| Primary master, absent   | Stop sending heartbeats, return with a changed policy, withhold the outage records.                                        | Secondaries elect a non-authoritative fallback (§ Fallback primary); outage, fallback, deviations, return and policy change are signed records in the verdict's `resilience`. |
+| Several masters, one org | Look like many signers.                                                                                                    | Only an operator assignment the verifier trusts separates groups; unassigned signers are reported, never counted as independent.                                              |
 
 Nothing in this protocol proves which code runs **inside** a node. An observation of a node's public
 answers proves only what was observed.
 
 ## Roles and rights
 
-| Role             | Configured as                                 | Reachable                    | May sign                                                                    | Accepts joins |
-|------------------|-----------------------------------------------|------------------------------|-----------------------------------------------------------------------------|---------------|
-| Primary master   | a master that founds (explicitly no upstream) | public URL                   | genesis, policy, admissions, sightings, attestations, blocks, witnesses     | yes           |
-| Secondary master | a master with an upstream master              | public URL                   | admissions, sightings, attestations, witnesses                              | yes           |
-| Default peer     | a node with exactly one upstream master       | outbound only                | attestations (through its master)                                           | no            |
-| Application      | a web application with a chosen master        | public origin (it is an app) | its ledger entries and heads, liveness requests, chain events, key rotation | no            |
+| Role             | Configured as                                 | Reachable                    | May sign                                                                                                  | Accepts joins |
+|------------------|-----------------------------------------------|------------------------------|-----------------------------------------------------------------------------------------------------------|---------------|
+| Primary master   | a master that founds (explicitly no upstream) | public URL                   | genesis, policy, admissions, sightings, attestations, blocks, witnesses                                   | yes           |
+| Secondary master | a master with an upstream master              | public URL                   | admissions, sightings, attestations, witnesses; fallback statements, claims, incidents and fallback ticks | yes           |
+| Default peer     | a node with exactly one upstream master       | outbound only                | attestations (through its master)                                                                         | no            |
+| Application      | a web application with a chosen master        | public origin (it is an app) | its ledger entries and heads, liveness requests, chain events, key rotation                               | no            |
 
 - Exactly one primary per network; its key is fixed by the genesis.
 - An application can never sign a policy, an admission, a sighting, an attestation, a block or a
@@ -103,25 +105,30 @@ the genesis carries `net`; a different network is `NETWORK_MISMATCH`. A verifier
 
 ## Object types
 
-| `t`                  | Signer                    | Body fields (besides `by`, `net`)                                                                                                                           |
-|----------------------|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `wf-net-genesis-v1`  | primary                   | `name`, `primary` `{node, key, url}`, `policy` `{inactive_days, attest_max_age, min_groups}`, `created_at` (no `net`)                                       |
-| `wf-net-node-v1`     | any node                  | `role` (`app`/`master`/`peer`), `url` (null for peers), `software`, `boot`, `debug`, `operator` (masters, self-declared, optional), `ts`                    |
-| `wf-net-join-v1`     | the joining node          | `role`, `url`, `aud` (entry master node id), `nonce` (from the challenge), `app` (applications), `ts`; `net` is the expected network or `null`              |
-| `wf-net-member-v1`   | the admitting master      | `member` `{node, key, role, url, app}`, `join` (object id of the request), `admitted_at`                                                                    |
-| `wf-net-policy-v1`   | primary                   | `seq` (≥ 1), `prev` (object id or 64 zeros), `inactive_days`, `attest_max_age`, `min_groups`, `ts`                                                          |
-| `wf-net-request-v1`  | the requesting member     | `aud`, `method`, `path`, `digest` (hex sha256 of the raw body), `nonce`, `ts`                                                                               |
-| `wf-net-app-head-v1` | application (current key) | `app`, `seq`, `hash`, `root`, `ts`                                                                                                                          |
-| `wf-net-seen-v1`     | master                    | `app`, `request` (object id of the authenticated liveness request), `ts` (the master's clock)                                                               |
-| `wf-net-attest-v1`   | master or default peer    | `app`, `kind` (`head`/`artifact`), `head` `{seq, hash, root}`, `via` (`origin`/`master`), `observed_at`, kind specific `checks` / `artifact`                |
-| `wf-net-rotate-v1`   | application (old key)     | `app`, `seq`, `new_key`, `ts`                                                                                                                               |
-| `wf-net-revoke-v1`   | primary                   | `subject` (node id), `reason`, `ts`                                                                                                                         |
-| `wf-net-event-v1`    | application               | `app`, `ns`, `type`, `commit`, `key` (optional single-use state key), `nonce`, `ts`                                                                         |
-| `wf-net-block-v1`    | primary                   | `height`, `prev`, `root`, `events` (event ids in order), `ts`                                                                                               |
-| `wf-net-witness-v1`  | master                    | `height`, `block` (object id), `root`, `ts`                                                                                                                 |
-| `wf-net-operator-v1` | master                    | `seq` (≥ 1), `prev` (object id of the signer's previous declaration, 64 zeros for `seq` 1), `url`, `operator` `{name, form, country, ids}`, `imprint`, `ts` |
-| `wf-net-policy-v2`   | primary                   | the fields of `wf-net-policy-v1` plus `references` `{artifact id: manifest URL}` (the trusted reference set of the network)                                 |
-| `wf-net-attest-v2`   | master or default peer    | `kind` `artifact` only; the fields of `wf-net-attest-v1` with `artifact` `{id, url, claimed, observed, reference, status, policy}`                          |
+| `t`                  | Signer                    | Body fields (besides `by`, `net`)                                                                                                                                        |
+|----------------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `wf-net-genesis-v1`  | primary                   | `name`, `primary` `{node, key, url}`, `policy` `{inactive_days, attest_max_age, min_groups}`, `created_at` (no `net`)                                                    |
+| `wf-net-node-v1`     | any node                  | `role` (`app`/`master`/`peer`), `url` (null for peers), `software`, `boot`, `debug`, `operator` (masters, self-declared, optional), `ts`                                 |
+| `wf-net-join-v1`     | the joining node          | `role`, `url`, `aud` (entry master node id), `nonce` (from the challenge), `app` (applications), `ts`; `net` is the expected network or `null`                           |
+| `wf-net-member-v1`   | the admitting master      | `member` `{node, key, role, url, app}`, `join` (object id of the request), `admitted_at`                                                                                 |
+| `wf-net-policy-v1`   | primary                   | `seq` (≥ 1), `prev` (object id or 64 zeros), `inactive_days`, `attest_max_age`, `min_groups`, `ts`                                                                       |
+| `wf-net-request-v1`  | the requesting member     | `aud`, `method`, `path`, `digest` (hex sha256 of the raw body), `nonce`, `ts`                                                                                            |
+| `wf-net-app-head-v1` | application (current key) | `app`, `seq`, `hash`, `root`, `ts`                                                                                                                                       |
+| `wf-net-seen-v1`     | master                    | `app`, `request` (object id of the authenticated liveness request), `ts` (the master's clock)                                                                            |
+| `wf-net-attest-v1`   | master or default peer    | `app`, `kind` (`head`/`artifact`), `head` `{seq, hash, root}`, `via` (`origin`/`master`), `observed_at`, kind specific `checks` / `artifact`                             |
+| `wf-net-rotate-v1`   | application (old key)     | `app`, `seq`, `new_key`, `ts`                                                                                                                                            |
+| `wf-net-revoke-v1`   | primary                   | `subject` (node id), `reason`, `ts`                                                                                                                                      |
+| `wf-net-event-v1`    | application               | `app`, `ns`, `type`, `commit`, `key` (optional single-use state key), `nonce`, `ts`                                                                                      |
+| `wf-net-block-v1`    | primary                   | `height`, `prev`, `root`, `events` (event ids in order), `ts`                                                                                                            |
+| `wf-net-witness-v1`  | master                    | `height`, `block` (object id), `root`, `ts`                                                                                                                              |
+| `wf-net-operator-v1` | master                    | `seq` (≥ 1), `prev` (object id of the signer's previous declaration, 64 zeros for `seq` 1), `url`, `operator` `{name, form, country, ids}`, `imprint`, `ts`              |
+| `wf-net-policy-v2`   | primary                   | the fields of `wf-net-policy-v1` plus `references` `{artifact id: manifest URL}` (the trusted reference set of the network)                                              |
+| `wf-net-attest-v2`   | master or default peer    | `kind` `artifact` only; the fields of `wf-net-attest-v1` with `artifact` `{id, url, claimed, observed, reference, status, policy}`                                       |
+| `wf-net-policy-v3`   | primary                   | the fields of `wf-net-policy-v2` plus `fallback` `{after, collect, seal}` (§ Fallback primary)                                                                           |
+| `wf-net-stats-v1`    | secondary master          | `round` `{anchor, n}`, `last` (primary tick), `policy`, `roster` `{size, digest}`, `stats`, `excluded`, `detected_at`, `ts`                                              |
+| `wf-net-fallback-v1` | secondary master          | `round`, `policy`, `statements` (sorted ids), `excluded`, `score`, `interval`, `ts`                                                                                      |
+| `wf-net-incident-v1` | master                    | `kind` (`rejected`, `returned`, `stepped-down`, `withheld`), `round`, `subject`, `claim` (id or null), `reason`, `evidence` (signed object or null), `detected_at`, `ts` |
+| `wf-net-block-v2`    | primary                   | the fields of `wf-net-block-v1` plus `records` (sorted ids of sealed fallback records, 0–64); `events` may be empty when `records` is not                                |
 
 Head attestations carry `checks` `{chain, consistency}`: `chain` is `verified` when the attester
 verified every ledger entry up to `head.seq` against the application keys, `consistency` is `first`
@@ -135,11 +142,11 @@ head) or `failed`. Artifact attestations carry `artifact`
 is the policy in force. Two valid policies with one `seq` are an equivocation (`conflict`, both
 kept). A policy object signed by any other key — a secondary, an application — is refused with
 `ROLE_NOT_ALLOWED`; a secondary's local configuration never changes the policy in force.
-`wf-net-policy-v1` and `wf-net-policy-v2` objects form one chain: `seq` and `prev` count across both
-contexts.
+`wf-net-policy-v1`, `wf-net-policy-v2` and `wf-net-policy-v3` objects form one chain: `seq` and `prev`
+count across all three contexts; a v3 policy carries the trusted references of v2.
 
 **Trusted references.** The trusted reference set of a network is the `references` of the policy in
-force when that policy is a `wf-net-policy-v2`; a genesis or `wf-net-policy-v1` in force means **no**
+force when that policy is a `wf-net-policy-v2` or `-v3`; a genesis or `wf-net-policy-v1` in force means **no**
 reference set (`none`). An empty object is a reference set without entries. Only the primary sets
 it, from its own configuration (`PEERING_TRUSTED_REFERENCES`); it is bound to the network (`net`), the
 primary key (genesis) and a version (`seq` on the policy chain), so an older set never replaces a newer
@@ -241,17 +248,18 @@ Masters expose their store of signed objects as pages: `GET /api/v1/net/objects?
   (`NO_PROGRESS`);
 - pulls from every master it knows, not only from its entry master.
 
-| Data                 | Order and merge rule                                                                                              |
-|----------------------|-------------------------------------------------------------------------------------------------------------------|
-| Genesis              | One per network; a second one is `NETWORK_MISMATCH`.                                                              |
-| Policy               | Highest valid `seq` on a chain to the genesis (v1 and v2); same `seq`, different object → `conflict`.             |
-| Operator declaration | Per master the valid object with the highest `seq`; two different ones with that `seq` → `OPERATOR_EQUIVOCATION`. |
-| Admissions           | Per member node id the earliest valid admission; later ones are duplicates.                                       |
-| Application heads    | Per app the largest `seq`; same `seq`, different `hash` or `root` → `conflict` (both objects kept forever).       |
-| Rotations            | Per app by `seq`; gaps wait, duplicates with another key → `conflict`.                                            |
-| Sightings            | Set union; `last_seen` is the maximum `ts` not later than the receiver's clock plus 60 s.                         |
-| Attestations         | Set union, kept per signer; a newer one of a signer supersedes its older ones for the verdict.                    |
-| Blocks and witnesses | Per height one block; a second signed block for a height → `conflict`; witnesses are a set per block.             |
+| Data                 | Order and merge rule                                                                                               |
+|----------------------|--------------------------------------------------------------------------------------------------------------------|
+| Genesis              | One per network; a second one is `NETWORK_MISMATCH`.                                                               |
+| Policy               | Highest valid `seq` on a chain to the genesis (v1 and v2); same `seq`, different object → `conflict`.              |
+| Operator declaration | Per master the valid object with the highest `seq`; two different ones with that `seq` → `OPERATOR_EQUIVOCATION`.  |
+| Admissions           | Per member node id the earliest valid admission; later ones are duplicates.                                        |
+| Application heads    | Per app the largest `seq`; same `seq`, different `hash` or `root` → `conflict` (both objects kept forever).        |
+| Rotations            | Per app by `seq`; gaps wait, duplicates with another key → `conflict`.                                             |
+| Sightings            | Set union; `last_seen` is the maximum `ts` not later than the receiver's clock plus 60 s.                          |
+| Attestations         | Set union, kept per signer; a newer one of a signer supersedes its older ones for the verdict.                     |
+| Blocks and witnesses | Per height one block; a second signed block for a height → `conflict`; witnesses are a set per block.              |
+| Fallback records     | Set union; grouped per outage by `round.anchor`, per round by `round.n`; the earliest statement per signer counts. |
 
 During a partition each side keeps accepting what it can verify. A dashboard marks objects that
 have not been seen by another master as **local**, a chain event without a block as **pending**.
@@ -263,8 +271,9 @@ order in which pages arrive. Signed contradictions are never resolved by timesta
 `GET /api/v1/apps/{app}/evidence` on any master returns a bundle of raw signed objects: `responder`
 (the master's node statement), `genesis`, `policies`, `members`, `app` `{id, admission, rotations}`,
 `head`, `heads` (heads referenced by attestations), `consistency` (proofs from each attested head to
-`head`), `attestations`, `sightings`, `conflicts` (pairs of contradicting objects) and
-`generated_at`. The verifier trusts none of it beyond the signatures.
+`head`), `attestations`, `sightings`, `conflicts` (pairs of contradicting objects), `fallback` (the
+statements, claims and incidents it holds, at most 512), `seals` (the `wf-net-block-v2` blocks that seal
+them) and `generated_at`. The verifier trusts none of it beyond the signatures.
 
 `evaluate(bundle, anchor, operators, now)`:
 
@@ -356,6 +365,65 @@ required, declared_groups, declared {group: {basis, nodes, names}}, unresolved [
 references}` (`references` null when no set is in force) and `artifacts` `[{id, signer, role, status,
 signed_status, provenance, policy, policy_seq, observed, claimed, reference, observed_at, fresh}]`.
 
+**Resilience.** Independently of the status, `resilience` reports the primary's outages from
+`fallback` and `seals`. A record counts when it verifies, its signer is an admitted master active at
+`ts`, statements and claims are not signed by the primary and a statement's `last` is a primary tick
+(otherwise `FALLBACK_RECORD_INVALID`; more than 512 → `FALLBACK_RECORDS_TRUNCATED`; records of an
+anchor without statements → `FALLBACK_RECORD_ORPHANED`). Per anchor (one outage): rounds use the
+earliest statement per signer; a claim is valid when it is the signer's only claim of the round
+(`CLAIM_EQUIVOCATION`), every listed statement is present (`CLAIM_UNVERIFIABLE`), its own statement is
+listed (`CLAIM_NOT_PARTICIPANT`), the election over the listed statements yields signer and `score`
+(`CLAIM_NOT_ELECTED`), all listed statements name the listed roster, `policy` and `excluded`
+(`CLAIM_INCOMPLETE_ROSTER`) and `interval`, `policy` and `excluded` equal those of `last` and its own
+statement (`CLAIM_CONFIG_MISMATCH`). A valid claim ends `stepped-down`, `rejected` (quorum of distinct
+other participants of its round), `superseded` (a valid claim of a later round), `primary-returned`
+(the earliest `returned` incident with a newer primary tick as evidence) or stays `open`, whichever
+comes first.
+
+```
+resilience = { status, policy, outages, reasons, flags,
+               primary {last_tick {seq, boot, ts}, returned_at},
+               fallback {node, operator {name, form, country} | null, group, round, since, until, end,
+                         rejected, rejected_at} | null,
+               deviations [{node, round, by, reason, detected_at, proven}],
+               config_changed_after_return, changes [policy fields | "unknown"],
+               secondaries_at_outage {roster, participants, declared, recognised} | null,
+               sealed, withheld, incidents [one entry per outage] }
+```
+
+`primary`, `fallback`, `deviations`, `changes`, `secondaries_at_outage`, `sealed` and `withheld` describe
+the latest outage (by the `ts` of its last tick); `flags` unite all outages; `incidents` holds every
+outage with its rounds, all fallbacks and invalid claims. `operator` comes from the fallback's newest
+valid declaration, `group` from the verifier's assignment. `secondaries_at_outage` counts the
+participants of the first round: `declared` operators and `recognised` groups exactly as in steps 9–10,
+reported separately. `changes` lists the policy fields (`inactive_days`, `attest_max_age`, `min_groups`,
+`references`, `fallback`) in which the policy in force — signed at or after the return — differs from
+the one the statements named.
+
+| Flag                          | Set when                                                                              |
+|-------------------------------|---------------------------------------------------------------------------------------|
+| `PRIMARY_OUTAGE`              | an outage is recorded                                                                 |
+| `FALLBACK_ACTIVE`             | the primary has not returned and a valid claim is open                                |
+| `NO_FALLBACK`                 | the primary has not returned and no valid claim is open                               |
+| `FALLBACK_DEVIATED`           | a proven deviation exists                                                             |
+| `FALLBACK_REJECTED`           | a fallback reached the rejection quorum                                               |
+| `FALLBACK_INVALID`            | an invalid claim exists                                                               |
+| `CONFIG_CHANGED_AFTER_RETURN` | `changes` is not empty                                                                |
+| `RECORDS_WITHHELD`            | a `withheld` incident exists, or `seal` passed after the return with records unsealed |
+| `FEW_SECONDARIES`             | fewer declared operators than `min_groups` took part                                  |
+
+| `status`    | Meaning                                                                                                                                                                           |
+|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `stable`    | No outage recorded; the policy in force announces a fallback configuration.                                                                                                       |
+| `unknown`   | No outage recorded and no fallback configuration announced.                                                                                                                       |
+| `fallback`  | The primary is away and a compliant fallback runs (`FALLBACK_ACTIVE`).                                                                                                            |
+| `recovered` | The primary returned; the latest outage has none of the flags below.                                                                                                              |
+| `degraded`  | The primary is away without fallback, or the latest outage has `FALLBACK_DEVIATED`, `FALLBACK_REJECTED`, `FALLBACK_INVALID`, `CONFIG_CHANGED_AFTER_RETURN` or `RECORDS_WITHHELD`. |
+
+`resilience` never changes `status` or `level`: the head verdict rests on attestations, which a
+fallback cannot sign for others. Consumers weigh it themselves; a consumer that requires recognised
+operators reads `secondaries_at_outage.recognised`, never `declared`. Vectors `resilience/*`.
+
 **What a byte result means.** Artifact results carry `scope`: `own-fetch` (this client fetched the
 bytes now — a browser page may already run other bytes), `observation` (a signer fetched them at
 `observed_at`), `bound` (bytes were pinned before execution by an anchor outside the origin, e.g. a
@@ -375,7 +443,7 @@ This is a single-sequencer log with independent witnesses, not a consensus proto
   personal data has no field to go into. `by` must be the app's key in force and `app` its id.
 - **Event id** = object id. Submitting the same object again returns the same receipt.
 - **Ordering.** The primary appends valid events to the pending set in arrival order and closes a
-  block every few seconds: `height` = previous + 1, `prev` = previous block id (64 zeros for the
+  block every few seconds (`wf-net-block-v2` when it also seals fallback records): `height` = previous + 1, `prev` = previous block id (64 zeros for the
   first), `events` in order, `root` = RFC 9162 Merkle root over `leaf_hash(bytes.fromhex(event id))`.
 - **Single-use state.** An event with `key` consumes that key. The first event for a key in chain
   order is applied; a later one is refused (`ALREADY_CONSUMED`, naming the consuming event) and never
@@ -428,15 +496,16 @@ so an injected frame changes no state.
 **Messages.** Live messages are signed objects in the format of § Encoding, with contexts that
 `network.check` does not know: they are never evidence, never stored and never part of a bundle.
 
-| `t`                  | Signer               | `to`                | Body fields (besides `by`, `net`, `to`, `ts`)                                             |
-|----------------------|----------------------|---------------------|-------------------------------------------------------------------------------------------|
-| `wf-net-hello-v1`    | any member           | the master          | `role`, `nonce`, `boot`, `location` (coarse or `null`), `name` (applications, optional)   |
-| `wf-net-tick-v1`     | primary              | `*`                 | `seq` (per boot, from 1), `boot`, `interval` (seconds)                                    |
-| `wf-net-ack-v1`      | any member           | primary / `masters` | `tick` (id of the tick), `seq`, `role`, `upstream` (node id of its master), `state`       |
-| `wf-net-load-v1`     | master               | `masters`           | `available`, `reason` (`cpu`, `ram`, `cpu+ram`, `recovered`), `cpu`, `ram`, `seq`, `boot` |
-| `wf-net-redirect-v1` | master               | the participant     | `target` `{node, url}`, `reason` (`distance`, `occupancy`), `nonce`                       |
-| `wf-net-work-v1`     | primary              | the worker          | `job`, `height`, `prev`, `events` (1–64 event objects)                                    |
-| `wf-net-result-v1`   | default peer, master | primary             | `job`, `root`, `verdicts` `[{event, ok, reason}]`                                         |
+| `t`                       | Signer               | `to`                | Body fields (besides `by`, `net`, `to`, `ts`)                                              |
+|---------------------------|----------------------|---------------------|--------------------------------------------------------------------------------------------|
+| `wf-net-hello-v1`         | any member           | the master          | `role`, `nonce`, `boot`, `location` (coarse or `null`), `name` (applications, optional)    |
+| `wf-net-tick-v1`          | primary              | `*`                 | `seq` (per boot, from 1), `boot`, `interval` (seconds)                                     |
+| `wf-net-ack-v1`           | any member           | primary / `masters` | `tick` (id of the tick), `seq`, `role`, `upstream` (node id of its master), `state`        |
+| `wf-net-load-v1`          | master               | `masters`           | `available`, `reason` (`cpu`, `ram`, `cpu+ram`, `recovered`), `cpu`, `ram`, `seq`, `boot`  |
+| `wf-net-redirect-v1`      | master               | the participant     | `target` `{node, url}`, `reason` (`distance`, `occupancy`), `nonce`                        |
+| `wf-net-work-v1`          | primary              | the worker          | `job`, `height`, `prev`, `events` (1–64 event objects)                                     |
+| `wf-net-result-v1`        | default peer, master | primary             | `job`, `root`, `verdicts` `[{event, ok, reason}]`                                          |
+| `wf-net-fallback-tick-v1` | secondary master     | `*`                 | `seq`, `boot`, `interval`, `round` `{anchor, n}`, `claim` (id of the claim), `policy` (id) |
 
 `state` of an acknowledgement depends on the role: masters send `{available, cpu, ram, location,
 counts {app, master, peer}, height, objects}` and address it to `masters`, default peers send
@@ -482,7 +551,9 @@ node pushes a newly stored object once) — a default peer pushes its attestatio
 through the normal object store rules (§ Synchronisation), so a pushed object needs the same signature,
 network, role and membership chain as a synchronised one.
 
-**Clock and liveness.** Only the primary signs ticks; it is the only clock of the network. Every
+**Clock and liveness.** Only the primary signs ticks; it is the only clock of the network — while it
+is away, an elected fallback's `wf-net-fallback-tick-v1` takes its place (§ Fallback primary).
+Masters forward a fallback tick they reject only to masters, so every master can judge it. Every
 other node forwards ticks and acknowledges each new one (`seq` higher in the same boot, or a later
 `ts` after a primary restart) with its own `wf-net-ack-v1`. Network time is the `ts` of the newest
 verified tick. A member is **alive** while its newest acknowledgement is at most three tick intervals
@@ -492,8 +563,9 @@ and no redirect. Its signed history stays verifiable; its next valid acknowledge
 active set (`peering:member-returned`). Nothing replaces a missing clock: without ticks a node keeps
 its last judgement, and when ticks resume after a gap the gap is not counted against anyone.
 
-A participant reports its path: `ok` while ticks arrive, `primary-lost` when its own connection is up
-but no tick arrived for three intervals, `retrying` when the connection itself is down. A master
+A participant reports its path: `ok` while ticks arrive, `fallback` while only an elected fallback's
+ticks arrive, `primary-lost` when its own connection is up but no tick arrived for three intervals,
+`retrying` when the connection itself is down; a master that is the fallback reports `fallback-clock`. A master
 reports a member as `down` when the member's own master is alive and `unreachable` when that master
 is not.
 
@@ -521,8 +593,15 @@ master sends at most one per participant per `PEERING_REDIRECT_COOLDOWN` seconds
 the moves of one evaluation before the next participant. The participant accepts a redirect only from
 its current master, at most once per cooldown, after it verified the target: an admitted master
 whose admitted URL and signed node statement match the redirect. It then joins the target and uses
-it **for the runtime only**; after a restart, or after three failed connections to the target, it
-returns to its configured master.
+it **for the runtime only**; after a restart it returns to its configured master, a default peer also
+after three failed connections to the target. An application moves away from its master on its own
+once that master counts as failed: no live link and no answered liveness request for longer than
+`after` of the policy in force (§ Fallback primary; 150 s without a `fallback` announcement). A
+redirected or earlier failover target falls back to the configured master first; otherwise the
+application tries the masters it knows — the genesis primary and the masters its master lists — in
+random order, skipping the failed one. A candidate must answer its health endpoint and, when its node
+is known, serve a matching signed node statement before the application joins it; it keeps that master
+for the runtime only and, without a usable candidate, tries again after another `after` seconds.
 
 **Block work.** The primary prepares a candidate block (height, `prev`, pending events in its order)
 every `PEERING_BLOCK_INTERVAL` seconds and splits it into jobs of at most 64 events. It assigns each
@@ -544,22 +623,150 @@ catches up through the cursor synchronisation (§ Synchronisation) and only then
 that arrived meanwhile; object and message ids make every overlap harmless. Every
 `PEERING_SYNC_INTERVAL` seconds (600) it runs the same synchronisation again as anti-entropy.
 
+## Fallback primary
+
+The primary is the network's clock and the only signer of its policy, trusted references,
+revocations and blocks. When it fails, the secondaries elect a **fallback primary** that keeps the
+clock and the operational duties running under the primary's last configuration. A fallback is never
+authoritative: it cannot sign anything only the primary may sign, every secondary checks each of its
+messages against its own persisted configuration, and a quorum rejects it as soon as it deviates.
+This is a fail-over of operation, not of authority; it ends with the first verified primary tick.
+
+**Configuration.** A `wf-net-policy-v3` carries `fallback` `{after, collect, seal}` (seconds;
+`after` 30–86400, `collect` 10–3600, `seal` 60–86400, anything else `INVALID_FALLBACK`). The primary
+signs it from its configuration (`PEERING_FALLBACK_AFTER` 150, `PEERING_FALLBACK_COLLECT` 60,
+`PEERING_FALLBACK_SEAL` 600); `after` is never shorter than four tick intervals, so a fallback starts
+only after the liveness rule (three intervals) already reports `primary-lost`. A genesis, v1 or v2
+policy in force announces no fallback: secondaries then never elect. Every secondary persists its
+**fallback configuration** and keeps it aligned with every newly verified primary announcement while
+no outage is open: the policy in force (id and values, including the trusted references), the
+**roster** (admitted, not revoked masters other than the primary), the active set, the newest verified
+primary tick and the time of alignment. The configuration survives restarts; during an outage it is
+frozen.
+
+**Detection.** A secondary in the roster opens an outage when no verified primary tick arrived for
+more than `after` seconds (counted from its own start after a restart). While no primary tick arrives
+for three intervals, or an outage is open, it asks the primary directly for its newest tick at most
+once per interval. During an outage a verified answer is handled like a live tick and ends the outage;
+outside an outage it only keeps this detection current — it is neither forwarded nor acknowledged and
+moves no network time — so a live link that is still reconnecting after the primary's return opens no
+new outage. The **anchor** of the outage is the object id of the newest verified primary tick; round
+`n` starts at 1.
+
+**Statements.** In each round every roster member that is not excluded signs one `wf-net-stats-v1`:
+
+| Field         | Content                                                                                                                                                                           |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `round`       | `{anchor, n}` — `anchor` is the object id of `last`, `n` 1–64                                                                                                                     |
+| `last`        | the newest verified primary tick (`wf-net-tick-v1`, signed by the genesis primary key) — the last received heartbeat                                                              |
+| `policy`      | object id of the policy in force (64 zeros for the genesis policy)                                                                                                                |
+| `roster`      | `{size, digest}` of the roster without the excluded members; `digest` = hex SHA-256 of the canonical sorted list of node ids                                                      |
+| `stats`       | `{peers, apps, cpu, ram, uptime, available}` — attached default peers and applications, CPU and memory use in percent (`null` unknown), uptime in seconds, available for election |
+| `excluded`    | sorted node ids excluded in earlier rounds                                                                                                                                        |
+| `detected_at` | when the signer detected the loss                                                                                                                                                 |
+
+It delivers the statement with `POST /api/v1/net/fallback` (`{objects: [...]}`, authenticated as in
+§ Authenticated requests, masters only, at most 64 records) to every other roster member; a receiver
+stores each record through the object store rules, relays new valid statements to the members that
+have not sent them, and answers `{results: [{id, status}], known: [...]}` with the records of the
+current outage it holds. Only admitted, not revoked masters other than the primary may sign
+statements and claims, and a statement counts only when its `roster` digest, `excluded` and `policy`
+equal the receiver's own: a phantom secondary, a member outside the roster or a statement for another
+roster changes no count.
+
+**Decision.** A member decides once it holds a matching statement of every member of the roster
+**and** its own statement was accepted by every member of the roster. Every member evaluates the same
+statements:
+
+```
+free   = clamp(100 − max(cpu, ram), 0, 100)      (cpu or ram null → 100, i.e. free = 0)
+stable = min(100, floor(uptime / 864))           (a full day of uptime → 100)
+reach  = min(100, 4 · peers + apps)
+score  = 3 · free + 2 · stable + reach            (0–600)
+```
+
+Statements with `available: false` and excluded signers do not compete; the highest score wins, a tie
+goes to the smaller node id. The winner signs a `wf-net-fallback-v1` claim `{round, policy,
+statements (sorted ids of all counted statements), excluded, score, interval}` with the interval of
+`last`, sends it with the statements to every roster member and starts signing fallback ticks. A member
+follows a claim only when it reproduces the same election from its own statements. Vectors:
+`election/*`.
+
+**Unreachable members.** A member whose statement is missing or that did not accept the own
+statement within `collect` seconds is unreachable. When the reachable members including the member
+itself form a strict majority of the roster, the member excludes the unreachable ones and enters round
+`n + 1` (the exclusion is recorded in the `excluded` of every next statement). Without a strict
+majority it reports `isolated`, keeps resending its statement every 10 s and never elects — two
+partitions can therefore never both run a fallback. A member that receives statements of a higher
+round of the same anchor from a strict majority of its roster with one `excluded` set that contains
+its own adopts that round, also when it is excluded itself (it then follows without standing). A
+statement whose `last` is newer than the own anchor restarts the outage with that anchor. At most 64
+rounds.
+
+**Duties and limits.** The fallback signs `wf-net-fallback-tick-v1` (§ Live link) every tick interval
+and is the network's clock while it is followed: members acknowledge its ticks (default peers and
+applications address their acknowledgements to it), network time and the liveness and active-set rules
+use them, and masters keep evaluating assignments and redirects under the persisted policy. It serves
+the persisted policy and trusted references unchanged. It **cannot** sign a genesis, policy, revocation,
+block or primary tick (the contexts verify only with the genesis key), so it changes neither policy,
+references nor membership rights. Chain events submitted meanwhile stay `submitted`: heights remain
+primary-signed, there is no provisional sequencing. Joins and synchronisation work as before.
+
+**Deviation and rejection.** Every follower checks each fallback tick against the claim it follows and
+its frozen configuration; any finding is signed as a `wf-net-incident-v1` of kind `rejected` and sent to
+every roster member:
+
+| Reason                | Finding                                                                                    | Evidence                     |
+|-----------------------|--------------------------------------------------------------------------------------------|------------------------------|
+| `CONFIG_DEVIATION`    | a tick of the followed claim, or a claim, with another `interval`, `policy` or `excluded`  | the tick or the claim        |
+| `EQUIVOCATION`        | a tick of another claim, or a second claim of the same signer in the round                 | the tick or the second claim |
+| `PRIMARY_ONLY_SIGNED` | an object of a primary-only context signed with the fallback's key                         | that object                  |
+| `NOT_ELECTED`         | a claim that the member's statements do not elect                                          | the claim                    |
+| `SILENT`              | no tick of the followed fallback for `after` seconds                                       | none                         |
+| `STEP_DOWN_REFUSED`   | fallback ticks signed later than `max(2 intervals, after)` after the member saw the return | the tick                     |
+
+When distinct roster members other than the subject reach the quorum `floor(p / 2) + 1` (`p` = roster
+members other than the subject), the subject is untrustworthy: it is excluded, signs `stepped-down`
+(`REJECTED`) if it is honest, and the next round elects without it — repeatable until the primary
+returns. A `CONFIG_DEVIATION`, `EQUIVOCATION` or `PRIMARY_ONLY_SIGNED` rejection whose evidence verifies
+against the subject's key and shows the finding is **proven**; the other reasons count for the quorum
+but prove nothing by themselves.
+
+**Return of the primary.** The first verified primary tick newer than the anchor ends the outage at
+once: the fallback stops ticking and signs `stepped-down` (`PRIMARY_RETURNED`), every secondary signs
+`returned` (`PRIMARY_TICK`, the tick as evidence), follows the primary and pushes the records of the
+outage to it. The primary seals them; a secondary that still misses a record of the outage in a
+primary-signed `wf-net-block-v2` `seal` seconds after the return signs `withheld`
+(`RECORDS_WITHHELD`) about the primary. The verdict compares the policy in force with the one the
+statements named (§ Evidence).
+
+**Records in the chain.** Statements, claims and incidents replicate to every master like other
+objects (§ Synchronisation, kept as long as the network exists) and are carried by evidence bundles in
+`fallback`. While the primary is away they are pending; the primary seals them in `wf-net-block-v2`
+blocks (`records`: sorted ids, at most 64 per block, a block may have no events). A witness refuses a
+block whose record is missing, altered, invalid or already sealed (`RECORD_MISSING`,
+`RECORD_MISMATCH`, `RECORD_<problem>`, `RECORD_REPEATED`).
+
 ## Limits and refusals
 
-| Limit                           | Value                   | Refusal          |
-|---------------------------------|-------------------------|------------------|
-| Signed object                   | 16 KiB                  | `TOO_LARGE`      |
-| Chain event                     | 2 KiB                   | `TOO_LARGE`      |
-| Request body                    | 256 KiB                 | `TOO_LARGE`      |
-| Sync page                       | 200 objects / 2 MiB     | `TOO_LARGE`      |
-| Clock skew of requests          | ±60 s                   | `STALE_REQUEST`  |
-| Replay window of request nonces | 10 min                  | `REPLAYED`       |
-| Membership chain depth          | 16                      | `MEMBER_INVALID` |
-| Evidence bundle                 | 2 MiB                   | `TOO_LARGE`      |
-| Live message (work order)       | 16 KiB (192 KiB)        | `TOO_LARGE`      |
-| Live message freshness          | ±120 s                  | `STALE_MESSAGE`  |
-| Live relay hops                 | 16                      | `TOO_MANY_HOPS`  |
-| Live frame                      | 64 messages, 64 objects | `INVALID_BODY`   |
+| Limit                           | Value                   | Refusal                            |
+|---------------------------------|-------------------------|------------------------------------|
+| Signed object                   | 16 KiB                  | `TOO_LARGE`                        |
+| Chain event                     | 2 KiB                   | `TOO_LARGE`                        |
+| Request body                    | 256 KiB                 | `TOO_LARGE`                        |
+| Sync page                       | 200 objects / 2 MiB     | `TOO_LARGE`                        |
+| Clock skew of requests          | ±60 s                   | `STALE_REQUEST`                    |
+| Replay window of request nonces | 10 min                  | `REPLAYED`                         |
+| Membership chain depth          | 16                      | `MEMBER_INVALID`                   |
+| Evidence bundle                 | 2 MiB                   | `TOO_LARGE`                        |
+| Live message (work order)       | 16 KiB (192 KiB)        | `TOO_LARGE`                        |
+| Live message freshness          | ±120 s                  | `STALE_MESSAGE`                    |
+| Live relay hops                 | 16                      | `TOO_MANY_HOPS`                    |
+| Live frame                      | 64 messages, 64 objects | `INVALID_BODY`                     |
+| Fallback request                | 64 records              | `INVALID_BODY`                     |
+| Fallback roster / rounds        | 1024 masters / 64       | `INVALID_ROSTER` / `INVALID_ROUND` |
+| Records per sealing block       | 64                      | `INVALID_RECORDS`                  |
+| Fallback records in a bundle    | 512                     | `FALLBACK_RECORDS_TRUNCATED`       |
 
 Every outgoing request of a node — joins, sync, application ledgers, artifact observations,
 URL verification — goes through `wf_peering.utils.netcheck`: `https` and global addresses only
@@ -580,6 +787,9 @@ The contexts of the host–peer protocol stay valid for the data that was signed
   never a network genesis and never counts as a master attestation.
 - Legacy checkpoints and trust reports remain verifiable with their context; they do not enter a
   verdict.
+- `wf-net-block-v1` stays the block of every height without fallback records; a verifier that does not
+  know `wf-net-policy-v3`, `wf-net-block-v2` or the fallback contexts stops the policy chain at the
+  last v2 object, refuses those blocks (`UNKNOWN_TYPE`) and reports no `resilience`.
 - `wf-net-policy-v1` and `wf-net-attest-v1` stay valid. A v1 policy in force carries no reference set;
   a v1 artifact attestation keeps its signed status as `signed_status` with provenance `legacy` and
   never contributes `verified`, `outdated` or `reference-mismatch`. A verifier that does not know the

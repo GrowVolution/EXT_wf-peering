@@ -1,6 +1,6 @@
 from datetime import datetime, UTC
 
-from wf_peering.protocol import network, operators as ops
+from wf_peering.protocol import network, operators as ops, resilience
 from wf_peering.protocol.merkle import verify_consistency
 
 LEVELS = {
@@ -21,7 +21,7 @@ def _result() -> dict:
                           "same_operator_as_subject": [], "groups": {}, "required": None, "declared_groups": 0,
                           "declared": {}, "unresolved": [] },
         "evidence_age": None, "last_seen": None, "responder": None, "debug": False, "conflicts": [],
-        "policy": None
+        "policy": None, "resilience": None
     }
 
 
@@ -127,6 +127,7 @@ def evaluate(bundle, anchor: str | None = None, operators=None, now: datetime | 
     if members.rejected: result["reasons"].append("MEMBER_INVALID")
     result["independence"]["members"] = len(members.members)
     result["independence"]["masters"] = len(members.masters())
+    result["resilience"] = resilience.evaluate(bundle, genesis, net, members, policy, operators, now)
 
     responder, problem = network.check(bundle.get("responder"), (network.NODE_CONTEXT,), net) \
         if bundle.get("responder") is not None else (None, "NO_RESPONDER")

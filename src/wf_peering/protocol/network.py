@@ -23,8 +23,18 @@ WITNESS_CONTEXT = "wf-net-witness-v1"
 OPERATOR_CONTEXT = "wf-net-operator-v1"
 POLICY_V2_CONTEXT = "wf-net-policy-v2"
 ATTEST_V2_CONTEXT = "wf-net-attest-v2"
-POLICY_CONTEXTS = (POLICY_CONTEXT, POLICY_V2_CONTEXT)
+POLICY_V3_CONTEXT = "wf-net-policy-v3"
+STATS_CONTEXT = "wf-net-stats-v1"
+FALLBACK_CONTEXT = "wf-net-fallback-v1"
+INCIDENT_CONTEXT = "wf-net-incident-v1"
+BLOCK_V2_CONTEXT = "wf-net-block-v2"
+TICK_CONTEXT = "wf-net-tick-v1"
+POLICY_CONTEXTS = (POLICY_CONTEXT, POLICY_V2_CONTEXT, POLICY_V3_CONTEXT)
 ATTEST_CONTEXTS = (ATTEST_CONTEXT, ATTEST_V2_CONTEXT)
+BLOCK_CONTEXTS = (BLOCK_CONTEXT, BLOCK_V2_CONTEXT)
+RECORD_CONTEXTS = (STATS_CONTEXT, FALLBACK_CONTEXT, INCIDENT_CONTEXT)
+PRIMARY_CONTEXTS = (GENESIS_CONTEXT, POLICY_CONTEXT, POLICY_V2_CONTEXT, POLICY_V3_CONTEXT, REVOKE_CONTEXT, BLOCK_CONTEXT,
+                    BLOCK_V2_CONTEXT, TICK_CONTEXT)
 
 ROLES = ("app", "master", "peer")
 ZERO = "0" * 64
@@ -43,6 +53,16 @@ OPERATOR_MAX_AGE = 30 * 86400
 OPERATOR_MAX_IDS = 4
 MAX_REFERENCES = 32
 REFERENCE_STATUSES = ("verified", "outdated", "reference-mismatch")
+FALLBACK_LIMITS = { "after": (30, 86400), "collect": (10, 3600), "seal": (60, 86400) }
+DEFAULT_FALLBACK = { "after": 150, "collect": 60, "seal": 600 }
+STATS_FIELDS = ("peers", "apps", "cpu", "ram", "uptime", "available")
+INCIDENT_KINDS = ("rejected", "returned", "stepped-down", "withheld")
+REJECT_REASONS = ("CONFIG_DEVIATION", "PRIMARY_ONLY_SIGNED", "EQUIVOCATION", "NOT_ELECTED", "SILENT",
+                  "STEP_DOWN_REFUSED")
+STEP_DOWN_REASONS = ("PRIMARY_RETURNED", "SUPERSEDED", "REJECTED")
+MAX_ROUNDS = 64
+MAX_ROSTER = 1024
+MAX_RECORDS = 64
 
 _NODE = re.compile(r"^[A-Za-z0-9_-]{22}$")
 _APP = re.compile(r"^app1\.[A-Za-z0-9_-]{22}$")
@@ -56,6 +76,9 @@ _STATE_KEY = re.compile(r"^[a-z0-9][a-z0-9_.:-]{0,95}$")
 _ARTIFACT = re.compile(r"^[a-z0-9][a-z0-9_.:-]{1,127}$")
 _COUNTRY = re.compile(r"^[A-Z]{2}$")
 _PATH = re.compile(r"^/[A-Za-z0-9_./~%:@!$&'()*+,;=-]{0,511}$")
+_BOOT = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+_CODE = re.compile(r"^[A-Z][A-Z0-9_]{1,47}$")
+_CONTEXT = re.compile(r"^wf-[a-z0-9-]{1,60}$")
 _SHORT = 256
 
 
@@ -172,6 +195,110 @@ def _policy_v2(body: dict) -> str | None:
     return _policy(body) or references_problem(body.get("references"))
 
 
+def fallback_problem(value) -> str | None:
+    if not isinstance(value, dict) or set(value) != set(FALLBACK_LIMITS): return "INVALID_FALLBACK"
+    for key, (low, high) in FALLBACK_LIMITS.items():
+        if not _int(value[key], low) or value[key] > high: return "INVALID_FALLBACK"
+    return None
+
+
+def _policy_v3(body: dict) -> str | None:
+    return _policy_v2(body) or fallback_problem(body.get("fallback"))
+
+
+def _round(value) -> bool:
+    return isinstance(value, dict) and set(value) == { "anchor", "n" } and isinstance(value["anchor"], str) \
+        and bool(_HEX.match(value["anchor"])) and _int(value["n"], 1) and value["n"] <= MAX_ROUNDS
+
+
+def _nodes(value, limit: int) -> bool:
+    return isinstance(value, list) and len(value) <= limit and all(valid_node(item) for item in value) \
+        and value == sorted(set(value))
+
+
+def _ids(value, low: int, high: int) -> bool:
+    return isinstance(value, list) and low <= len(value) <= high \
+        and all(isinstance(item, str) and bool(_HEX.match(item)) for item in value) and value == sorted(set(value))
+
+
+def shaped(value) -> bool:
+    return isinstance(value, dict) and set(value) == { "t", "body", "key", "sig" } and isinstance(value["t"], str) \
+        and bool(_CONTEXT.match(value["t"])) and isinstance(value["body"], dict) and valid_ed25519(value["key"]) \
+        and isinstance(value["sig"], str)
+
+
+def signed_tick(obj, net: str | None = None) -> tuple[dict | None, str | None]:
+    if not shaped(obj) or obj["t"] != TICK_CONTEXT: return None, "INVALID_TICK"
+    body = obj["body"]
+    if set(body) != { "by", "net", "to", "seq", "boot", "interval", "ts" } or body["to"] != "*": return None, "INVALID_TICK"
+    if body["by"] != fingerprint(obj["key"]) or not valid_net(body["net"]) or not _int(body["seq"], 1):
+        return None, "INVALID_TICK"
+    if not isinstance(body["boot"], str) or not _BOOT.match(body["boot"]): return None, "INVALID_TICK"
+    if not _int(body["interval"], 1) or body["interval"] > 3600 or not _ts(body["ts"]): return None, "INVALID_TICK"
+    try: canonical(obj)
+    except CanonicalError: return None, "INVALID_TICK"
+    if not verify(obj["key"], TICK_CONTEXT, body, obj["sig"]): return None, "INVALID_TICK"
+    if net is not None and body["net"] != net: return None, "NETWORK_MISMATCH"
+    return body, None
+
+
+def signed_by(obj) -> bool:
+    if not shaped(obj): return False
+    try: canonical(obj)
+    except CanonicalError: return False
+    return obj["body"].get("by") == fingerprint(obj["key"]) and verify(obj["key"], obj["t"], obj["body"], obj["sig"])
+
+
+def _stats(body: dict) -> str | None:
+    if not _round(body.get("round")): return "INVALID_ROUND"
+    _, problem = signed_tick(body.get("last"), body.get("net"))
+    if problem: return "INVALID_TICK"
+    if object_id(body["last"]) != body["round"]["anchor"]: return "ANCHOR_MISMATCH"
+    if not isinstance(body.get("policy"), str) or not _HEX.match(body["policy"]): return "INVALID_POLICY"
+    roster = body.get("roster")
+    if not isinstance(roster, dict) or set(roster) != { "size", "digest" } or not _int(roster["size"], 1) \
+            or roster["size"] > MAX_ROSTER or not isinstance(roster["digest"], str) or not _HEX.match(roster["digest"]):
+        return "INVALID_ROSTER"
+    stats = body.get("stats")
+    if not isinstance(stats, dict) or set(stats) != set(STATS_FIELDS): return "INVALID_STATS"
+    if not all(_int(stats[key]) and stats[key] <= 10 ** 6 for key in ("peers", "apps")): return "INVALID_STATS"
+    if not all(stats[key] is None or (_int(stats[key]) and stats[key] <= 100) for key in ("cpu", "ram")):
+        return "INVALID_STATS"
+    if not _int(stats["uptime"]) or not isinstance(stats["available"], bool): return "INVALID_STATS"
+    if not _nodes(body.get("excluded"), MAX_ROUNDS): return "INVALID_EXCLUDED"
+    if not _ts(body.get("detected_at")): return "INVALID_TIMESTAMP"
+    return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
+
+
+def _claim(body: dict) -> str | None:
+    if not _round(body.get("round")): return "INVALID_ROUND"
+    if not isinstance(body.get("policy"), str) or not _HEX.match(body["policy"]): return "INVALID_POLICY"
+    if not _ids(body.get("statements"), 1, MAX_RECORDS): return "INVALID_STATEMENTS"
+    if not _nodes(body.get("excluded"), MAX_ROUNDS): return "INVALID_EXCLUDED"
+    if not _int(body.get("score")) or body["score"] > 1000: return "INVALID_SCORE"
+    if not _int(body.get("interval"), 1) or body["interval"] > 3600: return "INVALID_INTERVAL"
+    return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
+
+
+def _incident(body: dict) -> str | None:
+    kind = body.get("kind")
+    if kind not in INCIDENT_KINDS: return "INVALID_KIND"
+    if not _round(body.get("round")): return "INVALID_ROUND"
+    if not valid_node(body.get("subject")): return "INVALID_SUBJECT"
+    if body.get("claim") is not None and (not isinstance(body["claim"], str) or not _HEX.match(body["claim"])):
+        return "INVALID_CLAIM"
+    reason = body.get("reason")
+    if not isinstance(reason, str) or not _CODE.match(reason): return "INVALID_REASON"
+    if body.get("evidence") is not None and not shaped(body["evidence"]): return "INVALID_EVIDENCE"
+    if kind == "rejected" and reason not in REJECT_REASONS: return "INVALID_REASON"
+    if kind == "returned" and (reason != "PRIMARY_TICK" or body.get("evidence") is None): return "INVALID_REASON"
+    if kind == "stepped-down" and (reason not in STEP_DOWN_REASONS or body["subject"] != body.get("by")):
+        return "INVALID_REASON"
+    if kind == "withheld" and reason != "RECORDS_WITHHELD": return "INVALID_REASON"
+    if not _ts(body.get("detected_at")): return "INVALID_TIMESTAMP"
+    return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
+
+
 def _request(body: dict) -> str | None:
     if not isinstance(body.get("aud"), str) or not _NODE.match(body["aud"]): return "INVALID_AUDIENCE"
     if body.get("method") not in ("GET", "POST"): return "INVALID_METHOD"
@@ -276,6 +403,19 @@ def _block(body: dict) -> str | None:
     return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
 
 
+def _block_v2(body: dict) -> str | None:
+    if not _int(body.get("height"), 1): return "INVALID_HEIGHT"
+    if not isinstance(body.get("prev"), str) or not _HEX.match(body["prev"]): return "INVALID_PREV"
+    if not isinstance(body.get("root"), str) or not _HEX.match(body["root"]): return "INVALID_ROOT"
+    events = body.get("events")
+    if not isinstance(events, list) or len(events) > 256 \
+            or not all(isinstance(item, str) and _HEX.match(item) for item in events) or len(set(events)) != len(events):
+        return "INVALID_EVENTS"
+    if not _ids(body.get("records"), 0, MAX_RECORDS): return "INVALID_RECORDS"
+    if not events and not body["records"]: return "INVALID_EVENTS"
+    return None if _ts(body.get("ts")) else "INVALID_TIMESTAMP"
+
+
 def _witness(body: dict) -> str | None:
     if not _int(body.get("height"), 1): return "INVALID_HEIGHT"
     for key in ("block", "root"):
@@ -296,7 +436,8 @@ def _operator(body: dict) -> str | None:
     ids = operator["ids"]
     if not isinstance(ids, list) or len(ids) > OPERATOR_MAX_IDS: return "INVALID_OPERATOR"
     for item in ids:
-        if not isinstance(item, dict) or item.get("scheme") not in OPERATOR_SCHEMES                 or set(item) != OPERATOR_SCHEMES[item["scheme"]]:
+        if not isinstance(item, dict) or item.get("scheme") not in OPERATOR_SCHEMES \
+                or set(item) != OPERATOR_SCHEMES[item["scheme"]]:
             return "INVALID_OPERATOR_ID"
         if not _text(item["number"], 64): return "INVALID_OPERATOR_ID"
         if item["scheme"] == "register" and (not isinstance(item["country"], str) or not _COUNTRY.match(item["country"])
@@ -324,7 +465,16 @@ _SCHEMAS = {
     OPERATOR_CONTEXT: ({ "by", "net", "seq", "prev", "url", "operator", "imprint", "ts" }, set(), _operator),
     POLICY_V2_CONTEXT: ({ "by", "net", "seq", "prev", "inactive_days", "attest_max_age", "min_groups", "references",
                           "ts" }, set(), _policy_v2),
-    ATTEST_V2_CONTEXT: ({ "by", "net", "app", "kind", "head", "via", "observed_at", "artifact" }, set(), _attest_v2)
+    ATTEST_V2_CONTEXT: ({ "by", "net", "app", "kind", "head", "via", "observed_at", "artifact" }, set(), _attest_v2),
+    POLICY_V3_CONTEXT: ({ "by", "net", "seq", "prev", "inactive_days", "attest_max_age", "min_groups", "references",
+                          "fallback", "ts" }, set(), _policy_v3),
+    STATS_CONTEXT: ({ "by", "net", "round", "last", "policy", "roster", "stats", "excluded", "detected_at", "ts" },
+                    set(), _stats),
+    FALLBACK_CONTEXT: ({ "by", "net", "round", "policy", "statements", "excluded", "score", "interval", "ts" }, set(),
+                       _claim),
+    INCIDENT_CONTEXT: ({ "by", "net", "kind", "round", "subject", "claim", "reason", "evidence", "detected_at", "ts" },
+                       set(), _incident),
+    BLOCK_V2_CONTEXT: ({ "by", "net", "height", "prev", "root", "events", "records", "ts" }, set(), _block_v2)
 }
 
 TYPES = tuple(_SCHEMAS)
@@ -498,7 +648,7 @@ def policy(genesis: dict, objects: list) -> tuple[dict, list, list]:
 def policy_chain(genesis: dict, objects: list) -> tuple[dict, list, list, dict]:
     net = network_id(genesis)
     primary = genesis["primary"]
-    current = dict(genesis["policy"], seq=0, id=None, ts=genesis["created_at"], references=None)
+    current = dict(genesis["policy"], seq=0, id=None, ts=genesis["created_at"], references=None, fallback=None)
     by_seq: dict[int, list] = {}
     rejected = []
     for item in objects:
@@ -524,7 +674,8 @@ def policy_chain(genesis: dict, objects: list) -> tuple[dict, list, list, dict]:
         identifier, body = next(iter(linked.items()))
         references = dict(body["references"]) if "references" in body else None
         current = { key: body[key] for key in DEFAULT_POLICY } | { "seq": seq, "id": identifier, "ts": body["ts"],
-                                                                   "references": references }
+                                                                   "references": references,
+                                                                   "fallback": body.get("fallback") }
         if references is not None: links[identifier] = seq
         seq += 1
     return current, conflicts, rejected, links

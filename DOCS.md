@@ -85,6 +85,18 @@ count is decided by the primary master alone: it signs its `PEERING_TRUSTED_REFE
 network policy, every other node relays that set unchanged and ignores its own setting, and each
 observation names the signed set it was made under.
 
+**A fallback primary** keeps a network running when its primary fails. The primary announces in its
+signed policy (`wf-net-policy-v3`) after how many seconds without a heartbeat its secondaries take
+over. Every secondary keeps that configuration, the roster of secondaries and the last heartbeat on
+disk. When the primary falls silent, the secondaries exchange signed statements of their free
+capacity, attached peers and applications and uptime, and every one of them computes the same winner.
+The winner keeps the network's clock and duties under the primary's last configuration but can never
+change it — the policy, the trusted references and the blocks stay primary-signed — and the other
+secondaries reject it as soon as it deviates, then elect the next one. When the primary returns, the
+fallback steps down; outage, fallback, deviations, rejections, the return and any policy change after
+it are signed records the primary seals into its event chain. `evaluate` reports them as `resilience`
+(`PROTOCOL.md` § Fallback primary).
+
 **Checkpoints.** Once a day every node signs a checkpoint: the ledger size, root and head it
 verified, the replayed account state, its journal, and the previous checkpoint. Peers exchange
 checkpoints and the network shows where they agree.

@@ -158,7 +158,8 @@ def declared(nodes: list[str], latest: dict, unresolved: dict, assignment: dict[
         names = sorted({ latest[node]["body"]["operator"]["name"] for node in members
                          if node in latest and node not in unresolved })
         named[component[0]] = { "basis": component[0].split(":", 1)[0], "nodes": sorted(members), "names": names }
-        if sum(1 for key in component if key.startswith("local:")) > 1                 and any(not key.startswith("local:") for key in component):
+        if sum(1 for key in component if key.startswith("local:")) > 1 \
+                and any(not key.startswith("local:") for key in component):
             split.append(component[0])
     count = len(named) + (1 if open_nodes and not named else 0)
     return { "declared_groups": count, "declared": dict(sorted(named.items())), "unresolved": open_nodes,

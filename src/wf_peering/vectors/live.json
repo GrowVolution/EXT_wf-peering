@@ -331,6 +331,54 @@
         "sig": "q-aaffvFL9Qskvj663dC3vJfNeLbQacddeO3CpjcPbeEDHJHD9UMcvF9TJa71SPnh5o9l83Ws0EPj2hUdvr7DQ",
         "t": "wf-net-gossip-v1"
       }
+    },
+    {
+      "expect": "INVALID_ROUND",
+      "name": "fallback-tick-round",
+      "object": {
+        "body": {
+          "boot": "boot-second-1",
+          "by": "8nSVzffWMBk0sBq1tyuAmA",
+          "claim": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "interval": 30,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "policy": "0000000000000000000000000000000000000000000000000000000000000000",
+          "round": {
+            "anchor": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "n": 0
+          },
+          "seq": 1,
+          "to": "*",
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+        "sig": "qgLvWysCtOZtY2F72AzYYsSHZkXBUoXQiPq3iCRYmlJcuxXna7c-Tu-3WbuGB7wVQnUdXSNGFizp-KDb69mwCg",
+        "t": "wf-net-fallback-tick-v1"
+      }
+    },
+    {
+      "expect": "INVALID_TARGET",
+      "name": "fallback-tick-addressed",
+      "object": {
+        "body": {
+          "boot": "boot-second-1",
+          "by": "8nSVzffWMBk0sBq1tyuAmA",
+          "claim": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "interval": 30,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "policy": "0000000000000000000000000000000000000000000000000000000000000000",
+          "round": {
+            "anchor": "8086151380a68ffb037944191ddd27023e1dbb1855793cc40aac931192494373",
+            "n": 1
+          },
+          "seq": 1,
+          "to": "j0WZ-8sbx2bVNil0Y4OZZQ",
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+        "sig": "5sQ-GsW5DU1cYujxLe0oh5EqGzyYJgU56VGe6hQtbbJNqIPVhzH1sboQsQHUC5HKUh37TAkCQfE9d02uD_3SAg",
+        "t": "wf-net-fallback-tick-v1"
+      }
     }
   ],
   "now": "2026-11-20T12:00:00Z",
@@ -578,6 +626,31 @@
         "key": "la6RRhBByjhqNET3E9kTTlm01aDoNzniPi0sfkUVzCE",
         "sig": "aWxSRQXOjGcc1kMe9I4rklR5BqqYkU_eyB4DDugzndeuE15hEFBALyDewNt9njJLI4HFxFinNnNZhqvMSGM9CQ",
         "t": "wf-net-result-v1"
+      }
+    },
+    {
+      "id": "81d2c49063931a81d9666188c312a94ef8c94d32b99a523bb6152f8ab5422518",
+      "message": "wf-net-fallback-tick-v1\n{\"boot\":\"boot-second-1\",\"by\":\"8nSVzffWMBk0sBq1tyuAmA\",\"claim\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"interval\":30,\"net\":\"n1.Zi0pazSB87ne15k11cwrWg\",\"policy\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"round\":{\"anchor\":\"8086151380a68ffb037944191ddd27023e1dbb1855793cc40aac931192494373\",\"n\":1},\"seq\":1,\"to\":\"*\",\"ts\":\"2026-11-20T12:00:00Z\"}",
+      "name": "fallback-tick",
+      "object": {
+        "body": {
+          "boot": "boot-second-1",
+          "by": "8nSVzffWMBk0sBq1tyuAmA",
+          "claim": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "interval": 30,
+          "net": "n1.Zi0pazSB87ne15k11cwrWg",
+          "policy": "0000000000000000000000000000000000000000000000000000000000000000",
+          "round": {
+            "anchor": "8086151380a68ffb037944191ddd27023e1dbb1855793cc40aac931192494373",
+            "n": 1
+          },
+          "seq": 1,
+          "to": "*",
+          "ts": "2026-11-20T12:00:00Z"
+        },
+        "key": "Dj5-0tkN1h94EXuLD7q-0FvhKH5CsC5fznlO2VB9eG4",
+        "sig": "DbTSZI9FnHSVfU8qeT6hqM2baFy6-nJsqxV1SxKGF9Jz7dAOmMTNzetHaCUt3BSTvFgBMeMqHGGbCZLdHPuSBg",
+        "t": "wf-net-fallback-tick-v1"
       }
     }
   ]

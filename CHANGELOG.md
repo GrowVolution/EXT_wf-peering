@@ -2,6 +2,67 @@
 
 ## 1.0a1
 
+### Applications move away from a failed master — 1 December 2026
+
+- `PROTOCOL.md` § Live link, redirects: an application whose master has had no live link and no answered
+  liveness request for longer than `after` of the policy in force (150 s without a `fallback`
+  announcement) moves on its own — a redirected target back to the configured master first, otherwise
+  to a random known master (genesis primary and the masters its master lists) that answers its health
+  endpoint and serves a matching signed node statement. A default peer keeps the old rule.
+
+### Outage detection without a live link — 1 December 2026
+
+- `PROTOCOL.md` § Fallback primary, Detection: a secondary that has received no primary tick for three
+  intervals asks the primary directly for its newest tick, at most once per interval. Outside an outage
+  that tick only keeps the detection current (not forwarded, not acknowledged, no network time), so a
+  live link that is still reconnecting after the primary's return no longer opens a new outage.
+
+### PROTOCOL.md in the wheel — 1 December 2026
+
+- The wheel ships `wf_peering/.agents/PROTOCOL.md`, a byte copy of the distribution root's `PROTOCOL.md`,
+  next to the SKILL that links and indexes it, so an installed package answers protocol questions too; a
+  test keeps both copies equal.
+
+### Fair step-down after the primary's return — 1 December 2026
+
+- `STEP_DOWN_REFUSED` is signed only for a fallback tick signed later than `max(2 intervals, after)` after
+  the member itself saw the primary's return (`sealing.detected_at`), no longer two intervals after the
+  primary's own tick time: a fallback that learned of the return later through the mesh is not accused.
+
+### Fallback primary — 29 November 2026
+
+- **Fallback configuration.** New context `wf-net-policy-v3` = `wf-net-policy-v2` plus `fallback`
+  `{after, collect, seal}` (seconds; 30–86400, 10–3600, 60–86400, else `INVALID_FALLBACK`;
+  `network.DEFAULT_FALLBACK` = 150/60/600) on the same `seq`/`prev` chain. `network.policy(...)` reports
+  `fallback` (`None` for a genesis, v1 or v2 policy) and `ts` of the policy in force.
+- **Election and incidents.** New network objects `wf-net-stats-v1` (signed capacity statement of a
+  secondary bound to the outage anchor, round, roster digest and policy), `wf-net-fallback-v1` (the
+  winner's claim) and `wf-net-incident-v1` (`rejected`, `returned`, `stepped-down`, `withheld`), signed
+  only by admitted masters (statements and claims never by the primary); `network.RECORD_CONTEXTS`,
+  `network.PRIMARY_CONTEXTS`, `network.signed_tick(...)`, `network.signed_by(...)`. New live message
+  `wf-net-fallback-tick-v1` (`live.FALLBACK_TICK_CONTEXT`). `wf_peering.protocol.fallback` holds the
+  scoring (`score`, `elect`, `quorum`, `majority`, `roster_digest`, `deviation`, `proven`),
+  `wf_peering.protocol.election.Coordinator` the I/O-free state machine every secondary runs
+  (detection, statements, decision, exclusion of unreachable members by a strict majority, deviation
+  checks, rejection quorum, re-election, return of the primary, sealing deadline; `export`/`restore`).
+- **Chain.** New context `wf-net-block-v2` = `wf-net-block-v1` plus `records` (sealed fallback records,
+  up to 64; a block may have no events then). `chain.check_block(..., records)` verifies them
+  (`RECORD_MISSING`, `RECORD_MISMATCH`, `RECORD_REPEATED`, `RECORD_<problem>`); `ChainState.records`.
+  Heights stay primary-signed; events submitted during an outage wait for the primary.
+- **Verdict.** `evaluate` returns `resilience` (status `stable`/`unknown`/`fallback`/`recovered`/
+  `degraded`, last primary tick and return, current fallback with its declared operator, deviations,
+  policy changes after the return, secondaries at the outage as `declared` and `recognised` separately,
+  sealing, flags) from the bundle's new `fallback` and `seals` lists; `status` and `level` are
+  unchanged. `PROTOCOL.md` § Fallback primary and § Evidence specify it.
+- **Vectors.** `vectors/network.json` gains `resilience` (17 cases), `election` (5 cases), 7 objects
+  and 8 negatives; `live.json` gains the fallback tick and 2 negatives. Existing expectations are
+  unchanged.
+- **Upgrade:** a verifier that does not know the new contexts stops the policy chain at the last v2
+  object and refuses `wf-net-block-v2` (`UNKNOWN_TYPE`); every earlier context keeps verifying with
+  unchanged bytes.
+- Agent docs: SKILL reorganised around task routes with a line-range map of `PROTOCOL.md`; eval
+  cases in `.agents/evals/` for `claude plugin eval`.
+
 ### Trusted references from the primary — 27 November 2026
 
 - **One reference set per network.** The trusted reference set (artifact id → manifest URL) is part

@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, UTC
 from pathlib import Path
 import copy, hashlib, json, sys
 
-from wf_peering.protocol import chain, evidence, live, network, spread
+from wf_peering.protocol import chain, evidence, fallback, live, network, spread
 from wf_peering.protocol.canonical import canonical_text
 from wf_peering.protocol.merkle import consistency_proof, leaf_hash, root
 from wf_peering.protocol.signing import Signer
@@ -90,6 +90,271 @@ def _receipt_summary(result: dict) -> dict:
         "witness_groups": result["witness_groups"],
         "declared_groups": result["declared_groups"],
         "position": result["position"]
+    }
+
+
+def _resilience_summary(result: dict) -> dict:
+    data = result["resilience"]
+    current = data["fallback"]
+    return {
+        "status": data["status"],
+        "outages": data["outages"],
+        "flags": data["flags"],
+        "reasons": data["reasons"],
+        "fallback": None if current is None else {
+            "node": current["node"], "round": current["round"], "end": current["end"], "since": current["since"],
+            "until": current["until"], "rejected": current["rejected"], "rejected_at": current["rejected_at"],
+            "operator": (current["operator"] or {}).get("name"), "group": current["group"]
+        },
+        "deviations": [[item["by"], item["reason"], item["proven"]] for item in data["deviations"]],
+        "secondaries": data["secondaries_at_outage"],
+        "config_changed": data["config_changed_after_return"],
+        "changes": data["changes"],
+        "returned_at": data["primary"]["returned_at"],
+        "sealed": data["sealed"],
+        "withheld": data["withheld"],
+        "roster": data["roster"],
+        "electorate": data["electorate"],
+        "excluded": data["excluded"],
+        "members": data["members"]
+    }
+
+
+def _fallback_vectors(base: dict) -> dict:
+    primary, net, genesis = base["primary"], base["net"], base["genesis"]
+    secondaries = base["secondaries"]
+    nodes = sorted(item.fingerprint for item in secondaries)
+    sixth = Signer(_seed("sixth-master"))
+    sixth_member, _ = _admit(primary, net, sixth, "master", "https://sixth.example", _ts(timedelta(days=-34)))
+    five = sorted(nodes + [sixth.fingerprint])
+    policy = network.sign(primary, network.POLICY_V3_CONTEXT, {
+        "net": net, "seq": 1, "prev": network.ZERO, "inactive_days": 30, "attest_max_age": 26 * 3600, "min_groups": 2,
+        "references": {}, "fallback": dict(network.DEFAULT_FALLBACK), "ts": _ts(timedelta(days=-3))
+    })
+    policy_id = network.object_id(policy)
+    changed = network.sign(primary, network.POLICY_V3_CONTEXT, {
+        "net": net, "seq": 2, "prev": policy_id, "inactive_days": 30, "attest_max_age": 26 * 3600, "min_groups": 2,
+        "references": { "shop_checkout": base["pinned"] }, "fallback": dict(network.DEFAULT_FALLBACK),
+        "ts": _ts(timedelta(minutes=-2))
+    })
+    anchor = live.sign(primary, live.TICK_CONTEXT, { "net": net, "to": live.EVERYONE, "seq": 100,
+                                                     "boot": "boot-primary-1", "interval": 30,
+                                                     "ts": _ts(timedelta(minutes=-20)) })
+    anchor_id = network.object_id(anchor)
+    back = live.sign(primary, live.TICK_CONTEXT, { "net": net, "to": live.EVERYONE, "seq": 1, "boot": "boot-primary-2",
+                                                   "interval": 30, "ts": _ts(timedelta(minutes=-5)) })
+    loads = { secondaries[0].fingerprint: (10, 20, 2, 86400), secondaries[1].fingerprint: (30, 30, 0, 86400),
+              secondaries[2].fingerprint: (50, 10, 1, 3600), secondaries[3].fingerprint: (5, 5, 6, 86400 * 4),
+              sixth.fingerprint: (20, 20, 3, 86400 * 2) }
+
+    def statement(signer: Signer, n: int, excluded: list, roster: list, ts: str, **stats) -> dict:
+        cpu, ram, peers, uptime = loads[signer.fingerprint]
+        values = dict({ "peers": peers, "apps": 1, "cpu": cpu, "ram": ram, "uptime": uptime, "available": True }, **stats)
+        return network.sign(signer, network.STATS_CONTEXT, {
+            "net": net, "round": { "anchor": anchor_id, "n": n }, "last": anchor, "policy": policy_id,
+            "roster": { "size": len(roster), "digest": fallback.roster_digest(roster) }, "stats": values,
+            "excluded": excluded, "detected_at": ts, "ts": ts
+        })
+
+    lost = _ts(timedelta(minutes=-17))
+    first = [statement(item, 1, [], nodes, lost) for item in secondaries]
+    by_node = { item["body"]["by"]: item for item in first }
+    winner, value = fallback.elect([item["body"] for item in first])
+    winner_signer = next(item for item in secondaries if item.fingerprint == winner)
+
+    def claim(signer: Signer, statements: list, n: int, score: int, excluded: list, ts: str, **changes) -> dict:
+        return network.sign(signer, network.FALLBACK_CONTEXT, dict({
+            "net": net, "round": { "anchor": anchor_id, "n": n }, "policy": policy_id,
+            "statements": sorted(network.object_id(item) for item in statements), "excluded": excluded,
+            "score": score, "interval": 30, "ts": ts
+        }, **changes))
+
+    since = _ts(timedelta(minutes=-16))
+    elected = claim(winner_signer, first, 1, value, [], since)
+    elected_id = network.object_id(elected)
+
+    def tick(signer: Signer, claim_obj: dict, seq: int, ts: str, **changes) -> dict:
+        body = claim_obj["body"]
+        return live.sign(signer, live.FALLBACK_TICK_CONTEXT, dict({
+            "net": net, "to": live.EVERYONE, "seq": seq, "boot": "boot-fallback-1", "interval": 30,
+            "round": body["round"], "claim": network.object_id(claim_obj), "policy": body["policy"], "ts": ts
+        }, **changes))
+
+    def incident(signer: Signer, kind: str, n: int, subject: str, claim_id: str | None, reason: str,
+                 evidence_obj: dict | None, ts: str) -> dict:
+        return network.sign(signer, network.INCIDENT_CONTEXT, {
+            "net": net, "kind": kind, "round": { "anchor": anchor_id, "n": n }, "subject": subject, "claim": claim_id,
+            "reason": reason, "evidence": evidence_obj, "detected_at": ts, "ts": ts
+        })
+
+    others = [item for item in secondaries if item.fingerprint != winner]
+    deviating = tick(winner_signer, elected, 3, _ts(timedelta(minutes=-14)), interval=5)
+    detected = _ts(timedelta(minutes=-14))
+    rejections = [incident(item, "rejected", 1, winner, elected_id, "CONFIG_DEVIATION", deviating, detected)
+                  for item in others[:2]]
+    unproven = incident(others[0], "rejected", 1, winner, elected_id, "SILENT", None, detected)
+    stepped_rejected = incident(winner_signer, "stepped-down", 1, winner, elected_id, "REJECTED", None,
+                                _ts(timedelta(minutes=-13)))
+    survivors = sorted(item.fingerprint for item in others)
+    reopened = _ts(timedelta(minutes=-13))
+    second = [statement(item, 2, [winner], survivors, reopened) for item in others]
+    runner, runner_value = fallback.elect([item["body"] for item in second], [winner])
+    runner_signer = next(item for item in secondaries if item.fingerprint == runner)
+    reelected = claim(runner_signer, second, 2, runner_value, [winner], _ts(timedelta(minutes=-12)))
+    returned = [incident(item, "returned", 1, primary.fingerprint, elected_id, "PRIMARY_TICK", back,
+                         _ts(timedelta(minutes=-4))) for item in others]
+    stepped = incident(winner_signer, "stepped-down", 1, winner, elected_id, "PRIMARY_RETURNED", None,
+                       _ts(timedelta(minutes=-4)))
+    loser = next(item for item in others if item.fingerprint != winner)
+    usurper = claim(loser, first, 1, fallback.score(by_node[loser.fingerprint]["body"]["stats"]), [], since)
+    minority = claim(winner_signer, [by_node[winner]], 1, value, [], since)
+    stranger = base["stranger"]
+    phantom = network.sign(stranger, network.STATS_CONTEXT, dict(
+        { key: value for key, value in first[0]["body"].items() if key != "by" }))
+    equivocation = claim(winner_signer, first, 1, value, [], _ts(timedelta(minutes=-15)))
+    absent = others[-1].fingerprint
+    present = [item for item in secondaries if item.fingerprint != absent]
+    reachable = [statement(item, 2, [absent], sorted(item.fingerprint for item in present), reopened)
+                 for item in present]
+    chosen, chosen_value = fallback.elect([item["body"] for item in reachable], [absent])
+    chosen_signer = next(item for item in secondaries if item.fingerprint == chosen)
+    chosen_claim = claim(chosen_signer, reachable, 2, chosen_value, [absent], _ts(timedelta(minutes=-12)))
+    unreachable = [item for item in first if item["body"]["by"] != absent] + reachable + [chosen_claim]
+    bystander = next(item for item in present if item.fingerprint != chosen)
+    standing = [incident(item, "rejected", 2, chosen, network.object_id(chosen_claim), "SILENT", None,
+                         _ts(timedelta(minutes=-11))) for item in (others[-1], bystander)]
+    kept = [secondaries[0], secondaries[1], secondaries[3]]
+    lost_five = sorted({ secondaries[2].fingerprint, sixth.fingerprint })
+    kept_nodes = sorted(item.fingerprint for item in kept)
+    five_first = [statement(item, 1, [], five, lost) for item in kept]
+    five_second = [statement(item, 2, lost_five, kept_nodes, reopened) for item in kept]
+    five_winner, five_value = fallback.elect([item["body"] for item in five_second], lost_five)
+    five_signer = next(item for item in kept if item.fingerprint == five_winner)
+    reduced = five_first + five_second + [claim(five_signer, five_second, 2, five_value, lost_five,
+                                                _ts(timedelta(minutes=-12)))]
+    isolated = [statement(item, 1, [], nodes, lost) for item in secondaries[:2]]
+    runner_id = network.object_id(reelected)
+    back_again = [incident(item, "returned", 2, primary.fingerprint, runner_id, "PRIMARY_TICK", back,
+                           _ts(timedelta(minutes=-4))) for item in others]
+    runner_stepped = incident(runner_signer, "stepped-down", 2, runner, runner_id, "PRIMARY_RETURNED", None,
+                              _ts(timedelta(minutes=-4)))
+    outage = first + [elected]
+    recovered = outage + returned + [stepped]
+    records = sorted(network.object_id(item) for item in recovered)
+    seal = network.sign(primary, network.BLOCK_V2_CONTEXT, {
+        "net": net, "height": 2, "prev": "a" * 64, "root": chain.block_root([]), "events": [], "records": records,
+        "ts": _ts(timedelta(minutes=-3))
+    })
+    deviated = outage + rejections + [stepped_rejected] + second + [reelected] + back_again + [runner_stepped]
+    deviated_seal = network.sign(primary, network.BLOCK_V2_CONTEXT, {
+        "net": net, "height": 3, "prev": "b" * 64, "root": chain.block_root([]), "events": [],
+        "records": sorted(network.object_id(item) for item in deviated), "ts": _ts(timedelta(minutes=-3))
+    })
+    later = NOW + timedelta(seconds=700)
+    groups = { "operator-a": [primary.fingerprint], "operator-b": [secondaries[0].fingerprint,
+                                                                   secondaries[1].fingerprint],
+               "operator-c": [secondaries[2].fingerprint], "operator-d": [secondaries[3].fingerprint] }
+
+    def bundle(records_list: list, policies: list | None = None, seals: list | None = None, extra=()) -> dict:
+        data = base["bundle"](policies=[policy] if policies is None else policies, operators=base["declarations"])
+        data.update(fallback=records_list, seals=seals or [], members=list(data["members"]) + list(extra))
+        return data
+
+    cases = [
+        ("resilience-unknown", bundle([], []), None, NOW),
+        ("resilience-stable", bundle([]), None, NOW),
+        ("resilience-fallback-active", bundle(outage), None, NOW),
+        ("resilience-fallback-active-local-groups", bundle(outage), groups, NOW),
+        ("resilience-unproven-rejection", bundle(outage + [unproven]), None, NOW),
+        ("resilience-deviation-rejected", bundle(outage + rejections), None, NOW),
+        ("resilience-reelected", bundle(outage + rejections + [stepped_rejected] + second + [reelected]), None, NOW),
+        ("resilience-recovered", bundle(recovered), None, NOW),
+        ("resilience-unreachable-excluded", bundle(unreachable), None, NOW),
+        ("resilience-config-changed", bundle(recovered, [policy, changed]), None, NOW),
+        ("resilience-withheld", bundle(recovered), None, later),
+        ("resilience-sealed", bundle(recovered, None, [seal]), None, later),
+        ("resilience-not-elected", bundle(first + [usurper]), None, NOW),
+        ("resilience-minority-claim", bundle(first + [minority]), None, NOW),
+        ("resilience-phantom-statement", bundle(outage + [phantom]), None, NOW),
+        ("resilience-claim-equivocation", bundle(outage + [equivocation]), None, NOW),
+        ("resilience-no-fallback", bundle([item for item in first if item["body"]["by"] != winner] +
+                                          [statement(winner_signer, 1, [], nodes, lost, available=False)]), None, NOW),
+        ("resilience-reduced-five-to-three", bundle(reduced, extra=[sixth_member]), groups, NOW),
+        ("resilience-isolated-four-to-two", bundle(isolated), None, NOW),
+        ("resilience-excluded-rejection-without-standing", bundle(unreachable + standing), None, NOW),
+        ("resilience-deviated-rejected-returned-sealed", bundle(deviated, None, [deviated_seal]), groups, later)
+    ]
+    results = []
+    for name, data, operators, now in cases:
+        result = evidence.evaluate(data, net, operators, now)
+        results.append({ "name": name, "bundle": data, "anchor": net, "operators": operators,
+                         "now": network.now_ts(now), "expect": _resilience_summary(result) })
+
+    elections = []
+    for name, statements, excluded in (("round-one", first, []), ("round-two", second, [winner]),
+                                       ("all-unavailable", [statement(item, 1, [], nodes, lost, available=False)
+                                                            for item in secondaries], []),
+                                       ("unknown-load", [statement(item, 1, [], nodes, lost, cpu=None)
+                                                         for item in secondaries[:2]], []),
+                                       ("tie-by-node", [statement(item, 1, [], nodes, lost, cpu=0, ram=0, peers=0,
+                                                                  uptime=0) for item in secondaries], [])):
+        bodies = [item["body"] for item in statements]
+        chosen, score = fallback.elect(bodies, excluded)
+        elections.append({ "name": name, "statements": bodies, "excluded": excluded,
+                           "expect": { "winner": chosen, "score": score,
+                                       "scores": { body["by"]: fallback.score(body["stats"]) for body in bodies } } })
+    second_bodies = [item["body"] for item in five_second]
+    for name, excluded, present, higher, statements in (
+            ("reduced-five-to-three-excludes", [], kept_nodes, None, []),
+            ("reduced-five-to-three-elects", lost_five, kept_nodes, None, second_bodies),
+            ("reduced-four-to-two-isolates", [], nodes[:2], None, []),
+            ("reduced-second-loss-isolates", lost_five, kept_nodes[:2], None, []),
+            ("reduced-adopts-majority-round", [], None, second_bodies, second_bodies),
+            ("reduced-keeps-minority-round", [], None, second_bodies[:2], [])):
+        roster = nodes if name == "reduced-four-to-two-isolates" else five
+        step = fallback.advance(roster, excluded, present) if higher is None             else fallback.adopt(roster, excluded, higher)
+        chosen, score = fallback.elect(statements, step[1])
+        scores = { body["by"]: fallback.score(body["stats"]) for body in statements }
+        elections.append({ "name": name, "roster": roster, "excluded": excluded, "present": present, "higher": higher,
+                           "statements": statements,
+                           "expect": { "winner": chosen, "score": score, "step": list(step), "scores": scores } })
+
+    objects = [("policy-v3", policy), ("stats", first[0]), ("fallback-claim", elected),
+               ("incident-rejected", rejections[0]), ("incident-returned", returned[0]),
+               ("incident-stepped-down", stepped), ("block-v2", seal)]
+    tampered = copy.deepcopy(first[0])
+    tampered["body"]["last"]["body"]["seq"] = 101
+    negatives = [
+        ("stats-tampered-tick", network.sign(secondaries[0], network.STATS_CONTEXT, dict(
+            { key: value for key, value in tampered["body"].items() if key != "by" })), "INVALID_TICK"),
+        ("stats-anchor-mismatch", network.sign(secondaries[0], network.STATS_CONTEXT, dict(
+            { key: value for key, value in first[0]["body"].items() if key != "by" },
+            round={ "anchor": "b" * 64, "n": 1 })), "ANCHOR_MISMATCH"),
+        ("stats-float-free", network.sign(secondaries[0], network.STATS_CONTEXT, dict(
+            { key: value for key, value in first[0]["body"].items() if key != "by" },
+            stats=dict(first[0]["body"]["stats"], cpu=101))), "INVALID_STATS"),
+        ("policy-v3-after-too-short", network.sign(primary, network.POLICY_V3_CONTEXT, dict(
+            { key: value for key, value in policy["body"].items() if key != "by" },
+            fallback=dict(network.DEFAULT_FALLBACK, after=10))), "INVALID_FALLBACK"),
+        ("claim-unsorted", network.sign(winner_signer, network.FALLBACK_CONTEXT, dict(
+            { key: value for key, value in elected["body"].items() if key != "by" },
+            statements=list(reversed(elected["body"]["statements"])))), "INVALID_STATEMENTS"),
+        ("incident-returned-without-tick", incident(others[0], "returned", 1, primary.fingerprint, None,
+                                                    "PRIMARY_TICK", None, detected), "INVALID_REASON"),
+        ("incident-stepped-down-for-other", incident(others[0], "stepped-down", 1, winner, None, "REJECTED", None,
+                                                     detected), "INVALID_REASON"),
+        ("block-v2-empty", network.sign(primary, network.BLOCK_V2_CONTEXT, dict(
+            { key: value for key, value in seal["body"].items() if key != "by" }, records=[])), "INVALID_EVENTS")
+    ]
+    for name, item, code in negatives:
+        _, problem = network.check(item, None, net)
+        assert problem == code, (name, problem)
+    return {
+        "objects": [{ "name": label, "object": item, "message": f"{item['t']}\n{canonical_text(item['body'])}",
+                      "id": network.object_id(item) } for label, item in objects],
+        "negative": [{ "name": name, "object": item, "net": net, "expect": code } for name, item, code in negatives],
+        "resilience": results,
+        "election": elections
     }
 
 
@@ -518,6 +783,11 @@ def build() -> dict:
     merged = json.loads(shadowed)
     assert _summary(evidence.evaluate(merged, base["anchor"], base["operators"], NOW)) == base["expect"]
 
+    extra = _fallback_vectors({ "primary": primary, "net": net, "genesis": genesis, "bundle": bundle,
+                                "secondaries": [secondary, third, fourth, fifth], "declarations": declarations,
+                                "pinned": pinned, "stranger": stranger })
+    objects.extend(extra["objects"])
+    negatives.extend(extra["negative"])
     return {
         "format": 1,
         "now": network.now_ts(NOW),
@@ -534,6 +804,8 @@ def build() -> dict:
                      "method": "POST", "path": "/api/v1/net/heartbeat" },
         "operators": groups,
         "evidence": evidence_cases,
+        "resilience": extra["resilience"],
+        "election": extra["election"],
         "chain": { "genesis": genesis, "members": admissions, "events": events, "block": block, "receipts": receipts,
                    "double": double }
     }
@@ -591,8 +863,13 @@ def build_live() -> dict:
         "net": net, "to": primary.fingerprint, "job": job, "root": chain.block_root([network.object_id(event)]),
         "verdicts": [{ "event": network.object_id(event), "ok": True, "reason": None }], "ts": ts
     })
+    fallback_tick = live.sign(secondary, live.FALLBACK_TICK_CONTEXT, {
+        "net": net, "to": live.EVERYONE, "seq": 1, "boot": "boot-second-1", "interval": 30,
+        "round": { "anchor": network.object_id(tick), "n": 1 }, "claim": "c" * 64, "policy": network.ZERO, "ts": ts
+    })
     objects = [("tick", tick), ("hello", hello), ("ack-peer", ack), ("ack-master", master_ack), ("ack-app", app_ack),
-               ("load", load), ("redirect", redirect), ("work", work), ("result", result)]
+               ("load", load), ("redirect", redirect), ("work", work), ("result", result),
+               ("fallback-tick", fallback_tick)]
 
     def resign(signer, item, **body):
         return live.sign(signer, item["t"], { key: value for key, value in dict(item["body"], **body).items()
@@ -615,7 +892,10 @@ def build_live() -> dict:
                                                                     "reason": None }]), "INVALID_VERDICTS"),
         ("load-recovered-unavailable", resign(secondary, load, reason="recovered"), "INVALID_REASON"),
         ("signer-mismatch", dict(redirect, key=stranger.public_key), "SIGNER_MISMATCH"),
-        ("unknown-type", dict(tick, t="wf-net-gossip-v1"), "UNKNOWN_TYPE")
+        ("unknown-type", dict(tick, t="wf-net-gossip-v1"), "UNKNOWN_TYPE"),
+        ("fallback-tick-round", resign(secondary, fallback_tick, round={ "anchor": "c" * 64, "n": 0 }),
+         "INVALID_ROUND"),
+        ("fallback-tick-addressed", resign(secondary, fallback_tick, to=peer.fingerprint), "INVALID_TARGET")
     ]
     return {
         "now": _ts(), "ids": { "net": net, "primary": primary.fingerprint, "secondary": secondary.fingerprint,
